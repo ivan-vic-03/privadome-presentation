@@ -10,6 +10,11 @@ Slides: [2 scenario](../slides/pages/02-scenario.md), [5 problem](../slides/page
 - **US Remote ID final rule** (FAA, 86 FR 4390, 15 Jan 2021; operators comply from 16 Sep 2023):
   - The rule dropped the proposed *network* reporting through Remote ID service suppliers (86 FR 4393).
   - Standard Remote ID drones *broadcast* their identity, the position and altitude of drone and control station, velocity, a time mark and emergency status (§ 89.305, 86 FR 4507).
+- **EU rules** (Regulations 2019/945 and 2019/947 as published in 2019; 2021/664 consolidated to 22 Feb 2026):
+  - Operations are *open*, *specific* or *certified* (2019/947, Art. 3).
+  - Operators register; in the open category this includes any drone "equipped with a sensor able to capture personal data" (Art. 14(5)(a)(ii)). The registration number is displayed on the drone (Art. 14(8)).
+  - *Direct* remote identification is a "local broadcast" (2019/947, Art. 2(13)). A class C1 drone broadcasts, in real time, the operator's registration number, its serial number, position and height, course and ground speed, and the pilot's position, receivable "by existing mobile devices" (2019/945, Annex, Part 2, point 12).
+  - *Network* identification exists only in U-space airspace that a Member State designates (2021/664, Arts. 1(2), 3(2); applies from 26 Jan 2023). It processes each drone's remote identification "throughout the duration of the flight" and passes it to authorised users, among them "the relevant competent authorities" and the general public for information "deemed public" (Art. 8(1), 8(4)).
 - Public concern: in a February 2020 Google Surveys poll (≥1,500 answers per question):
   - 88% of Americans think delivery drones should not record on their property;
   - 83% think drone data should not be used for marketing (Covington 2020).
@@ -22,7 +27,8 @@ Slides: [2 scenario](../slides/pages/02-scenario.md), [5 problem](../slides/page
 ## 3. Limitations and open points
 
 - The FAA final rule requires broadcast, not reporting to the FAA, contrary to the paper's wording (p. 31; [`analysis/paper-errata.md`](../analysis/paper-errata.md) E5). A regulator with live locations needs a network Remote ID or traffic-management service.
-- EU rules on network identification in U-space (Regulation 2021/664) could not be read this session: **[TO VERIFY]**.
+- In EU U-space airspace, the network identification service gives competent authorities live drone positions (2021/664, Art. 8). This is the closest match to the regulator Privadome assumes, but it covers only designated U-space airspace, not every city.
+- Later amendments to Regulations 2019/945 and 2019/947 were not read.
 - Remote ID "helps accountability but makes drones trackable" (lesson 12, slide 27). Broadcast trajectories can link delivery customers to their purchases (Ding et al. 2022).
 
 ## 4. Self-check
@@ -32,7 +38,8 @@ Slides: [2 scenario](../slides/pages/02-scenario.md), [5 problem](../slides/page
 | What does Privadome assume the regulator knows about each drone? | §2, p. 31 |
 | Which drones are out of scope, and why? | §1, p. 30; §2, p. 33 |
 | What does the FAA final rule actually require drones to transmit, and to whom? | 86 FR 4393 and 4507 |
+| Who receives live drone positions under the EU U-space rules, and where? | Reg. 2021/664, Arts. 1(2), 3(2), 8 |
 
 ## 5. References
 
-`faa2021remoteid`, `covington2020zebra`, `ding2022routing`, `pillai2024privadome`. Course: lesson 12, slides 2, 6, 27, 35.
+`faa2021remoteid`, `eu2019-945`, `eu2019-947`, `eu2021-664`, `covington2020zebra`, `ding2022routing`, `pillai2024privadome`. Course: lesson 12, slides 2, 6, 27, 35.

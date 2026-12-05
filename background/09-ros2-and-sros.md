@@ -26,7 +26,7 @@ Slides: [9 PD-ROS](../slides/pages/09-pdros.md).
 
 ## 3. Limitations and open points
 
-- The paper says SROS binds "the application's code and this manifest" and detects modified code (p. 38). The sources describe certificates that bind *policies* to *node identities*; code integrity must come from attestation ([`analysis/paper-errata.md`](../analysis/paper-errata.md) E6).
+- The paper says SROS binds "the application's code and this manifest" and detects modified code (p. 38). The sources describe certificates that bind *policies* to *node identities*; White et al. (2018) attach policies to node namespaces, "as opposed to … the executable's path". Code integrity must come from attestation ([`analysis/paper-errata.md`](../analysis/paper-errata.md) E6).
 - Applications can bypass ROS topics through sockets or shared memory (factor F2; Beck et al. 2020).
 - The artifact's demo permissions allow every topic (`rt/*`), so they would not stop a viewer from reading the raw feed (R14).
 
@@ -40,4 +40,4 @@ Slides: [9 PD-ROS](../slides/pages/09-pdros.md).
 
 ## 5. References
 
-`white2016sros`, `ros2-security-docs`, `beck2020privaros`, `pillai2024privadome`.
+`white2016sros`, `white2018ppac`, `ros2-security-docs`, `beck2020privaros`, `pillai2024privadome`.
