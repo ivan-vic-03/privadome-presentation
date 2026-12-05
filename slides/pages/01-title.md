@@ -1,5 +1,6 @@
 ---
 layout: cover
+title: 'Privadome: Delivery Drones and Citizen Privacy'
 ---
 
 <div class="deck-band">
