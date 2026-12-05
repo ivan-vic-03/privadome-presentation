@@ -1,0 +1,137 @@
+/*
+ * High-contrast theme for a weak projector (Lafferty: black on white, 20-36 pt,
+ * sentence case, colour only for comparisons). Two accents:
+ *   --pd-blue   what Privadome adds or addresses
+ *   --pd-orange threats and gaps that remain
+ * Selectors are scoped to .slidev-layout so the presenter UI keeps its own style.
+ */
+:root {
+  --pd-ink: #111111;
+  --pd-muted: #3a3a3a;
+  --pd-blue: #1d4ed8;
+  --pd-orange: #c2410c;
+  --pd-paper: #ffffff;
+}
+
+.slidev-layout {
+  font-family: Arial, Helvetica, 'Liberation Sans', sans-serif;
+  color: var(--pd-ink);
+  background: var(--pd-paper);
+  font-size: 24px;
+  line-height: 1.35;
+  padding: 32px 56px 44px;
+}
+
+.slidev-layout h1 {
+  font-size: 30px;
+  font-weight: 700;
+  line-height: 1.2;
+  margin: 0 0 10px;
+  color: var(--pd-ink);
+  opacity: 1;
+}
+
+.slidev-layout h1 + p {
+  opacity: 1;
+}
+
+.slidev-layout p,
+.slidev-layout li {
+  color: var(--pd-ink);
+}
+
+.slidev-layout strong {
+  font-weight: 700;
+}
+
+.slidev-layout .pd-blue {
+  color: var(--pd-blue);
+}
+
+.slidev-layout .pd-orange {
+  color: var(--pd-orange);
+}
+
+.slidev-layout .pd-muted {
+  color: var(--pd-muted);
+}
+
+/* Large single figure, e.g. the hook statistic. */
+.slidev-layout .pd-big {
+  font-size: 120px;
+  font-weight: 700;
+  line-height: 1;
+}
+
+/* Text slides: one idea per line, revealed one at a time. */
+.slidev-layout .pd-points {
+  font-size: 30px;
+  line-height: 1.5;
+}
+
+/* Three-column keyword layout (limitations, why this paper). */
+.slidev-layout .pd-three {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 28px;
+  margin-top: 24px;
+}
+
+.slidev-layout .pd-three > div {
+  border-top: 6px solid var(--pd-ink);
+  padding-top: 12px;
+}
+
+.slidev-layout .pd-three .pd-key {
+  font-size: 32px;
+  font-weight: 700;
+  margin-bottom: 6px;
+}
+
+.slidev-layout .pd-three .pd-sub {
+  font-size: 24px;
+}
+
+/* Backup slides may be denser, never below 20 px. */
+.slidev-layout.pd-backup,
+.slidev-layout .pd-backup {
+  font-size: 20px;
+}
+
+.slidev-layout table {
+  border-collapse: collapse;
+  font-size: 20px;
+}
+
+.slidev-layout th,
+.slidev-layout td {
+  border-bottom: 1px solid #999999;
+  padding: 4px 10px;
+  text-align: left;
+}
+
+.slidev-layout th {
+  font-weight: 700;
+}
+
+.slidev-layout svg text {
+  font-family: Arial, Helvetica, 'Liberation Sans', sans-serif;
+}
+
+/* Title slide: keep full contrast (the default theme fades the line after h1). */
+.slidev-layout.cover h1 {
+  font-size: 46px;
+  line-height: 1.15;
+  margin-bottom: 18px;
+}
+
+.slidev-layout.cover h1 + p,
+.slidev-layout.cover p {
+  opacity: 1;
+  font-size: 22px;
+}
+
+.slidev-layout .pd-presenter {
+  margin-top: 22px;
+  font-size: 22px;
+}

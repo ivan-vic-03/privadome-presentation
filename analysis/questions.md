@@ -1,0 +1,69 @@
+# Anticipated questions
+
+The three marked ★ are the most likely; each has its answer location in the paper (printed pages) and, where useful, a backup slide.
+"Own analysis" marks answers that go beyond the paper.
+
+## ★ Q1. Why MPC? Why not send the location to the regulator, which is a government body anyway?
+
+- The regulator is honest-but-curious (p. 32).
+- Query history alone can de-identify citizens ([76], p. 31).
+- MPC computes the field-of-view test without the regulator seeing the location (p. 31). As a side effect, drone locations are not handed to every querying citizen (pp. 31–32).
+- Course link: lesson 4 (secure computation); lesson 11, slide 18, strategy *Hide* ("Encryption, homomorphic encryption, MPC").
+- Caveat (own analysis): the citizen still learns more about drones than the shortlist. Backup slide 13 (*what the citizen receives*), [`hypotheses.md`](hypotheses.md) H1.
+
+## ★ Q2. What stops a dishonest operator from simply not using PD-ROS?
+
+- Out of scope by design: unregistered and rogue drones, and attached cameras such as a Go-Pro (p. 33). Suggested deterrent: a live photograph of the drone before take-off (p. 33).
+- In scope: DSPs are untrusted, and the TEE attests the normal-world stack (pp. 32–33, 38–39).
+- A drone that cannot show an audit trail "can be reported" (p. 32).
+- Residual risks the authors list: TOCTOU (F1), SROS bypass (F2), a trusted sanitizer with covert channels (F3) (pp. 47–48).
+
+## ★ Q3. Is it practical on a phone?
+
+- For n = 1000 drones: 6.59 MB per query (Fig. 3, p. 36), 16.33 ± 4.09 s over 4G to Azure US East (Fig. 4, p. 37), about 76 mAh per hour at one query every 5 minutes (p. 37).
+- Caveat: the phone was emulated by an NVIDIA Xavier NX board, because no public MPC framework exists for Android (p. 36). The energy figure is per MB, measured with Android's Battery Historian on an unnamed device ([`hypotheses.md`](hypotheses.md) H5).
+
+## Backup questions
+
+**Q4. Why secret sharing and not garbled circuits?** (backup slide 14)
+- For n = 1000 the garbled circuit is 685 MB against about 6.5 MB, and a fresh one is needed per query (p. 35).
+- The GC variant (Algorithm 3) uses a non-oblivious `if`, so the regulator learns how many drones are near the citizen (p. 44).
+- Fig. 7, p. 45: 51.9 ± 6.2 s over WAN for n = 1000 with 10 drones nearby, on a different WAN (Azure US West-Central, RTT 282 ms).
+
+**Q5. How accurate is the field-of-view test?**
+- 19 of 20 field trials with a Samsung M31's GPS; 100% with Google Maps markers (p. 37).
+- The single error was a person inside the view classified outside: a false negative, although the paper calls it a false positive.
+
+**Q6. Why approximate the distance by coordinate differences?**
+- Haversine in MOTION: 284 gates and 179.9 KB per distance. Coordinate differences: 6 gates and 0.239 KB (p. 35).
+- 0.001° of latitude ≈ 111 m ([55], p. 35).
+- Own check: the equirectangular error is below 0.03% up to about 14 km ([`scripts/check_geometry.py`](../scripts/check_geometry.py)).
+
+**Q7. Why do the masks not leak?**
+- Algorithm 2 masks only the vicinity values, with positive factors that keep the sign (p. 35).
+- Own analysis: this is not a one-time pad (H2). DotP and NormSquare are revealed unmasked for every drone (H1). Additive masks in Appendix A2 are bounded by the 32-bit range (H3).
+
+**Q8. What do overflow and #b have to do with privacy?** (backup slide 15)
+- Fixed point with #b fractional bits in 32-bit integers: more bits give more precision and earlier overflow (Fig. 9, p. 46).
+- Algorithm 4 reveals masked intermediates to both parties so that the computation can be re-encoded between multiplications (pp. 46–47).
+- Own reproduction: [`scripts/check_fixed_point.py`](../scripts/check_fixed_point.py).
+
+**Q9. Is blurring enough?**
+- No. The sanitizer is a simple box blur, chosen to measure the cost of redirection (p. 39).
+- Blurring gives no formal guarantee (Yang et al. 2022), and neural networks recognise blurred faces (McPherson et al. 2016).
+- Better sanitizers fit the same framework (p. 39); with TZPC, face detection could run in the secure world (p. 48).
+
+**Q10. Does regulation already make drones report their position?** (backup slide 19)
+- The paper cites the FAA rule for drones updating the FAA (p. 31).
+- The final rule (86 FR 4390) dropped network reporting: drones broadcast (86 FR 4393, 4507). A regulator with live positions needs a network or traffic-management service. See [`paper-errata.md`](paper-errata.md) E5.
+- Course link: lesson 12, slide 27, "Remote ID helps accountability but makes drones trackable".
+
+**Q11. What does the regulator learn in the published code?** (backup slide 18)
+- Own reading, not run: outputs are revealed to all parties by MOTION's default, and phase 1 adds only the regulator's mask, so the regulator could compute the citizen's coordinates ([`artifact-review.md`](artifact-review.md) R4–R5).
+- Algorithm 4 in the paper adds both masks and reveals to the citizen only.
+
+**Q12. How is this related to the course?**
+- Lesson 11: bystanders (slide 17), privacy design strategies Hide, Enforce, Demonstrate (slide 18).
+- Lesson 12: drone DFD and STRIDE (slides 8–9), Remote ID trackability (slide 27).
+- Lesson 4: MPC.
+- Lesson 2: attestation and TOCTOU (slides 18, 26–32).

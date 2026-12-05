@@ -1,0 +1,25 @@
+{
+  "name": "privadome-presentation",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Slides and background for a 15-minute talk on Privadome (PoPETs 2024).",
+  "type": "module",
+  "packageManager": "pnpm@12.14.0",
+  "engines": {
+    "node": ">=22.22.0"
+  },
+  "scripts": {
+    "dev": "slidev slides/slides.md",
+    "build": "slidev build slides/slides.md --out ../dist/site",
+    "export": "slidev export slides/slides.md --output dist/privadome-slides.pdf",
+    "export:clicks": "slidev export slides/slides.md --with-clicks --output dist/privadome-slides-clicks.pdf",
+    "export:notes": "slidev export-notes slides/slides.md --output dist/privadome-notes.pdf",
+    "lint": "python3 scripts/lint_slides.py",
+    "check": "python3 scripts/run_checks.py"
+  },
+  "devDependencies": {
+    "@slidev/cli": "53.2.1",
+    "@slidev/theme-default": "0.25.0",
+    "playwright-chromium": "1.65.2"
+  }
+}

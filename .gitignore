@@ -1,0 +1,17 @@
+# Dependencies and build output
+node_modules/
+dist/
+.slidev/
+*.local
+
+# Third-party material kept only locally (see docs/README.md)
+docs/local/
+
+# Python
+__pycache__/
+*.pyc
+
+# Editors and OS
+.vscode/
+.idea/
+.DS_Store

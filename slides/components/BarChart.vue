@@ -1,0 +1,109 @@
+<script setup lang="ts">
+/*
+ * Minimal bar chart: one series, value printed on each bar, optional error bars.
+ * Axis title above the plot, category axis title below (Lafferty: label axes, show the data).
+ * Category labels may contain '\n' for two lines.
+ */
+import { computed } from 'vue'
+
+const props = withDefaults(defineProps<{
+  title: string
+  xlabel?: string
+  categories: string[]
+  values: number[]
+  labels: string[]
+  errors?: number[]
+  max: number
+  highlight?: number
+}>(), { xlabel: '', errors: () => [], highlight: -1 })
+
+const X0 = 20
+const X1 = 270
+const Y0 = 60
+const Y1 = 236
+
+const bars = computed(() => {
+  const n = props.values.length
+  const step = (X1 - X0) / n
+  const w = Math.min(46, step * 0.62)
+  return props.values.map((v, i) => {
+    const h = (v / props.max) * (Y1 - Y0)
+    const e = props.errors[i] ?? 0
+    return {
+      cx: X0 + step * (i + 0.5),
+      w,
+      y: Y1 - h,
+      h,
+      eTop: Y1 - ((v + e) / props.max) * (Y1 - Y0),
+      eBot: Y1 - (Math.max(v - e, 0) / props.max) * (Y1 - Y0),
+      hasErr: e > 0,
+      label: props.labels[i],
+      cat: props.categories[i].split('\n'),
+      hi: i === props.highlight,
+    }
+  })
+})
+</script>
+
+<template>
+  <svg viewBox="0 0 280 310" class="pd-bar" role="img" :aria-label="title">
+    <text class="title" x="0" y="24">{{ title }}</text>
+    <line class="axis" :x1="X0" :y1="Y1" :x2="X1" :y2="Y1" />
+    <g v-for="(b, i) in bars" :key="i">
+      <rect :class="['bar', { hi: b.hi }]" :x="b.cx - b.w / 2" :y="b.y" :width="b.w" :height="b.h" />
+      <g v-if="b.hasErr" class="err">
+        <line :x1="b.cx" :y1="b.eTop" :x2="b.cx" :y2="b.eBot" />
+        <line :x1="b.cx - 6" :y1="b.eTop" :x2="b.cx + 6" :y2="b.eTop" />
+      </g>
+      <text :class="['val', { hi: b.hi }]" :x="b.cx" :y="Math.min(b.y, b.eTop) - 8">{{ b.label }}</text>
+      <text v-for="(line, j) in b.cat" :key="j" class="cat" :x="b.cx" :y="Y1 + 22 + j * 20">{{ line }}</text>
+    </g>
+    <text class="xlabel" :x="(X0 + X1) / 2" y="302">{{ xlabel }}</text>
+  </svg>
+</template>
+
+<style scoped>
+.pd-bar {
+  width: 100%;
+  height: auto;
+  overflow: visible;
+}
+.title {
+  font-size: 20px;
+  font-weight: 700;
+  fill: #111111;
+}
+.axis {
+  stroke: #111111;
+  stroke-width: 2;
+}
+.bar {
+  fill: #6b7280;
+}
+.bar.hi {
+  fill: #1d4ed8;
+}
+.err line {
+  stroke: #111111;
+  stroke-width: 2;
+}
+.val {
+  font-size: 18px;
+  text-anchor: middle;
+  fill: #111111;
+}
+.val.hi {
+  font-weight: 700;
+  fill: #1d4ed8;
+}
+.cat {
+  font-size: 18px;
+  text-anchor: middle;
+  fill: #111111;
+}
+.xlabel {
+  font-size: 18px;
+  text-anchor: middle;
+  fill: #111111;
+}
+</style>

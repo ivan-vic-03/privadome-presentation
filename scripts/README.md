@@ -1,0 +1,17 @@
+# Scripts
+
+Python 3.10 or later, standard library only. Run from the repository root, or all at once with `pnpm check`.
+
+| Script | Checks |
+|---|---|
+| `lint_slides.py` | Slide rules: title and body word limits, keyword-only notes, slides per minute, placeholders |
+| `check_refs.py` | `background/references.bib` matches `docs/sources.md`; note keys exist; Markdown links resolve |
+| `check_numbers.py` | Ratios and percentages printed in the paper, recomputed |
+| `check_fixed_point.py` | Fig. 9 (precision against overflow) reproduced; behaviour of the artifact's encoding |
+| `check_geometry.py` | The field-of-view test of Algorithm 1 and the worked example on slide 7 |
+| `check_leakage.py` | Own analysis: what Algorithm 2's outputs reveal about the drones (hypotheses H1–H3) |
+| `check_contrast.py` | Colour contrast of text and graphics against WCAG 2.2 (4.5:1 text, 3:1 graphics) |
+| `run_checks.py` | Runs all of the above; exit status 1 if any fails |
+
+Each script prints what it compares and exits with status 1 on a mismatch.
+Expected differences from the paper are printed as `DIFF` and listed in `analysis/paper-errata.md`.

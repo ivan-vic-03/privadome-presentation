@@ -1,0 +1,123 @@
+# Source register
+
+Every external source used in this repository, with the date it was last checked and what was checked.
+Paper locations use the printed page numbers of PoPETs 2024(2) (pp. 29–48).
+Keys in square brackets are the BibTeX keys of [`background/references.bib`](../background/references.bib).
+
+Status: **checked** = opened and read this session; **identity only** = title, authors and venue confirmed, content not read; **not reachable** = see the note.
+
+## The paper and its artifact
+
+| Key | Source | Checked | Notes |
+|---|---|---|---|
+| `pillai2024privadome` | Pillai, Suresh, Gupta, Ganapathy, Patra. *Privadome: Delivery Drones and Citizen Privacy*. PoPETs 2024(2), 29–48. DOI [10.56553/popets-2024-0039](https://doi.org/10.56553/popets-2024-0039). CC BY 4.0. | 2026-12-05, checked | Not in git; downloaded to `docs/local/pillai2024privadome.pdf` (see `docs/README.md`). Byte-identical to <https://petsymposium.org/popets/2024/popets-2024-0039.pdf> (SHA-256 `b3a0aeee956d972d0c8720738f70936b728e6c59ec6061c5bbb02e4624c46ebc`). Read in full. |
+| `pillai2022privadome` | Pillai, Gupta, Suresh, Ganapathy, Patra. *Privadome: Protecting Citizen Privacy from Delivery Drones*. arXiv:2205.04961 (v1, 2022-05-10). | 2026-12-05, identity only | Earlier version, cited by TriFSS (see below). |
+| `privadome2022code` | *Code for Privadome*. Zenodo, DOI [10.5281/zenodo.6442206](https://doi.org/10.5281/zenodo.6442206), creator "Anon", 2022-05-02, CC BY 4.0. | 2026-12-05, checked | `PrivaDome.zip` SHA-256 `7c445d2ec62268913d3f6dfeb7dbc6f16441667059d5f993447741c0ebae5da0`. Code read, not built or run. Findings in [`analysis/artifact-review.md`](../analysis/artifact-review.md). |
+
+## Secure computation
+
+| Key | Source | Checked | Notes |
+|---|---|---|---|
+| `braun2022motion` | Braun, Demmler, Schneider, Tkachenko. *MOTION – A Framework for Mixed-Protocol Multi-Party Computation*. ACM TOPS 25(2), Art. 8, Feb 2022. DOI 10.1145/3490390. Open copy: <https://encrypto.de/papers/BDST22.pdf>. | 2026-12-05, checked | §3.4 adversary model (passive, N−1 corruptions); §6.1 arithmetic GMW over Z_2^ℓ with multiplication triples, `z = c + e·x + d·y − d·e`. The paper's ref. [20] gives "8:8:1–8:35, May 2022": the volume is 25, issue 2. |
+| `motion-src` | MOTION source, <https://github.com/encryptogroup/MOTION> (master; commits `6ccf5afc36`, `9db1841f5e`). | 2026-12-05, checked | `ShareWrapper::Out()` default owner `kAll` = all parties. |
+| `motion2nx-src` | MOTION2NX `src/motioncore/utility/fixed_point.h`, <https://github.com/encryptogroup/MOTION2NX>. | 2026-12-05, checked | `encode` = `lround(x · 2^f)`; `truncate_shared` exists, unused by the artifact. |
+| `demmler2015aby` | Demmler, Schneider, Zohner. *ABY – A Framework for Efficient Mixed-Protocol Secure Two-Party Computation*. NDSS 2015. DOI 10.14722/ndss.2015.23113. <https://encrypto.de/papers/DSZ15.pdf>. | 2026-12-05, checked | Paper's ref. [35]. |
+| `patra2021aby2` | Patra, Schneider, Suresh, Yalame. *ABY2.0: Improved Mixed-Protocol Secure Two-Party Computation*. USENIX Security 2021. <https://www.usenix.org/system/files/sec21-patra.pdf>. | 2026-12-05, checked | Paper's ref. [75]. Semi-honest 2PC; not the framework Privadome uses. |
+| `evans2018pragmatic` | Evans, Kolesnikov, Rosulek. *A Pragmatic Introduction to Secure Multi-Party Computation*. NOW Publishers, 2018 (version of 2022-06-11). <https://securecomputation.org/docs/pragmaticmpc.pdf>. | 2026-12-05, checked | §2.3 real/ideal paradigm, semi-honest and malicious security (input extraction); §3.1 Yao's garbled circuits (constant rounds; evaluator's keys by OT; point-and-permute); §3.2 GMW (rounds grow with circuit depth); §3.4 Beaver triples; §3.7 OT. Used instead of Lindell's ePrint tutorial (ePrint returned HTTP 403). |
+| `xing2023trifss` | Xing, Li, Hao, Chen, Zeng. *TriFSS: Secure Trigonometric Function Evaluation via Function Secret Sharing*. IEEE ICC 2023. DOI 10.1109/ICC45041.2023.10279374. | 2026-12-05, identity only | Cites `pillai2022privadome` (Crossref reference list). |
+
+## Trusted hardware, attestation, robotics middleware
+
+| Key | Source | Checked | Notes |
+|---|---|---|---|
+| `arm2009trustzone` | ARM. *Building a Secure System using TrustZone Technology*. PRD29-GENC-009492C, 2009. | 2026-12-05, checked | Course copy (lesson 2 references). Monitor mode and SMC: PDF p. 38 (§3.3.1); TZPC: PDF pp. 54, 59. Paper's ref. [10]. |
+| `android-trusty` | Android Open Source Project. *Trusty TEE*. <https://source.android.com/docs/security/features/trusty>. | 2026-12-05, checked | TEE OS for Android on TrustZone, kernel derived from Little Kernel; "each new app increases the area of the trusted computing base". |
+| `cerdeira2020sok` | Cerdeira, Santos, Fonseca, Pinto. *SoK: Understanding the Prevailing Security Vulnerabilities in TrustZone-assisted TEE Systems*. IEEE S&P 2020. DOI 10.1109/SP40000.2020.00061. | 2026-12-05, identity only | Paper's ref. [23]. |
+| `nunes2021toctou` | De Oliveira Nunes, Jakkamsetti, Rattanavipanon, Tsudik. *On the TOCTOU Problem in Remote Attestation*. ACM CCS 2021. DOI 10.1145/3460120.3484532. | 2026-12-05, identity only | Paper's ref. [71]. |
+| `sailer2004ima` | Sailer, Zhang, Jaeger, van Doorn. *Design and Implementation of a TCG-based Integrity Measurement Architecture*. USENIX Security 2004. | 2026-12-05, identity only | Paper's ref. [85] (OpenAlex W1504669610). |
+| `white2016sros` | White, Christensen, Quigley. *SROS: Securing ROS over the wire, in the graph, and through the kernel*. arXiv:1611.07060, 2016. | 2026-12-05, checked | Read in full (2 pages). Per-node X.509 certificates carrying access-control policies, TLS, AppArmor profiles. No binding of application code. The paper's ref. [98] lists four authors ("D. Christensen, I. Henrik, D. Quigley"); arXiv lists three. |
+| `ros2-security-docs` | ROS 2 documentation (rolling): *About security*, *Setting access controls*, *Introducing ROS 2 security*. <https://docs.ros.org/en/rolling/Developer-Tools/Launch/Security/>. | 2026-12-05, checked | Enclaves; six security files; security off by default; `ROS_SECURITY_STRATEGY=Enforce` needed, or non-compliant participants run without security; `permissions.xml` allow rules per topic, signed by the Permissions CA. |
+
+## Drone privacy and related work
+
+| Key | Source | Checked | Notes |
+|---|---|---|---|
+| `nassi2021sok` | Nassi, Bitton, Masuoka, Shabtai, Elovici. *SoK: Security and Privacy in the Age of Commercial Drones*. IEEE S&P 2021. DOI 10.1109/SP40001.2021.00005. | 2026-12-05, checked | Course copy (lesson 12 references). PDF p. 13: flickering-LED watermark on the FPV bitrate, "only effective for Wi-Fi FPV drones"; PDF p. 15: autonomous drones need detection "not based on utilizing the FPV channel". |
+| `nassi2019flicker` | Nassi, Ben-Netanel, Shamir, Elovici. *Drones' Cryptanalysis – Smashing Cryptography with a Flicker*. IEEE S&P 2019. DOI 10.1109/SP.2019.00051. | 2026-12-05, identity only | Paper's ref. [67]. |
+| `nassi2021gameofdrones` | Nassi, Ben-Netanel, Shamir, Elovici. *Game of Drones – Detecting Spying Drones Using Time Domain Analysis*. CSCML 2021, LNCS. DOI 10.1007/978-3-030-78086-9_10. | 2026-12-05, identity only | Paper's ref. [68]. |
+| `bennetanel2021spying` | Ben Netanel, Nassi, Shamir, Elovici. *Detecting Spying Drones*. IEEE Security & Privacy 19(1), 2021. DOI 10.1109/MSEC.2020.3034171. | 2026-12-05, identity only | Paper's ref. [17]. |
+| `birnbach2017wifly` | Birnbach, Baker, Martinovic. *Wi-Fly?: Detecting Privacy Invasion Attacks by Consumer Drones*. NDSS 2017. DOI 10.14722/ndss.2017.23335. | 2026-12-05, checked (abstract, §I) | Open copy from ora.ox.ac.uk. COTS hardware measures the signal strength of the drone–controller link. |
+| `beck2020privaros` | Beck, Vijeev, Ganapathy. *Privaros: A Framework for Privacy-Compliant Delivery Drones*. ACM CCS 2020. DOI 10.1145/3372297.3417858. arXiv:2002.06512. | 2026-12-05, checked (abstract) | Mandatory access control on ROS for host-airspace policies; same group as Privadome. |
+| `liu2018alidrone` | Liu, Hojjati, Bates, Nahrstedt. *AliDrone: Enabling Trustworthy Proof-of-Alibi for Commercial Drone Compliance*. IEEE ICDCS 2018. DOI 10.1109/ICDCS.2018.00086. | 2026-12-05, checked (abstract) | Signed GPS readings in a secure enclave, proving compliance with no-fly zones to an auditor. |
+| `ding2022routing` | Ding, Berke, Gopalakrishnan, Degue, Balakrishnan, Li. *Routing with Privacy for Drone Package Delivery Systems*. ICRAT 2022; arXiv:2203.04406. | 2026-12-05, checked (abstract) | Paper's ref. [41]. Remote ID broadcast lets "third-party observers … link customers with their purchases"; privacy-aware routing. |
+| `covington2020zebra` | Covington. *Could Delivery Drones Be the Next Tech Privacy Violation? 88% of Americans Think So*. The Zebra, updated 2023-01-02. | 2026-12-05, checked (archived copy) | Live page returned HTTP 403; read <https://web.archive.org/web/20230206185852/https://www.thezebra.com/resources/home/delivery-drones-survey/>. Google Surveys, ≥1,500 responses per question, February 2020: 88% think delivery drones should not record on their property; 83% think companies should not use drone data for marketing. |
+
+## Anonymous communication
+
+| Key | Source | Checked | Notes |
+|---|---|---|---|
+| `dingledine2004tor` | Dingledine, Mathewson, Syverson. *Tor: The Second-Generation Onion Router*. USENIX Security 2004. <https://www.usenix.org/legacy/publications/library/proceedings/sec04/tech/full_papers/dingledine/dingledine.pdf>. | 2026-12-05, checked (§1, §3.1) | Low-latency onion routing. "Tor does not protect against" a global passive adversary; "does not claim to completely solve end-to-end timing or intersection attacks". Not cited by the paper, which names Tor once (p. 39). |
+
+## Video sanitisation
+
+| Key | Source | Checked | Notes |
+|---|---|---|---|
+| `yang2022faceobf` | Yang, Yau, Fei-Fei, Deng, Russakovsky. *A Study of Face Obfuscation in ImageNet*. ICML 2022; arXiv:2103.06191. | 2026-12-05, checked (abstract, §2) | "face obfuscation does not provide any formal guarantee of privacy"; identity may be inferred from "cues outside faces such as height and clothing". Paper's ref. [105]. |
+| `mcpherson2016defeating` | McPherson, Shokri, Shmatikov. *Defeating Image Obfuscation with Deep Learning*. arXiv:1609.00408, 2016. | 2026-12-05, checked (abstract) | Neural networks recognise faces through mosaicing, blurring and P3. Not cited by the paper. |
+
+## Geometry
+
+| Key | Source | Checked | Notes |
+|---|---|---|---|
+| `snyder1987pp1395` | Snyder. *Map Projections – A Working Manual*. USGS Professional Paper 1395, 1987. <https://pubs.usgs.gov/pp/1395/report.pdf>. | 2026-12-05, checked | Equidistant cylindrical projection, eqs. (12-1) `x = R(λ − λ0) cos φ1`, (12-2) `y = Rφ`, book p. 91 (PDF p. 103). The paper cites Snyder's 1993 book (ref. [88]), not openly available. |
+| `usna-equivalents` | Guth. *Approximate Metric Equivalents for Degrees, Minutes, and Seconds*. USNA, last revision 2019-05-08. | 2026-12-05, checked (archived copy) | The original URL (paper's ref. [55]) now shows a retirement notice (site retired 2023-10-15). Archived copy of 2022-02-14: "0.001° = 111 m". |
+
+## Regulation
+
+| Key | Source | Checked | Notes |
+|---|---|---|---|
+| `faa2021remoteid` | FAA. *Remote Identification of Unmanned Aircraft*. Final rule, 86 FR 4390, 2021-01-15. <https://www.govinfo.gov/content/pkg/FR-2021-01-15/pdf/2020-28948.pdf>. | 2026-12-05, checked | Effective 2021-03-16; operators must comply from 2023-09-16 (p. 4390). The network-based requirement was eliminated (p. 4393); standard Remote ID UA broadcast the § 89.305 message elements (p. 4507): ID, control-station and UA position and altitude, UA velocity, time mark, emergency status. |
+| `gdpr2016` | Regulation (EU) 2016/679 (GDPR), OJ L 119, 4.5.2016. | 2026-12-05, checked | Course copy (lesson 11 references). Art. 2(2)(c) household exemption; Art. 4(1) "any information relating to an identified or identifiable natural person"; Art. 5(2) accountability; Arts. 15, 17, 25; Art. 35(3)(c) DPIA for "systematic monitoring of a publicly accessible area on a large scale". EUR-Lex could not be read this session (it answers scripts with an anti-bot challenge). |
+| `edpb2020video` | EDPB. *Guidelines 3/2019 on processing of personal data through video devices*, v2.0 (2020-01-29). | 2026-12-05, checked (§2) | Course copy. §2.3: household exemption "narrowly construed"; it does not cover surveillance that covers "even partially, a public space" (CJEU C-212/13 Ryneš). |
+| `ccpa` | California Department of Justice. *California Consumer Privacy Act (CCPA)*. <https://oag.ca.gov/privacy/ccpa>. | 2026-12-05, checked | Official name "California Consumer Privacy Act of 2018"; amended by the CPRA (Proposition 24), in effect since 2023-01-01. |
+| `dpdp2023` | India. *The Digital Personal Data Protection Act, 2023* (No. 22 of 2023), assent 2023-08-11. MeitY PDF. | 2026-12-05, checked (title page) | Enacted after the paper's data and not mentioned by it. |
+| `easa-faq-drones` | EASA. *Drones (UAS) FAQ*. <https://www.easa.europa.eu/en/the-agency/faqs/drones-uas>. | 2026-12-05, checked (registration items) | Operators upload their registration number into the drone's remote identification system. EU Regulations 2019/945, 2019/947 and 2021/664 were not read (EUR-Lex anti-bot challenge): **[TO VERIFY]** any statement on EU network identification. |
+
+## Course material (local, not in this repository)
+
+Lecturer's slides, Security and Privacy of Smart Environments, Sapienza, A.Y. 2026/27. Checked 2026-12-05.
+
+| Lesson | Slides used |
+|---|---|
+| 2, IoT security | 4 (remote attestation), 18 (TOCTTOU), 26–29 (hardware attestation, roots of trust), 32 (hybrid attestation, TrustZone) |
+| 4, Secure computation | PDF p. 23 (semi-honest, malicious, covert), pp. 61–84 (garbled circuits, OT), pp. 87–142 (Shamir sharing) |
+| 11, Threat modelling | 3 (four questions), 4 (bystanders), 5–7 (DFD, trust boundaries), 9–11 (STRIDE), 15–17 (privacy threat model, LINDDUN, bystanders), 18 (privacy design strategies), 19 (threat to control), 26 (pitfalls) |
+| 12, Drones | 2, 6–9 (drone DFD and STRIDE), 27 (privacy issues, Remote ID trackability), 33 (defence in depth), 35 (regulation) |
+| 12b, Drone security (guest lecture) | `cornacchia2026tpsi`. t-PSI work: Cornacchia, Lazzeretti, Rigoni, Ventura, *When Drones Meet Privately: Secure Coordination with t-PSI*, PoPETs 2026(4), DOI 10.56553/popets-2026-0121. Related work by the lecturer; it does not cite Privadome (full text searched). |
+
+## Follow-up work (cited-by search, 2026-12-05)
+
+OpenAlex (W4393952232, 12 citations, 11 listed) and Semantic Scholar (6 citations) were queried.
+The citation was confirmed in the citing work's Crossref reference list for:
+
+| Citing work | DOI |
+|---|---|
+| Dong et al., *Escorting the Confidentiality and Integrity of UAVs: What Exactly Can Trusted Execution Environment Offer?*, ACM Computing Surveys, 2025 | 10.1145/3763788 |
+| Alla, Yahia, Loscrì, *TRIDENT: Tri-modal Real-time Intrusion Detection Engine for New Targets*, Computers & Security, 2025 | 10.1016/j.cose.2025.104676 |
+| Su et al., *Visually meaningful encryption for UAV image management…*, Peer-to-Peer Networking and Applications, 2025 | 10.1007/s12083-025-02127-0 |
+| Xing et al., *TriFSS*, IEEE ICC 2023 (cites the arXiv version) | 10.1109/ICC45041.2023.10279374 |
+| Tariq, Ahanger, Ahmed, *Systematic review of trends in deep learning for UAV cybersecurity*, Frontiers in AI, 2026 | 10.3389/frai.2026.1752124 |
+| Ahmad et al., *Flight into the future…*, Artificial Intelligence Review, 2025 | 10.1007/s10462-025-11449-7 |
+
+Two OpenAlex entries (a hotel-marketing study, DOI 10.21272/mmi.2024.1-09, and a media-ethics study, DOI 10.26740/jsm.v9n1.p283-301) do not cite Privadome in their Crossref reference lists: indexing errors.
+dblp could not be queried by script (anti-bot challenge); search it by hand if needed.
+
+## Tooling
+
+| Source | Checked | Notes |
+|---|---|---|
+| Slidev docs, <https://github.com/slidevjs/slidev/tree/main/docs> (commit `dd05e1d`) | 2026-12-05 | Notes = last comment block of a slide; `src:` imports; directory conventions; export needs `playwright-chromium`; GitHub Pages workflow. |
+| `@slidev/cli` on npm | 2026-12-05 | Latest 53.2.1 (2026-11-29), Node ≥ 22.22.0. |
+| GitHub Docs, *About READMEs* | 2026-12-05 | A README in `.github/` takes precedence over the root README, so `.github/` has none. |
+| W3C, *Web Content Accessibility Guidelines (WCAG) 2.2*, Recommendation 12 December 2024, <https://www.w3.org/TR/WCAG22/> | 2026-12-05 | Relative luminance (threshold 0.04045) and contrast ratio (L1 + 0.05)/(L2 + 0.05); SC 1.4.3 text 4.5:1 (AA), 1.4.6 7:1 (AAA), 1.4.11 non-text 3:1. Used by `scripts/check_contrast.py`. |
+| GitHub API, latest releases of `actions/checkout`, `actions/setup-node`, `actions/upload-artifact`, `pnpm/action-setup` | 2026-12-05 | v7.0.1, v7.2.0, v7.0.2, v6.1.1; pinned by commit SHA in `.github/workflows/ci.yml`. |
