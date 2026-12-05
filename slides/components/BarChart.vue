@@ -46,7 +46,7 @@ const bars = computed(() => {
 </script>
 
 <template>
-  <svg viewBox="0 0 280 310" class="pd-bar" role="img" :aria-label="title">
+  <svg viewBox="0 0 280 310" class="deck-bar" role="img" :aria-label="title">
     <text class="title" x="0" y="24">{{ title }}</text>
     <line class="axis" :x1="X0" :y1="Y1" :x2="X1" :y2="Y1" />
     <g v-for="(b, i) in bars" :key="i">
@@ -63,47 +63,50 @@ const bars = computed(() => {
 </template>
 
 <style scoped>
-.pd-bar {
+.deck-bar {
   width: 100%;
   height: auto;
   overflow: visible;
 }
 .title {
   font-size: 20px;
-  font-weight: 700;
-  fill: #111111;
+  font-weight: 600;
+  fill: #000000;
 }
 .axis {
-  stroke: #111111;
+  stroke: #000000;
   stroke-width: 2;
 }
 .bar {
-  fill: #6b7280;
+  fill: #aaa38e;
+  stroke: #000000;
+  stroke-width: 1.5;
 }
 .bar.hi {
-  fill: #1d4ed8;
+  fill: #822433;
+  stroke: #822433;
 }
 .err line {
-  stroke: #111111;
+  stroke: #000000;
   stroke-width: 2;
 }
 .val {
   font-size: 18px;
   text-anchor: middle;
-  fill: #111111;
+  fill: #000000;
 }
 .val.hi {
-  font-weight: 700;
-  fill: #1d4ed8;
+  font-weight: 600;
+  fill: #822433;
 }
 .cat {
   font-size: 18px;
   text-anchor: middle;
-  fill: #111111;
+  fill: #000000;
 }
 .xlabel {
   font-size: 18px;
   text-anchor: middle;
-  fill: #111111;
+  fill: #000000;
 }
 </style>

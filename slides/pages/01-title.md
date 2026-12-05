@@ -2,21 +2,25 @@
 layout: cover
 ---
 
-# Privadome: Delivery Drones and Citizen Privacy
+<div class="deck-band">
+
+# Privadome:<br>Delivery Drones and Citizen Privacy
 
 G. M. Pillai, A. Suresh, E. Gupta, V. Ganapathy, A. Patra<br>
 Indian Institute of Science, Bangalore<br>
 PoPETs 2024(2), pp. 29–48 · doi.org/10.56553/popets-2024-0039
 
-<div class="pd-presenter">
-[TO FILL] Presenter name · MSc in Cybersecurity, Sapienza University of Rome<br>
+</div>
+
+<div class="deck-presenter">
+Ivan Viceconti · MSc in Cybersecurity, Sapienza University of Rome<br>
 Security and Privacy of Smart Environments, 2026/27
 </div>
 
-<div class="pd-three">
-  <div v-click><div class="pd-key">MPC + TEE</div><div class="pd-sub">two course topics</div></div>
-  <div v-click><div class="pd-key">Law + PETs</div><div class="pd-sub">regulation meets technology</div></div>
-  <div v-click><div class="pd-key">Bystanders</div><div class="pd-sub">filmed, never asked</div></div>
+<div class="deck-three">
+  <div v-click><div class="deck-key">MPC + TEE</div><div class="deck-sub">two course topics</div></div>
+  <div v-click><div class="deck-key">Law + PETs</div><div class="deck-sub">regulation meets technology</div></div>
+  <div v-click><div class="deck-key">Bystanders</div><div class="deck-sub">filmed, never asked</div></div>
 </div>
 
 <!--

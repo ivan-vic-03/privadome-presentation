@@ -1,6 +1,6 @@
 # A citizen cannot answer two questions today
 
-<div class="pd-points" style="margin-top: 50px">
+<div class="deck-points" style="margin-top: 50px">
 <div v-click>1. Which drones filmed me, <strong>privately</strong>?</div>
 <div v-click style="margin-top: 30px">2. Was I blurred, <strong>provably</strong>?</div>
 </div>

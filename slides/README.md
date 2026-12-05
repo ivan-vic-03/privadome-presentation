@@ -7,7 +7,7 @@ Slidev deck. Entry point [`slides.md`](slides.md) holds the configuration and im
 | `pages/01-…12-*.md` | Main slides, one file each, with presenter notes in the final `<!-- -->` block |
 | `pages/backup.md` | Backup slides for questions (13–20) |
 | `components/` | `Dfd` (data flow diagram, three modes), `FovExample`, `MpcFlow`, `PdRosFlow`, `BarChart`, `Cite` |
-| `styles/index.css` | High-contrast theme: black on white, blue for Privadome, orange for threats |
+| `styles/index.css` | Sapienza institutional style: Open Sans, Rosso Sapienza for what Privadome adds, gold fills for threats, warm grey for the existing system |
 | `slide-bottom.vue` | Slide number in the lower-right corner, so questions can name a slide |
 
 Run from the repository root: `pnpm dev`, then open `/presenter` for notes and the timer (12 minutes, counting down).
@@ -29,5 +29,3 @@ Run from the repository root: `pnpm dev`, then open `/presenter` for notes and t
 | 11 | Three gaps | 1:00 | solution: limitations |
 | 12 | Clincher, "Thank you" | 0:30 | |
 | | **Total** | **12:00** | 3 minutes left for questions |
-
-Before the talk: replace `[TO FILL]` (presenter name) in `slides.md` and `pages/01-title.md`.

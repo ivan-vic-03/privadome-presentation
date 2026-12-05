@@ -85,7 +85,8 @@ def main() -> int:
                 errors.append(f"{where}: no '# ' title")
                 title_words = 0
             else:
-                title_words = len(WORD.findall(title.group(1)))
+                title_text = re.sub(r"<[^>]+>", " ", title.group(1))
+                title_words = len(WORD.findall(title_text))
                 if title_words > MAX_TITLE:
                     errors.append(f"{where}: title has {title_words} words (max {MAX_TITLE})")
 
@@ -116,7 +117,8 @@ def main() -> int:
             if "[TO FILL]" in body:
                 warnings.append(f"{where}: placeholder [TO FILL]")
             kind = "backup" if backup else ("cover" if cover else "main")
-            rows.append((number, kind, title_words, len(words), note_lines, title.group(1) if title else ""))
+            rows.append((number, kind, title_words, len(words), note_lines,
+                         re.sub(r"<[^>]+>", " ", title.group(1)) if title else ""))
 
     if "[TO FILL]" in head:
         warnings.append("slides.md headmatter: placeholder [TO FILL]")

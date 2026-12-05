@@ -5,12 +5,14 @@ info: |
   Paper presentation, Security and Privacy of Smart Environments, Sapienza University of Rome, 2026/27.
   Pillai, Suresh, Gupta, Ganapathy, Patra. Privadome: Delivery Drones and Citizen Privacy.
   PoPETs 2024(2), 29-48. DOI 10.56553/popets-2024-0039 (CC BY 4.0).
-author: '[TO FILL] Presenter name'
+author: 'Ivan Viceconti'
 colorSchema: light
 aspectRatio: 16/9
 canvasWidth: 980
 fonts:
-  sans: Arial, Helvetica, Liberation Sans
+  # Open Sans is bundled from @fontsource/open-sans (styles/index.css): no web font requests.
+  sans: Open Sans, Arial
+  weights: '300,400,600'
   provider: none
 transition: none
 duration: 12min

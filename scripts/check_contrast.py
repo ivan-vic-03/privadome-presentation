@@ -15,24 +15,22 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parent.parent
 SLIDES = ROOT / "slides"
 
+# Palette: Sapienza "Elementi base" (January 2024), pp. 13-14; see slides/styles/index.css.
 # (foreground, background, use, minimum ratio)
 PAIRS = [
-    ("#111111", "#ffffff", "body text, lines, arrows", 4.5),
-    ("#3a3a3a", "#ffffff", "muted text", 4.5),
-    ("#333333", "#ffffff", "source line and slide number", 4.5),
-    ("#1d4ed8", "#ffffff", "blue text: what Privadome adds", 4.5),
-    ("#c2410c", "#ffffff", "orange text: threats and gaps", 4.5),
-    ("#ffffff", "#1d4ed8", "white letters on blue badges", 4.5),
-    ("#ffffff", "#c2410c", "white letters on orange badges", 4.5),
-    ("#555555", "#ffffff", "muted diagram lines (solution view)", 3.0),
-    ("#6b7280", "#ffffff", "grey bars", 3.0),
+    ("#000000", "#ffffff", "black text, lines and arrows", 4.5),
+    ("#822433", "#ffffff", "Rosso Sapienza text and lines: what Privadome adds", 4.5),
+    ("#ffffff", "#822433", "white text on red: cover band, badge letters", 4.5),
+    ("#000000", "#d7a900", "black text and dashes on gold: threats and gaps", 4.5),
+    ("#000000", "#d7d3c7", "black text on light warm grey: table headers, existing system", 4.5),
+    ("#000000", "#aaa38e", "black outline on warm-grey bars and markers", 3.0),
 ]
+# Fills that never carry meaning alone: each sits under black text, dashes or an outline.
 DECORATIVE = {
-    "#e5e7eb": "camera cone fill, outlined in #111111",
-    "#999999": "table rules, separators only",
+    "#d7a900": "gold (PMS 110) band, halo, badge and column rule; black on top",
+    "#d7d3c7": "light warm grey (PMS 7534) fills and camera cone, outlined in black",
+    "#aaa38e": "warm grey (PMS 7536) bars and ruled-out citizens, outlined in black",
 }
-# The highlighted (blue) bar differs from the grey ones mainly in hue (about 1.4:1),
-# so it is also marked by a bold blue value label above it.
 
 
 def luminance(hex_colour: str) -> float:
