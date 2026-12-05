@@ -10,13 +10,13 @@ withDefaults(defineProps<{ step?: number }>(), { step: 0 })
 </script>
 
 <template>
-  <svg viewBox="0 0 880 400" class="pd-mpc" role="img" aria-label="PD-MPC between the citizen and the regulatory authority">
+  <svg viewBox="0 0 880 400" class="deck-mpc" role="img" aria-label="PD-MPC between the citizen and the regulatory authority">
     <defs>
       <marker id="pdM-k" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto">
-        <path d="M0,0 L10,5 L0,10 z" fill="#111111" />
+        <path d="M0,0 L10,5 L0,10 z" fill="#000000" />
       </marker>
-      <marker id="pdM-b" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto">
-        <path d="M0,0 L10,5 L0,10 z" fill="#1d4ed8" />
+      <marker id="pdM-r" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto">
+        <path d="M0,0 L10,5 L0,10 z" fill="#822433" />
       </marker>
     </defs>
 
@@ -64,58 +64,58 @@ withDefaults(defineProps<{ step?: number }>(), { step: 0 })
 </template>
 
 <style scoped>
-.pd-mpc {
+.deck-mpc {
   width: 100%;
   height: auto;
 }
 .party {
   fill: #ffffff;
-  stroke: #111111;
+  stroke: #000000;
   stroke-width: 2.5;
 }
 .blue-box {
-  stroke: #1d4ed8;
+  stroke: #822433;
   stroke-width: 3;
 }
 .mpc {
   fill: #ffffff;
-  stroke: #1d4ed8;
+  stroke: #822433;
   stroke-width: 3;
 }
 .row {
   fill: #ffffff;
-  stroke: #1d4ed8;
+  stroke: #822433;
   stroke-width: 2;
 }
 .h {
   font-size: 22px;
-  font-weight: 700;
+  font-weight: 600;
   text-anchor: middle;
-  fill: #111111;
+  fill: #000000;
 }
 .t {
   font-size: 20px;
   text-anchor: middle;
-  fill: #111111;
+  fill: #000000;
 }
 .s {
   font-size: 18px;
   text-anchor: middle;
-  fill: #111111;
+  fill: #000000;
 }
 .blue {
-  fill: #1d4ed8;
-  font-weight: 700;
+  fill: #822433;
+  font-weight: 600;
 }
 .flow {
-  stroke: #111111;
+  stroke: #000000;
   stroke-width: 2.5;
   fill: none;
   marker-end: url(#pdM-k);
 }
 .flow.out {
-  stroke: #1d4ed8;
+  stroke: #822433;
   stroke-width: 3;
-  marker-end: url(#pdM-b);
+  marker-end: url(#pdM-r);
 }
 </style>

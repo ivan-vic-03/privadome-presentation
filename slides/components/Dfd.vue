@@ -6,7 +6,7 @@
  *
  * mode 'build'    : slide 3, the scenario assembled step by step
  * mode 'threats'  : slide 4, LINDDUN (circles) and STRIDE (squares) badges, analysis/linddun.md and stride.md
- * mode 'solution' : slide 6, what Privadome adds, in blue
+ * mode 'solution' : slide 6, what Privadome adds, in Rosso Sapienza
  * step            : pass $clicks from the slide
  */
 import { computed } from 'vue'
@@ -71,19 +71,13 @@ const stride: { id: string, x: number, s: Status }[] = [
 </script>
 
 <template>
-  <svg viewBox="0 0 880 420" class="pd-dfd" :class="{ muted }" role="img" aria-label="Data flow diagram of the delivery-drone scenario">
+  <svg viewBox="0 0 880 420" class="deck-dfd" :class="{ muted }" role="img" aria-label="Data flow diagram of the delivery-drone scenario">
     <defs>
       <marker id="pdA-k" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
-        <path d="M0,0 L10,5 L0,10 z" fill="#111111" />
+        <path d="M0,0 L10,5 L0,10 z" fill="#000000" />
       </marker>
-      <marker id="pdA-m" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
-        <path d="M0,0 L10,5 L0,10 z" fill="#555555" />
-      </marker>
-      <marker id="pdA-b" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
-        <path d="M0,0 L10,5 L0,10 z" fill="#1d4ed8" />
-      </marker>
-      <marker id="pdA-o" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
-        <path d="M0,0 L10,5 L0,10 z" fill="#c2410c" />
+      <marker id="pdA-r" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+        <path d="M0,0 L10,5 L0,10 z" fill="#822433" />
       </marker>
     </defs>
 
@@ -134,7 +128,7 @@ const stride: { id: string, x: number, s: Status }[] = [
 
     <!-- Privadome: PD-MPC on the citizen's phone -->
     <g v-if="shown.has('mpc')" class="add">
-      <text class="tag" x="8" y="280">PD-MPC</text>
+      <text class="tag" x="96" y="283">PD-MPC</text>
       <rect class="bound" x="5" y="290" width="195" height="120" />
       <text class="blabel" x="15" y="312">Phone</text>
       <rect class="el" x="20" y="330" width="165" height="56" rx="18" />
@@ -169,6 +163,7 @@ const stride: { id: string, x: number, s: Status }[] = [
 
     <!-- Threats: a naive query would send the citizen's location to the regulator -->
     <g v-if="shown.has('query')" class="threat">
+      <polyline class="hazard" points="85,150 85,20 850,20 850,98 792,98" />
       <polyline class="flow" points="85,150 85,20 850,20 850,98 792,98" />
       <text class="flbl" x="110" y="14">query: "my location"</text>
     </g>
@@ -205,94 +200,95 @@ const stride: { id: string, x: number, s: Status }[] = [
 </template>
 
 <style scoped>
-.pd-dfd {
+.deck-dfd {
   width: 100%;
   height: auto;
   overflow: visible;
 }
 .el {
   fill: #ffffff;
-  stroke: #111111;
+  stroke: #000000;
   stroke-width: 2.5;
 }
 .lbl {
   font-size: 20px;
-  fill: #111111;
+  fill: #000000;
   text-anchor: middle;
   dominant-baseline: central;
 }
 .flow {
   fill: none;
-  stroke: #111111;
+  stroke: #000000;
   stroke-width: 2.5;
   marker-end: url(#pdA-k);
 }
 .flbl {
   font-size: 18px;
-  fill: #111111;
+  fill: #000000;
 }
 .bound {
   fill: none;
-  stroke: #111111;
+  stroke: #000000;
   stroke-width: 2;
   stroke-dasharray: 8 6;
 }
 .blabel {
   font-size: 18px;
   font-style: italic;
-  fill: #111111;
+  fill: #000000;
 }
 
-/* Solution mode: the existing system steps back, Privadome's additions are blue. */
-.muted .base .el,
-.muted .base .bound {
-  stroke: #555555;
+/* Solution mode: the existing system steps back (warm-grey fill, thin lines), Privadome's additions are red. */
+.muted .base .el {
+  fill: #d7d3c7;
+  stroke-width: 1.5;
 }
+.muted .base .bound,
 .muted .base .flow {
-  stroke: #555555;
-  marker-end: url(#pdA-m);
-}
-.muted .base .lbl,
-.muted .base .flbl,
-.muted .base .blabel {
-  fill: #3a3a3a;
+  stroke-width: 1.5;
 }
 .add .el,
 .add .bound {
-  stroke: #1d4ed8;
+  stroke: #822433;
   stroke-width: 3;
 }
 .add .flow {
-  stroke: #1d4ed8;
+  stroke: #822433;
   stroke-width: 3;
-  marker-end: url(#pdA-b);
+  marker-end: url(#pdA-r);
 }
 .add .flow.both {
-  marker-start: url(#pdA-b);
+  marker-start: url(#pdA-r);
 }
 .add .lbl,
 .add .flbl,
 .add .blabel,
 .add-text {
-  fill: #1d4ed8;
-  font-weight: 700;
+  fill: #822433;
+  font-weight: 600;
 }
 .tag {
   font-size: 20px;
-  font-weight: 700;
-  fill: #1d4ed8;
+  font-weight: 600;
+  fill: #822433;
 }
 
-/* Threats */
+/* Threats: black dashes on a gold band; label in black on a gold halo. */
+.threat .hazard {
+  fill: none;
+  stroke: #d7a900;
+  stroke-width: 10;
+}
 .threat .flow {
-  stroke: #c2410c;
-  stroke-width: 3;
+  stroke-width: 2.5;
   stroke-dasharray: 10 6;
-  marker-end: url(#pdA-o);
 }
 .threat .flbl {
-  fill: #c2410c;
-  font-weight: 700;
+  font-weight: 600;
+  paint-order: stroke;
+  stroke: #d7a900;
+  stroke-width: 10px;
+  stroke-linejoin: round;
 }
 .badge circle,
 .badge rect {
@@ -300,14 +296,14 @@ const stride: { id: string, x: number, s: Status }[] = [
 }
 .badge text {
   font-size: 18px;
-  font-weight: 700;
+  font-weight: 600;
   text-anchor: middle;
   dominant-baseline: central;
 }
 .badge.addressed circle,
 .badge.addressed rect {
-  fill: #1d4ed8;
-  stroke: #1d4ed8;
+  fill: #822433;
+  stroke: #822433;
 }
 .badge.addressed text {
   fill: #ffffff;
@@ -315,21 +311,21 @@ const stride: { id: string, x: number, s: Status }[] = [
 .badge.partly circle,
 .badge.partly rect {
   fill: #ffffff;
-  stroke: #1d4ed8;
+  stroke: #822433;
 }
 .badge.partly text {
-  fill: #1d4ed8;
+  fill: #822433;
 }
 .badge.not circle,
 .badge.not rect {
-  fill: #c2410c;
-  stroke: #c2410c;
+  fill: #d7a900;
+  stroke: #000000;
 }
 .badge.not text {
-  fill: #ffffff;
+  fill: #000000;
 }
 .legend text {
   font-size: 18px;
-  fill: #111111;
+  fill: #000000;
 }
 </style>

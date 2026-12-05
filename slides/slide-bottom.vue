@@ -3,15 +3,15 @@
 </script>
 
 <template>
-  <div v-if="$page > 1" class="pd-page">{{ $page }}</div>
+  <div v-if="$page > 1" class="deck-page">{{ $page }}</div>
 </template>
 
 <style scoped>
-.pd-page {
+.deck-page {
   position: absolute;
   right: 24px;
   bottom: 14px;
   font-size: 14px;
-  color: #333333;
+  color: #000000;
 }
 </style>

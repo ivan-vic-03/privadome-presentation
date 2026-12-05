@@ -18,16 +18,13 @@ function cyl(x: number, y: number, w: number, h: number): string {
 </script>
 
 <template>
-  <svg viewBox="0 0 880 400" class="pd-ros" role="img" aria-label="PD-ROS flow redirection and audit trail">
+  <svg viewBox="0 0 880 400" class="deck-ros" role="img" aria-label="PD-ROS flow redirection and audit trail">
     <defs>
       <marker id="pdR-k" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
-        <path d="M0,0 L10,5 L0,10 z" fill="#111111" />
+        <path d="M0,0 L10,5 L0,10 z" fill="#000000" />
       </marker>
-      <marker id="pdR-b" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
-        <path d="M0,0 L10,5 L0,10 z" fill="#1d4ed8" />
-      </marker>
-      <marker id="pdR-o" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
-        <path d="M0,0 L10,5 L0,10 z" fill="#c2410c" />
+      <marker id="pdR-r" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+        <path d="M0,0 L10,5 L0,10 z" fill="#822433" />
       </marker>
     </defs>
 
@@ -45,6 +42,7 @@ function cyl(x: number, y: number, w: number, h: number): string {
 
     <!-- Today: raw feed straight to the apps -->
     <g v-if="step === 0" class="raw">
+      <polyline class="hazard" points="180,103 240,103 240,278 298,278" />
       <polyline class="flow" points="180,103 240,103 240,278 298,278" />
       <text class="flbl" x="250" y="190">VideoFeed (raw)</text>
     </g>
@@ -88,83 +86,89 @@ function cyl(x: number, y: number, w: number, h: number): string {
 </template>
 
 <style scoped>
-.pd-ros {
+.deck-ros {
   width: 100%;
   height: auto;
 }
 .el {
   fill: #ffffff;
-  stroke: #111111;
+  stroke: #000000;
   stroke-width: 2.5;
 }
 .lbl {
   font-size: 20px;
-  fill: #111111;
+  fill: #000000;
   text-anchor: middle;
   dominant-baseline: central;
 }
 .flow {
   fill: none;
-  stroke: #111111;
+  stroke: #000000;
   stroke-width: 2.5;
   marker-end: url(#pdR-k);
 }
 .flbl {
   font-size: 18px;
-  fill: #111111;
+  fill: #000000;
 }
 .bound {
   fill: none;
-  stroke: #111111;
+  stroke: #000000;
   stroke-width: 2;
   stroke-dasharray: 8 6;
 }
 .bound.blueb {
-  stroke: #1d4ed8;
+  stroke: #822433;
   stroke-width: 3;
 }
 .blabel {
   font-size: 18px;
   font-style: italic;
-  fill: #111111;
+  fill: #000000;
+}
+/* Threat: black dashes on a gold band; label in black on a gold halo. */
+.raw .hazard {
+  fill: none;
+  stroke: #d7a900;
+  stroke-width: 10;
 }
 .raw .flow {
-  stroke: #c2410c;
-  stroke-width: 3;
   stroke-dasharray: 10 6;
-  marker-end: url(#pdR-o);
 }
 .raw .flbl {
-  fill: #c2410c;
-  font-weight: 700;
+  font-weight: 600;
+  paint-order: stroke;
+  stroke: #d7a900;
+  stroke-width: 10px;
+  stroke-linejoin: round;
 }
 .add .el {
-  stroke: #1d4ed8;
+  stroke: #822433;
   stroke-width: 3;
 }
 .add .lbl {
-  fill: #1d4ed8;
-  font-weight: 700;
+  fill: #822433;
+  font-weight: 600;
 }
 .add .flow {
-  stroke: #1d4ed8;
+  stroke: #822433;
   stroke-width: 3;
-  marker-end: url(#pdR-b);
+  marker-end: url(#pdR-r);
 }
 .add .flow.both {
-  marker-start: url(#pdR-b);
+  marker-start: url(#pdR-r);
 }
 .add .flbl {
-  fill: #1d4ed8;
-  font-weight: 700;
+  fill: #822433;
+  font-weight: 600;
 }
 .add .flow.k {
-  stroke: #111111;
+  stroke: #000000;
   stroke-width: 2.5;
   marker-end: url(#pdR-k);
 }
 .add .flbl.k {
-  fill: #111111;
+  fill: #000000;
   font-weight: 400;
 }
 </style>

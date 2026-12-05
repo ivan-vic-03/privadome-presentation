@@ -8,6 +8,7 @@
  *   B behind      C = (0.0, -89.0) m   phi = 180 deg    near, not shortlisted
  *   C to the side C = (248.3, 22.2) m  phi = 84.88 deg  not near
  * step: pass $clicks (0 cone, 1 citizens, 2 vicinity test, 3 angle test).
+ * Red: flagged (shortlisted). Warm grey: ruled out.
  */
 withDefaults(defineProps<{ step?: number }>(), { step: 0 })
 
@@ -22,10 +23,10 @@ const vic = { x: O.x - 82.8, y: O.y - 111.2, w: 165.6, h: 222.4 }
 </script>
 
 <template>
-  <svg viewBox="0 0 880 400" class="pd-fov" role="img" aria-label="Field-of-view test on three citizens">
+  <svg viewBox="0 0 880 400" class="deck-fov" role="img" aria-label="Field-of-view test on three citizens">
     <defs>
       <marker id="pdF-k" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto">
-        <path d="M0,0 L10,5 L0,10 z" fill="#111111" />
+        <path d="M0,0 L10,5 L0,10 z" fill="#000000" />
       </marker>
     </defs>
 
@@ -76,81 +77,81 @@ const vic = { x: O.x - 82.8, y: O.y - 111.2, w: 165.6, h: 222.4 }
 </template>
 
 <style scoped>
-.pd-fov {
+.deck-fov {
   width: 100%;
   height: auto;
 }
 .t {
   font-size: 20px;
-  fill: #111111;
+  fill: #000000;
 }
 .cone {
-  fill: #e5e7eb;
+  fill: #d7d3c7;
   stroke: none;
 }
 .edge {
-  stroke: #111111;
+  stroke: #000000;
   stroke-width: 2;
 }
 .heading {
-  stroke: #111111;
+  stroke: #000000;
   stroke-width: 3;
   marker-end: url(#pdF-k);
 }
 .arc {
   fill: none;
-  stroke: #111111;
+  stroke: #000000;
   stroke-width: 2;
 }
 .drone {
-  fill: #111111;
+  fill: #000000;
 }
 .scale {
-  stroke: #111111;
+  stroke: #000000;
   stroke-width: 4;
 }
 .vic {
   fill: none;
-  stroke: #111111;
+  stroke: #000000;
   stroke-width: 2.5;
   stroke-dasharray: 8 6;
 }
 .person {
   fill: #ffffff;
-  stroke: #111111;
+  stroke: #000000;
   stroke-width: 3;
 }
 .person.yes {
-  fill: #1d4ed8;
-  stroke: #1d4ed8;
+  fill: #822433;
+  stroke: #822433;
 }
 .person.no {
-  fill: #c2410c;
-  stroke: #c2410c;
+  fill: #aaa38e;
+  stroke: #000000;
 }
 .ray {
   stroke-width: 2.5;
   stroke-dasharray: 6 5;
 }
 .yes-line {
-  stroke: #1d4ed8;
+  stroke: #822433;
 }
 .no-line {
-  stroke: #c2410c;
+  stroke: #000000;
 }
 .yes-text {
-  fill: #1d4ed8;
-  font-weight: 700;
+  fill: #822433;
+  font-weight: 600;
 }
 .no-text {
-  fill: #c2410c;
-  font-weight: 700;
+  fill: #000000;
+  font-weight: 600;
 }
 .rules .t {
-  fill: #3a3a3a;
+  fill: #000000;
 }
 .rules .t.on {
-  fill: #111111;
-  font-weight: 700;
+  fill: #000000;
+  font-weight: 600;
 }
 </style>

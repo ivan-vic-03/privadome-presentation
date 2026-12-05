@@ -56,6 +56,7 @@ The three marked ★ are the most likely; each has its answer location in the pa
 **Q10. Does regulation already make drones report their position?** (backup slide 19)
 - The paper cites the FAA rule for drones updating the FAA (p. 31).
 - The final rule (86 FR 4390) dropped network reporting: drones broadcast (86 FR 4393, 4507). A regulator with live positions needs a network or traffic-management service. See [`paper-errata.md`](paper-errata.md) E5.
+- In the EU, yes but only in U-space airspace designated by a Member State: the network identification service processes each drone's remote identification throughout the flight and passes it to "the relevant competent authorities" (Reg. 2021/664, Arts. 1(2), 3(2), 8; applies from 26 Jan 2023). Elsewhere, EU drones of class C1–C3 only broadcast locally (Reg. 2019/945, Annex, Parts 2–4). See [`background/01`](../background/01-delivery-drones-and-regulation.md).
 - Course link: lesson 12, slide 27, "Remote ID helps accountability but makes drones trackable".
 
 **Q11. What does the regulator learn in the published code?** (backup slide 18)

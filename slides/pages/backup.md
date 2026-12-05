@@ -1,5 +1,5 @@
 ---
-class: pd-backup
+class: deck-backup
 backup: true
 ---
 
@@ -28,7 +28,7 @@ A chosen threshold turns each query into a sign oracle for all drones: 21 querie
 -->
 
 ---
-class: pd-backup
+class: deck-backup
 backup: true
 ---
 
@@ -49,7 +49,7 @@ backup: true
 -->
 
 ---
-class: pd-backup
+class: deck-backup
 backup: true
 ---
 
@@ -76,7 +76,7 @@ backup: true
 -->
 
 ---
-class: pd-backup
+class: deck-backup
 backup: true
 ---
 
@@ -100,7 +100,7 @@ backup: true
 -->
 
 ---
-class: pd-backup
+class: deck-backup
 backup: true
 ---
 
@@ -123,7 +123,7 @@ backup: true
 -->
 
 ---
-class: pd-backup
+class: deck-backup
 backup: true
 ---
 
@@ -144,7 +144,7 @@ backup: true
 -->
 
 ---
-class: pd-backup
+class: deck-backup
 backup: true
 ---
 
@@ -162,10 +162,11 @@ backup: true
 <!--
 - none changes the main idea
 - FAA: regulator needs network Remote ID or UTM
+- EU: network ID to authorities, U-space only (Art. 8)
 -->
 
 ---
-class: pd-backup
+class: deck-backup
 backup: true
 ---
 

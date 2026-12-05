@@ -1,5 +1,9 @@
 # Privadome: paper presentation
 
+[![Slides: live](https://img.shields.io/badge/slides-live-822433)](https://ivan-vic-03.github.io/privadome-presentation/)
+[![PDF: download](https://img.shields.io/badge/PDF-download-822433)](https://ivan-vic-03.github.io/privadome-presentation/privadome-slides.pdf)
+[![GitHub Pages: deployments](https://img.shields.io/badge/GitHub%20Pages-deployments-000000)](https://github.com/ivan-vic-03/privadome-presentation/deployments/github-pages)
+
 A 15-minute talk, questions included, on
 
 > G. M. Pillai, A. Suresh, E. Gupta, V. Ganapathy, A. Patra. *Privadome: Delivery Drones and Citizen Privacy.*
@@ -17,6 +21,8 @@ for the course *Security and Privacy of Smart Environments* (MSc in Cybersecurit
 | [`scripts/`](scripts/) | Checks: slide lint, references, and re-computation of the paper's numbers |
 | [`docs/`](docs/) | The register of every source used, and how to get the paper |
 
+The slides and their PDF are built by CI and published on GitHub Pages ([`.github/workflows/pages.yml`](.github/workflows/pages.yml)); no PDF is kept in git.
+
 ## Quick start
 
 Requires Node.js 22.22 or later, pnpm 12 and Python 3.10 or later.
@@ -29,6 +35,12 @@ pnpm build            # static site in dist/site
 pnpm export           # dist/privadome-slides.pdf
 pnpm export:notes     # dist/privadome-notes.pdf
 ```
+
+## Licence
+
+Text, slides and figures: [CC BY 4.0](LICENSE), © 2026 Ivan Viceconti.
+Code (`scripts/`, `slides/components/`, `slides/styles/`, configuration): [MIT](LICENSE-CODE).
+Quoted sources keep their own terms; the paper is not part of this repository.
 
 ## Rules
 

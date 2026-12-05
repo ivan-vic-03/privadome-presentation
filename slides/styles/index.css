@@ -1,33 +1,60 @@
 /*
- * High-contrast theme for a weak projector (Lafferty: black on white, 20-36 pt,
- * sentence case, colour only for comparisons). Two accents:
- *   --pd-blue   what Privadome adds or addresses
- *   --pd-orange threats and gaps that remain
- * Selectors are scoped to .slidev-layout so the presenter UI keeps its own style.
+ * Sapienza institutional style for a projected talk.
+ * Source: Sapienza University of Rome, Manuale di Identità Visiva, "Elementi base"
+ * (January 2024 PDF): typefaces p. 12, institutional colours p. 13, complementary colours p. 14.
+ *   Typeface  Open Sans semibold, regular, light (Arial when Open Sans is missing).
+ *   Red       Rosso Sapienza, PMS 202 EC, HTML 822433.
+ *   Black     PMS Black EC, HTML 000000.
+ *   Gold      PMS 110 EC, RGB 215, 169, 0     (complementary palette for charts, tables, text boxes).
+ *   Warm grey PMS 7536 EC, RGB 170, 163, 142  and  PMS 7534 EC, RGB 215, 211, 199.
+ * Meaning on the slides (Lafferty: colour only for comparisons):
+ *   red        what Privadome adds or addresses;
+ *   gold       threats and gaps, always as a fill under black text or black dashes
+ *              (gold on white is 2.2:1, too light for text or thin lines);
+ *   warm grey  the existing system and comparison bars, as fills under black.
+ * Every selector is scoped to .slidev-layout or a deck-* class, so the presenter UI keeps its own style.
+ * Contrast ratios: scripts/check_contrast.py.
  */
-:root {
-  --pd-ink: #111111;
-  --pd-muted: #3a3a3a;
-  --pd-blue: #1d4ed8;
-  --pd-orange: #c2410c;
-  --pd-paper: #ffffff;
-}
+@import '@fontsource/open-sans/300.css';
+@import '@fontsource/open-sans/400.css';
+@import '@fontsource/open-sans/400-italic.css';
+@import '@fontsource/open-sans/600.css';
 
 .slidev-layout {
-  font-family: Arial, Helvetica, 'Liberation Sans', sans-serif;
-  color: var(--pd-ink);
-  background: var(--pd-paper);
+  --deck-ink: #000000;
+  --deck-red: #822433;
+  --deck-gold: #d7a900;
+  --deck-warm: #aaa38e;
+  --deck-warm-light: #d7d3c7;
+  --deck-paper: #ffffff;
+
+  position: relative;
+  font-family: 'Open Sans', Arial, sans-serif;
+  font-weight: 400;
+  color: var(--deck-ink);
+  background: var(--deck-paper);
   font-size: 24px;
   line-height: 1.35;
-  padding: 32px 56px 44px;
+  padding: 36px 56px 44px;
+}
+
+/* Institutional red band along the top edge of every slide except the cover. */
+.slidev-layout:not(.cover)::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 8px;
+  background: var(--deck-red);
 }
 
 .slidev-layout h1 {
   font-size: 30px;
-  font-weight: 700;
+  font-weight: 600;
   line-height: 1.2;
   margin: 0 0 10px;
-  color: var(--pd-ink);
+  color: var(--deck-ink);
   opacity: 1;
 }
 
@@ -37,64 +64,68 @@
 
 .slidev-layout p,
 .slidev-layout li {
-  color: var(--pd-ink);
+  color: var(--deck-ink);
 }
 
 .slidev-layout strong {
-  font-weight: 700;
+  font-weight: 600;
 }
 
-.slidev-layout .pd-blue {
-  color: var(--pd-blue);
+.slidev-layout .deck-red {
+  color: var(--deck-red);
+  font-weight: 600;
 }
 
-.slidev-layout .pd-orange {
-  color: var(--pd-orange);
-}
-
-.slidev-layout .pd-muted {
-  color: var(--pd-muted);
+/* Black text on a gold field: a threat or a gap. */
+.slidev-layout .deck-gap {
+  background: var(--deck-gold);
+  color: var(--deck-ink);
+  padding: 0 8px;
 }
 
 /* Large single figure, e.g. the hook statistic. */
-.slidev-layout .pd-big {
+.slidev-layout .deck-big {
   font-size: 120px;
-  font-weight: 700;
+  font-weight: 600;
   line-height: 1;
 }
 
 /* Text slides: one idea per line, revealed one at a time. */
-.slidev-layout .pd-points {
+.slidev-layout .deck-points {
   font-size: 30px;
   line-height: 1.5;
 }
 
-/* Three-column keyword layout (limitations, why this paper). */
-.slidev-layout .pd-three {
+/* Three-column keyword layout (why this paper, limitations). */
+.slidev-layout .deck-three {
   display: grid;
   grid-template-columns: repeat(3, 1fr);
   gap: 28px;
   margin-top: 24px;
 }
 
-.slidev-layout .pd-three > div {
-  border-top: 6px solid var(--pd-ink);
+.slidev-layout .deck-three > div {
+  border-top: 6px solid var(--deck-red);
   padding-top: 12px;
 }
 
-.slidev-layout .pd-three .pd-key {
+.slidev-layout .deck-three.deck-gaps > div {
+  border-top-color: var(--deck-gold);
+}
+
+.slidev-layout .deck-three .deck-key {
   font-size: 32px;
-  font-weight: 700;
+  font-weight: 600;
   margin-bottom: 6px;
 }
 
-.slidev-layout .pd-three .pd-sub {
+.slidev-layout .deck-three .deck-sub {
   font-size: 24px;
 }
 
 /* Backup slides may be denser, never below 20 px. */
-.slidev-layout.pd-backup,
-.slidev-layout .pd-backup {
+.slidev-layout.deck-backup,
+.slidev-layout .deck-backup {
   font-size: 20px;
 }
 
@@ -105,33 +136,47 @@
 
 .slidev-layout th,
 .slidev-layout td {
-  border-bottom: 1px solid #999999;
+  border-bottom: 1px solid var(--deck-ink);
   padding: 4px 10px;
   text-align: left;
 }
 
 .slidev-layout th {
-  font-weight: 700;
+  font-weight: 600;
+  background: var(--deck-warm-light);
 }
 
 .slidev-layout svg text {
-  font-family: Arial, Helvetica, 'Liberation Sans', sans-serif;
+  font-family: 'Open Sans', Arial, sans-serif;
 }
 
-/* Title slide: keep full contrast (the default theme fades the line after h1). */
-.slidev-layout.cover h1 {
-  font-size: 46px;
+/* Cover: title block on a red field, white text (9.3:1). */
+.slidev-layout.cover {
+  padding-top: 0;
+}
+
+.slidev-layout .deck-band {
+  background: var(--deck-red);
+  margin: 0 -56px;
+  padding: 40px 56px 26px;
+}
+
+.slidev-layout .deck-band h1 {
+  font-size: 44px;
   line-height: 1.15;
-  margin-bottom: 18px;
+  margin-bottom: 16px;
+  color: var(--deck-paper);
 }
 
-.slidev-layout.cover h1 + p,
-.slidev-layout.cover p {
+.slidev-layout .deck-band p,
+.slidev-layout .deck-band a {
   opacity: 1;
   font-size: 22px;
+  color: var(--deck-paper);
+  border-color: var(--deck-paper);
 }
 
-.slidev-layout .pd-presenter {
+.slidev-layout .deck-presenter {
   margin-top: 22px;
   font-size: 22px;
 }
