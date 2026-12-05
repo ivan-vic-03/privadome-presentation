@@ -11,6 +11,8 @@ Python 3.10 or later, standard library only. Run from the repository root, or al
 | `check_geometry.py` | The field-of-view test of Algorithm 1 and the worked example on slide 7 |
 | `check_leakage.py` | Own analysis: what Algorithm 2's outputs reveal about the drones (hypotheses H1–H3) |
 | `check_contrast.py` | Colour contrast of text and graphics against WCAG 2.2 (4.5:1 text, 3:1 graphics) |
+| `check_pdf.py` | Exported PDFs are not blank: at least one page and one embedded font (run after `pnpm export`) |
+| `retry_export.sh` | Runs an export again, up to 3 times, until `check_pdf.py` accepts the PDF (used by CI) |
 | `run_checks.py` | Runs all of the above; exit status 1 if any fails |
 
 Each script prints what it compares and exits with status 1 on a mismatch.
