@@ -1,6 +1,6 @@
 <script setup lang="ts">
 /*
- * Minimal bar chart: one series, value printed on each bar, optional error bars.
+ * Minimal bar chart: one series, value printed on each bar, optional error bars (top and bottom caps).
  * Axis title above the plot, category axis title below (Lafferty: label axes, show the data).
  * Category labels may contain '\n' for two lines.
  */
@@ -17,10 +17,10 @@ const props = withDefaults(defineProps<{
   highlight?: number
 }>(), { xlabel: '', errors: () => [], highlight: -1 })
 
-const X0 = 20
-const X1 = 270
+const X0 = 10
+const X1 = 276
 const Y0 = 60
-const Y1 = 236
+const Y1 = 232
 
 const bars = computed(() => {
   const n = props.values.length
@@ -54,9 +54,10 @@ const bars = computed(() => {
       <g v-if="b.hasErr" class="err">
         <line :x1="b.cx" :y1="b.eTop" :x2="b.cx" :y2="b.eBot" />
         <line :x1="b.cx - 6" :y1="b.eTop" :x2="b.cx + 6" :y2="b.eTop" />
+        <line :x1="b.cx - 6" :y1="b.eBot" :x2="b.cx + 6" :y2="b.eBot" />
       </g>
       <text :class="['val', { hi: b.hi }]" :x="b.cx" :y="Math.min(b.y, b.eTop) - 8">{{ b.label }}</text>
-      <text v-for="(line, j) in b.cat" :key="j" class="cat" :x="b.cx" :y="Y1 + 22 + j * 20">{{ line }}</text>
+      <text v-for="(line, j) in b.cat" :key="j" class="cat" :x="b.cx" :y="Y1 + 24 + j * 21">{{ line }}</text>
     </g>
     <text class="xlabel" :x="(X0 + X1) / 2" y="302">{{ xlabel }}</text>
   </svg>
@@ -69,7 +70,7 @@ const bars = computed(() => {
   overflow: visible;
 }
 .title {
-  font-size: 20px;
+  font-size: 21px;
   font-weight: 600;
   fill: #000000;
 }
@@ -91,7 +92,7 @@ const bars = computed(() => {
   stroke-width: 2;
 }
 .val {
-  font-size: 18px;
+  font-size: 19.5px;
   text-anchor: middle;
   fill: #000000;
 }
@@ -100,12 +101,12 @@ const bars = computed(() => {
   fill: #822433;
 }
 .cat {
-  font-size: 18px;
+  font-size: 19.5px;
   text-anchor: middle;
   fill: #000000;
 }
 .xlabel {
-  font-size: 18px;
+  font-size: 20px;
   text-anchor: middle;
   fill: #000000;
 }

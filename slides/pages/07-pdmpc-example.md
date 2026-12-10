@@ -6,7 +6,7 @@ clicks: 3
 
 <FovExample :step="$clicks" />
 
-<Cite>Algorithm 1 (pp. 33–34). Illustrative camera d = 6 mm, f = 4 mm: θ = arctan(d/2f) = 36.9° (p. 33). 0.001° ≈ 111 m (p. 35).
+<Cite>Algorithms 1–2 (pp. 33–35). Illustrative camera d = 6 mm, f = 4 mm: θ = arctan(d/2f) = 36.9° (p. 33). 0.001° ≈ 111 m (p. 35).
 Values from scripts/check_geometry.py.</Cite>
 
 <!--

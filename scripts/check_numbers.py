@@ -52,6 +52,7 @@ info("flights per hour, uniform density", f"{per_km2 * 100e-6:.3f} over 100 m^2,
 # p. 35, p. 44: circuit and traffic sizes (ratios are not printed by the paper).
 info("GC 685 MB / secret sharing 6.5 MB", f"{685 / 6.5:.0f}x (paper quotes GC as '10-100x' larger)")
 info("early termination 21.5 MB -> 45.1 KB", f"{21.5e3 / 45.1:.0f}x less per iteration")
+info("1-drone 45.1 KB vs n=1000 6.59 KB/drone", f"{45.1 / (fig3[1000] * 1000 / 1000):.1f}x lower per drone when batched")
 info("Boolean comparison 104.7 MB / Algorithm 2 6.59 MB", f"{104.7 / 6.59:.1f}x")
 info("Haversine 179.9 KB / coordinate difference 0.239 KB", f"{179.9 / 0.239:.0f}x")
 
@@ -65,7 +66,7 @@ for label, base, new, stated, diff in (
 ):
     check(f"PD-ROS {label} increase %", (new - base) / base * 100, stated, 0.01, diff)
 info("250 frames at 30 fps", f"{250 / 30:.2f} s of video; baseline run 16.643 s (not explained)")
-info("cam2image launch with PD-ROS", f"{10.66 / 4.78:.2f}x the 4.78 s baseline")
+info("cam2image launch with PD-ROS", f"{10.66 / 4.78:.2f}x (+{(10.66 - 4.78) / 4.78 * 100:.1f}%) the 4.78 s baseline")
 
 # Fig. 4 (p. 37) versus the text "approximately 16 +/- 4 seconds" (n = 1000, WAN).
 check("WAN mean latency n=1000 (s)", 16.33, 16, 0.5)

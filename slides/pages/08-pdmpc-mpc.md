@@ -13,8 +13,8 @@ clicks: 3
 - click: secret shares, two parties
 - click: all n drones, same work
 - no count of nearby drones (GC leaks it, p. 44)
-- click: last step on phone, "early termination"
-- arccos, sqrt, division outside MPC
-- 21.5 MB → 45.1 KB per drone
+- click: early termination on phone (arccos, sqrt, div)
+- 1-drone 21.5 MB → 45.1 KB; batched 6.6 KB/drone
+- arithmetic only avoids Boolean switch: 104.7 → 6.59 MB
 - price: per-drone values reach citizen
 -->

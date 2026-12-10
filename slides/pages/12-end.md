@@ -1,8 +1,6 @@
 # A privacy dome, for drones that play by the rules
 
-<div style="width: 90%; margin: 0 auto">
 <Dfd mode="solution" :step="3" />
-</div>
 
 <!--
 - back to 88%

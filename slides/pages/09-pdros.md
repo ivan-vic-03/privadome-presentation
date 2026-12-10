@@ -13,8 +13,8 @@ clicks: 3
 - click: Sanitizer-FE only VideoFeed subscriber
 - SMC → secure world, box blur
 - apps read PrivVideoFeed
-- click: launcher stores manifests
-- logger attests kernel, ROS 2, SROS per launch
+- click: launcher sends SROS manifests to secure world
+- secure-world logger attests kernel, ROS 2, SROS
 - click: citizen gets signed, time-stamped trail
 - checks: integrity, Sanitizer-FE, pub/sub (pp. 38–39)
 -->
