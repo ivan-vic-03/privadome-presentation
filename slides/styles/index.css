@@ -129,6 +129,12 @@
   font-size: 20px;
 }
 
+.slidev-layout.deck-backup th,
+.slidev-layout.deck-backup td {
+  padding: 2px 10px;
+  line-height: 1.22;
+}
+
 .slidev-layout table {
   border-collapse: collapse;
   font-size: 20px;

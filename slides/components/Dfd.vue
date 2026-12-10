@@ -6,7 +6,7 @@
  *
  * mode 'build'    : slide 3, the scenario assembled step by step
  * mode 'threats'  : slide 4, LINDDUN (circles) and STRIDE (squares) badges, analysis/linddun.md and stride.md
- * mode 'solution' : slide 6, what Privadome adds, in Rosso Sapienza
+ * mode 'solution' : slide 6 & 12, what Privadome adds, in Rosso Sapienza
  * step            : pass $clicks from the slide
  */
 import { computed } from 'vue'
@@ -42,36 +42,43 @@ const shown = computed(() => {
 
 const muted = computed(() => props.mode === 'solution')
 
+// Drone trust boundary adapts to mode so Slides 3 and 4 have no empty lower half.
+const droneBoundHeight = computed(() => {
+  if (props.mode === 'solution') return 342
+  if (props.mode === 'threats') return 208
+  return 166
+})
+
 // Cylinder (data store) outline: full top ellipse, sides, front bottom arc.
 function cyl(x: number, y: number, w: number, h: number): string {
   const rx = w / 2
-  const ry = 9
+  const ry = 8
   return `M${x},${y + ry} a${rx},${ry} 0 0,0 ${w},0 a${rx},${ry} 0 0,0 ${-w},0 `
     + `v${h - 2 * ry} a${rx},${ry} 0 0,0 ${w},0 v${-(h - 2 * ry)}`
 }
 
-// LINDDUN (circle) and STRIDE (square) badges with the status of analysis/linddun.md and stride.md.
+// LINDDUN (circle) and STRIDE (square) badges matching the starred rows of analysis/linddun.md and stride.md.
 type Status = 'addressed' | 'partly' | 'not'
 const linddun: { id: string, x: number, y: number, s: Status }[] = [
-  { id: 'U', x: 24, y: 150, s: 'addressed' }, // U1: bystander unaware, cannot object
-  { id: 'I', x: 210, y: 132, s: 'partly' }, // I1: faces identify bystanders
-  { id: 'DD', x: 505, y: 205, s: 'partly' }, // DD1: raw video stored or uploaded
-  { id: 'NC', x: 642, y: 352, s: 'partly' }, // NC1: operator breaks promises
+  { id: 'U', x: 24, y: 144, s: 'addressed' }, // U1: bystander unaware, cannot object
+  { id: 'I', x: 184, y: 118, s: 'partly' }, // I1: faces identify bystanders
+  { id: 'DD', x: 518, y: 196, s: 'partly' }, // DD1: raw video stored or uploaded
+  { id: 'NC', x: 632, y: 348, s: 'partly' }, // NC1: operator breaks promises
 ]
 const query: { id: string, x: number, y: number, s: Status }[] = [
-  { id: 'L', x: 380, y: 20, s: 'partly' }, // L1: queries linked into a trace
-  { id: 'D', x: 430, y: 20, s: 'addressed' }, // D1: regulator detects that drones are near
-  { id: 'DD', x: 480, y: 20, s: 'addressed' }, // DD3: citizen location disclosed to regulator
+  { id: 'L', x: 392, y: 22, s: 'partly' }, // L1: queries linked into a trace
+  { id: 'D', x: 444, y: 22, s: 'addressed' }, // D1: regulator detects that drones are near
+  { id: 'DD', x: 496, y: 22, s: 'addressed' }, // DD3: citizen location disclosed to regulator
 ]
 const stride: { id: string, x: number, s: Status }[] = [
-  { id: 'T', x: 250, s: 'partly' }, // T1: normal world changed after attestation (TOCTOU)
-  { id: 'I', x: 292, s: 'not' }, // I1: ROS app bypasses SROS or uses a covert bit
-  { id: 'E', x: 334, s: 'not' }, // E1: zero-day in kernel, ROS 2 or SROS
+  { id: 'T', x: 274, s: 'partly' }, // T1: normal world changed after attestation (TOCTOU)
+  { id: 'I', x: 326, s: 'not' }, // I1: ROS app bypasses SROS or uses a covert bit
+  { id: 'E', x: 378, s: 'not' }, // E1: zero-day in kernel, ROS 2 or SROS
 ]
 </script>
 
 <template>
-  <svg viewBox="0 0 880 420" class="deck-dfd" :class="{ muted }" role="img" aria-label="Data flow diagram of the delivery-drone scenario">
+  <svg viewBox="0 0 880 400" class="deck-dfd" :class="{ muted }" role="img" aria-label="Data flow diagram of the delivery-drone scenario">
     <defs>
       <marker id="pdA-k" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
         <path d="M0,0 L10,5 L0,10 z" fill="#000000" />
@@ -83,117 +90,122 @@ const stride: { id: string, x: number, s: Status }[] = [
 
     <!-- Trust boundaries -->
     <g v-if="shown.has('bounds')" class="base">
-      <rect class="bound" x="220" y="40" width="360" height="370" />
-      <text class="blabel" x="232" y="60">Drone (operator)</text>
-      <rect class="bound" x="610" y="40" width="265" height="175" />
-      <text class="blabel" x="620" y="60">Regulatory authority</text>
-      <rect class="bound" x="610" y="228" width="265" height="182" />
-      <text class="blabel" x="620" y="250">Operator cloud</text>
+      <rect class="bound" x="244" y="52" width="350" :height="droneBoundHeight" />
+      <text class="blabel" x="256" y="73">Drone (operator)</text>
+      <rect class="bound" x="618" y="52" width="256" height="166" />
+      <text class="blabel" x="630" y="73">Regulatory authority</text>
+      <rect class="bound" x="618" y="230" width="256" height="94" />
+      <text class="blabel" x="630" y="251">Operator cloud</text>
     </g>
 
-    <!-- Bystander films by the drone camera -->
+    <!-- Bystander filmed by the drone camera -->
     <g v-if="shown.has('base0')" class="base">
-      <rect class="el" x="10" y="150" width="150" height="56" />
-      <text class="lbl" x="85" y="178">Bystander</text>
-      <rect class="el" x="240" y="150" width="180" height="56" rx="18" />
-      <text class="lbl" x="330" y="178">Camera + apps</text>
-      <line class="flow" x1="160" y1="178" x2="238" y2="178" />
-      <text class="flbl" x="165" y="168">image</text>
+      <rect class="el" x="6" y="144" width="140" height="50" />
+      <text class="lbl" x="76" y="169">Bystander</text>
+      <rect class="el" x="262" y="144" width="180" height="50" rx="18" />
+      <text class="lbl" x="352" y="169">Camera + apps</text>
+      <line class="flow" x1="146" y1="169" x2="260" y2="169" />
+      <text class="flbl" x="182" y="159" text-anchor="middle">image</text>
     </g>
 
-    <!-- Footage to the operator -->
+    <!-- Footage to the operator cloud, then external entity Delivery company -->
     <g v-if="shown.has('base1')" class="base">
-      <path class="el" :d="cyl(625, 262, 130, 60)" />
-      <text class="lbl" x="690" y="300">Footage</text>
-      <rect class="el" x="640" y="352" width="220" height="48" />
-      <text class="lbl" x="750" y="376">Delivery company</text>
-      <polyline class="flow" points="420,178 595,178 595,297 623,297" />
-      <line class="flow" x1="690" y1="322" x2="690" y2="350" />
+      <path class="el" :d="cyl(652, 258, 148, 56)" />
+      <text class="lbl" x="726" y="292">Footage</text>
+      <rect class="el" x="632" y="348" width="228" height="46" />
+      <text class="lbl" x="746" y="371">Delivery company</text>
+      <polyline class="flow" points="442,169 605,169 605,286 650,286" />
+      <line class="flow" x1="726" y1="314" x2="726" y2="346" />
+      <text class="flbl" x="738" y="339">video</text>
     </g>
-    <text v-if="shown.has('base1') && !shown.has('ros')" class="flbl" x="505" y="166" text-anchor="middle">raw video</text>
-    <text v-if="shown.has('ros')" class="flbl add-text" x="505" y="166" text-anchor="middle">blurred video</text>
+    <text v-if="shown.has('base1') && !shown.has('ros')" class="flbl" x="518" y="159" text-anchor="middle">raw video</text>
+    <text v-if="shown.has('ros')" class="flbl add-text" x="518" y="159" text-anchor="middle">blurred video</text>
 
     <!-- Location reporting to the regulator -->
     <g v-if="shown.has('base2')" class="base">
-      <rect class="el" x="240" y="70" width="180" height="56" rx="18" />
-      <text class="lbl" x="330" y="98">Location report</text>
-      <rect class="el" x="630" y="70" width="160" height="56" rx="18" />
-      <text class="lbl" x="710" y="98">Regulator</text>
-      <path class="el" :d="cyl(630, 146, 170, 60)" />
-      <text class="lbl" x="715" y="184">Drone locations</text>
-      <line class="flow" x1="420" y1="98" x2="628" y2="98" />
-      <text class="flbl" x="525" y="88" text-anchor="middle">ID, position</text>
-      <line class="flow" x1="710" y1="126" x2="710" y2="144" />
+      <rect class="el" x="262" y="80" width="180" height="50" rx="18" />
+      <text class="lbl" x="352" y="105">Location report</text>
+      <rect class="el" x="644" y="80" width="164" height="50" rx="18" />
+      <text class="lbl" x="726" y="105">Regulator</text>
+      <path class="el" :d="cyl(634, 152, 184, 56)" />
+      <text class="lbl" x="726" y="186">Drone locations</text>
+      <line class="flow" x1="442" y1="105" x2="642" y2="105" />
+      <text class="flbl" x="518" y="95" text-anchor="middle">ID, position</text>
+      <line class="flow" x1="726" y1="130" x2="726" y2="150" />
+      <text class="flbl" x="738" y="146">log</text>
     </g>
 
     <!-- Privadome: PD-MPC on the citizen's phone -->
     <g v-if="shown.has('mpc')" class="add">
-      <text class="tag" x="96" y="283">PD-MPC</text>
-      <rect class="bound" x="5" y="290" width="195" height="120" />
-      <text class="blabel" x="15" y="312">Phone</text>
-      <rect class="el" x="20" y="330" width="165" height="56" rx="18" />
-      <text class="lbl" x="102" y="358">Citizen app</text>
-      <line class="flow" x1="85" y1="206" x2="85" y2="328" />
-      <text class="flbl" x="93" y="252">location</text>
-      <polyline class="flow both" points="185,350 213,350 213,20 850,20 850,98 792,98" />
-      <text class="flbl" x="236" y="14">secret shares only</text>
+      <rect class="bound" x="6" y="274" width="194" height="120" />
+      <text class="blabel" x="16" y="296">Phone</text>
+      <text class="tag" x="190" y="296" text-anchor="end">PD-MPC</text>
+      <rect class="el" x="18" y="318" width="170" height="52" rx="18" />
+      <text class="lbl" x="103" y="344">Citizen app</text>
+      <line class="flow" x1="88" y1="194" x2="88" y2="316" />
+      <text class="flbl" x="98" y="242">location</text>
+      <polyline class="flow both" points="188,334 226,334 226,26 848,26 848,105 810,105" />
+      <text class="flbl" x="246" y="18">secret shares only</text>
     </g>
 
     <!-- Privadome: PD-ROS in the drone's secure world -->
     <g v-if="shown.has('ros')" class="add">
-      <text class="tag" x="500" y="284">PD-ROS</text>
-      <rect class="bound" x="290" y="262" width="285" height="140" />
-      <text class="blabel" x="300" y="394">Secure world</text>
-      <rect class="el" x="300" y="300" width="135" height="56" rx="18" />
-      <text class="lbl" x="367" y="328">Sanitizer</text>
-      <path class="el" :d="cyl(455, 294, 115, 70)" />
-      <text class="lbl" x="512" y="336">Audit trail</text>
-      <line class="flow" x1="330" y1="206" x2="330" y2="298" />
-      <text class="flbl" x="338" y="246">frames</text>
-      <line class="flow" x1="405" y1="300" x2="405" y2="208" />
-      <text class="flbl" x="413" y="246">blurred</text>
-      <line class="flow" x1="435" y1="328" x2="453" y2="328" />
+      <text class="tag" x="578" y="236" text-anchor="end">PD-ROS</text>
+      <rect class="bound" x="262" y="244" width="316" height="136" />
+      <text class="blabel" x="568" y="265" text-anchor="end">Secure world</text>
+      <rect class="el" x="276" y="274" width="134" height="54" rx="18" />
+      <text class="lbl" x="343" y="290">Sanitizer</text>
+      <text class="lbl" x="343" y="312">+ logger</text>
+      <path class="el" :d="cyl(440, 274, 126, 56)" />
+      <text class="lbl" x="503" y="308">Audit trail</text>
+      <line class="flow" x1="330" y1="194" x2="330" y2="272" />
+      <text class="flbl" x="322" y="226" text-anchor="end">frames</text>
+      <line class="flow" x1="378" y1="274" x2="378" y2="196" />
+      <text class="flbl" x="392" y="226">blurred</text>
+      <line class="flow" x1="410" y1="302" x2="438" y2="302" />
     </g>
 
-    <!-- Privadome: audit request and signed trail -->
+    <!-- Privadome: audit request and signed trail directly to Audit trail -->
     <g v-if="shown.has('audit')" class="add">
-      <polyline class="flow both" points="185,372 260,372 260,345 298,345" />
-      <text class="flbl" x="228" y="398">audit</text>
+      <polyline class="flow both" points="188,358 503,358 503,332" />
+      <text class="flbl" x="344" y="349" text-anchor="middle">audit</text>
     </g>
 
     <!-- Threats: a naive query would send the citizen's location to the regulator -->
     <g v-if="shown.has('query')" class="threat">
-      <polyline class="hazard" points="85,150 85,20 850,20 850,98 792,98" />
-      <polyline class="flow" points="85,150 85,20 850,20 850,98 792,98" />
-      <text class="flbl" x="110" y="14">query: "my location"</text>
+      <polyline class="hazard" points="76,144 76,22 848,22 848,105 810,105" />
+      <polyline class="flow" points="76,144 76,22 848,22 848,105 810,105" />
+      <rect class="pill" x="104" y="6" width="234" height="32" rx="4" />
+      <text class="flbl pill-text" x="221" y="23">query: "my location"</text>
     </g>
 
     <!-- Threat badges -->
     <g v-if="shown.has('linddun')">
       <g v-for="b in linddun" :key="`l-${b.id}-${b.x}`" :class="['badge', b.s]">
-        <circle :cx="b.x" :cy="b.y" r="20" />
+        <circle :cx="b.x" :cy="b.y" r="19" />
         <text :x="b.x" :y="b.y + 1">{{ b.id }}</text>
       </g>
       <g class="legend">
-        <g class="badge addressed"><circle cx="24" cy="318" r="12" /></g>
-        <text x="44" y="324">addressed</text>
-        <g class="badge partly"><circle cx="24" cy="350" r="12" /></g>
-        <text x="44" y="356">partly</text>
-        <g class="badge not"><circle cx="24" cy="382" r="12" /></g>
-        <text x="44" y="388">not addressed</text>
-        <text x="12" y="414">○ LINDDUN   □ STRIDE</text>
+        <g class="badge addressed"><circle cx="22" cy="284" r="12" /></g>
+        <text x="44" y="291">addressed</text>
+        <g class="badge partly"><circle cx="22" cy="318" r="12" /></g>
+        <text x="44" y="325">partly</text>
+        <g class="badge not"><circle cx="22" cy="352" r="12" /></g>
+        <text x="44" y="359">not addressed</text>
+        <text x="10" y="390">○ LINDDUN</text>
+        <text x="132" y="390">□ STRIDE</text>
       </g>
     </g>
     <g v-if="shown.has('query')">
       <g v-for="b in query" :key="`q-${b.id}-${b.x}`" :class="['badge', b.s]">
-        <circle :cx="b.x" :cy="b.y" r="20" />
+        <circle :cx="b.x" :cy="b.y" r="19" />
         <text :x="b.x" :y="b.y + 1">{{ b.id }}</text>
       </g>
     </g>
     <g v-if="shown.has('stride')">
       <g v-for="b in stride" :key="`s-${b.id}`" :class="['badge', b.s]">
-        <rect :x="b.x" y="214" width="36" height="36" />
-        <text :x="b.x + 18" y="233">{{ b.id }}</text>
+        <rect :x="b.x" y="208" width="36" height="36" />
+        <text :x="b.x + 18" y="227">{{ b.id }}</text>
       </g>
     </g>
   </svg>
@@ -211,7 +223,7 @@ const stride: { id: string, x: number, s: Status }[] = [
   stroke-width: 2.5;
 }
 .lbl {
-  font-size: 20px;
+  font-size: 20.5px;
   fill: #000000;
   text-anchor: middle;
   dominant-baseline: central;
@@ -223,7 +235,7 @@ const stride: { id: string, x: number, s: Status }[] = [
   marker-end: url(#pdA-k);
 }
 .flbl {
-  font-size: 18px;
+  font-size: 20px;
   fill: #000000;
 }
 .bound {
@@ -233,7 +245,7 @@ const stride: { id: string, x: number, s: Status }[] = [
   stroke-dasharray: 8 6;
 }
 .blabel {
-  font-size: 18px;
+  font-size: 20px;
   font-style: italic;
   fill: #000000;
 }
@@ -268,12 +280,12 @@ const stride: { id: string, x: number, s: Status }[] = [
   font-weight: 600;
 }
 .tag {
-  font-size: 20px;
+  font-size: 20.5px;
   font-weight: 600;
   fill: #822433;
 }
 
-/* Threats: black dashes on a gold band; label in black on a gold halo. */
+/* Threats: black dashes on a gold band; label in a solid gold pill for crisp readability. */
 .threat .hazard {
   fill: none;
   stroke: #d7a900;
@@ -283,19 +295,22 @@ const stride: { id: string, x: number, s: Status }[] = [
   stroke-width: 2.5;
   stroke-dasharray: 10 6;
 }
-.threat .flbl {
+.threat .pill {
+  fill: #d7a900;
+  stroke: #000000;
+  stroke-width: 1.5;
+}
+.threat .pill-text {
   font-weight: 600;
-  paint-order: stroke;
-  stroke: #d7a900;
-  stroke-width: 10px;
-  stroke-linejoin: round;
+  text-anchor: middle;
+  dominant-baseline: central;
 }
 .badge circle,
 .badge rect {
   stroke-width: 3;
 }
 .badge text {
-  font-size: 18px;
+  font-size: 19px;
   font-weight: 600;
   text-anchor: middle;
   dominant-baseline: central;
@@ -325,7 +340,7 @@ const stride: { id: string, x: number, s: Status }[] = [
   fill: #000000;
 }
 .legend text {
-  font-size: 18px;
+  font-size: 20px;
   fill: #000000;
 }
 </style>
