@@ -6,7 +6,7 @@ Slidev deck. Entry point [`slides.md`](slides.md) holds the configuration and im
 |---|---|
 | `pages/01-…12-*.md` | Main slides, one file each, with presenter notes in the final `<!-- -->` block |
 | `pages/backup.md` | Backup slides for questions (13–20) |
-| `components/` | `Dfd` (data flow diagram, three modes), `FovExample`, `MpcFlow`, `PdRosFlow`, `BarChart`, `Cite` |
+| `components/` | `Dfd` (data flow diagram, three modes), `ProblemScope`, `FovExample`, `MpcFlow`, `PdRosFlow`, `BarChart`, `Cite` |
 | `styles/index.css` | Sapienza institutional style: Open Sans, Rosso Sapienza for what Privadome adds, gold fills for threats, warm grey for the existing system |
 | `slide-bottom.vue` | Slide number in the lower-right corner, so questions can name a slide |
 

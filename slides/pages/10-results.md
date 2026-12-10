@@ -1,4 +1,4 @@
-# Queries cost megabytes and seconds; blurring costs power
+# Queries scale with drones; blurring adds CPU and power
 
 <div class="grid grid-cols-3 gap-8" style="margin-top: 10px">
 <div v-click>
@@ -17,24 +17,23 @@
   :max="100" :highlight="3" />
 </div>
 <div v-click>
-<BarChart title="PD-ROS cost" xlabel="vs. no redirection"
-  :categories="['time', 'CPU\nuse', 'CPU+GPU\npower']"
-  :values="[0.26, 70.34, 101.8]"
-  :labels="['+0.3%', '+70%', '+102%']"
-  :max="120" :highlight="2" />
+<BarChart title="PD-ROS cost" xlabel="Fig. 6c vs. baseline"
+  :categories="['time', '5V\npower', 'CPU\nuse', 'CPU+\nGPU']"
+  :values="[0.26, 20.34, 70.34, 101.9]"
+  :labels="['+0.3%', '+20%', '+70%', '+102%']"
+  :max="125" :highlight="1" />
 </div>
 </div>
 
 <Cite>Figs. 3–4 (pp. 36–37): phone emulated by NVIDIA Xavier NX; 4G to Azure US East; mean ± s.d. Fig. 6c (p. 39): 250 frames, 320×240, Xavier NX.</Cite>
 
 <!--
-- n = 1000: 6.59 MB, 16.33 ± 4.09 s
-- linear in n
+- click: linear in n; n = 1000 → 6.59 MB
 - ≈ 76 mAh/h at 1 query / 5 min
-- phone = Xavier NX, no MPC on Android
-- LAN: 78.66 ms at n = 1000
-- click: PD-ROS, time +0.26%
-- CPU 18.7% → 31.8%
-- CPU+GPU rail ×2 (paper +101.8%, recomputed +101.9%)
+- click: 4G 16.33 ± 4.09 s; LAN 78.66 ms
+- phone emulated on Xavier NX, no Android MPC
 - field test: 19/20 correct (p. 37)
+- click: PD-ROS time +0.26%, 5V board power +20.3%
+- CPU 18.7 → 31.8% (+70%); CPU+GPU +101.9%
+- cam2image launch: 4.78 s → 10.66 s (+123%, p. 40)
 -->

@@ -12,7 +12,7 @@ backup: true
 | NormSquare = \|D\|²\|C\|² | no | distance, if speed is known |
 | NearbyLat, NearbyLong | × positive factors | the sign (by design) |
 
-Own analysis: 3 queries from chosen locations recover every drone's position and heading (1000 drones, error < 1e-10 m).
+Own analysis: 3 queries from chosen locations recover every drone's position and heading (1000 drones, error < 10⁻¹⁰ m).
 
 A chosen threshold turns each query into a sign oracle for all drones: 21 queries give each drone's latitude offset to about 1 cm.
 
@@ -85,18 +85,20 @@ backup: true
 | | Threat | Element | With Privadome |
 |---|---|---|---|
 | L | queries linked into a trace | query | partly: Tor assumed (p. 39) |
-| I | faces identify bystanders | camera, footage | partly: box blur (p. 39) |
-| D | regulator learns drones are near | query | addressed: oblivious (pp. 34–35) |
-| DD | raw video stored or uploaded | footage | partly: raw frames in normal world (p. 48) |
+| I | faces identify bystanders | camera, video | partly: box blur (p. 39) |
+| D | regulator counts nearby drones | query | addressed: oblivious (pp. 34–35) |
+| DD | raw video stored or uploaded | footage | partly: normal world (p. 48) |
+| DD | citizen location disclosed | query | addressed: PD-MPC (p. 31) |
 | DD | outputs reveal drone positions | query output | not addressed (own analysis) |
-| U | bystander unaware, cannot object | bystander | addressed: shortlist, audit (p. 32) |
+| U | bystander unaware, no recourse | bystander | addressed: shortlist, audit (p. 32) |
+| NC | operator breaks promises | operator | partly: audit trail (pp. 38–39) |
 
-<Cite>Lesson 11, slide 16. Full table, with N and NC: analysis/linddun.md.</Cite>
+<Cite>Lesson 11, slide 16. Slide 4 threats plus DD2 (new leak). Full table (with N): analysis/linddun.md.</Cite>
 
 <!--
-- starred rows only
+- slide 4 threats plus DD2
 - DD2 = new leak
-- NC: DPIA not discussed
+- NC2: DPIA not discussed
 -->
 
 ---
@@ -130,7 +132,7 @@ backup: true
 # Backup: the published code differs from the paper
 
 - MOTION outputs go to all parties by default, and only the regulator's mask is added: the regulator could compute the citizen's coordinates (R4–R5)
-- Products of three 16-bit encodings wrap modulo 2^32, so the sign test breaks (R1–R2)
+- Products of three 16-bit encodings wrap modulo 2³², so the sign test breaks (R1–R2)
 - Phase 2 reveals \|D\|² and \|C\|² separately: exact distance to every drone (R7)
 - Garbled-circuit variant: sums instead of products; every value revealed to the citizen, for 100 drones (R9–R11)
 - PD-ROS demo: every enclave may use every topic, `rt/*` (R14)
@@ -179,18 +181,21 @@ backup: true
 | 4G, mean s | 4.52 | 8.84 | 13.36 | 16.33 | 23.82 | 65.89 |
 | 4G, s.d. s | 1.29 | 1.59 | 1.96 | 4.09 | 4.06 | 29.02 |
 
-<div style="height: 18px"></div>
+<div style="height: 8px"></div>
 
-| PD-ROS, 250 frames | Baseline | Redirection and blur |
+| PD-ROS (Xavier NX) | Baseline | With PD-ROS |
 |---|---|---|
-| Time | 16.643 s | 16.687 s (+0.26%) |
+| Time (250 frames) | 16.643 s | 16.687 s (+0.26%) |
 | CPU use | 18.68% | 31.82% (+70.34%) |
-| CPU+GPU rail | 744.22 mW | 1502.87 mW (+101.8%) |
+| System 5V rail (board) | 4138.58 mW | 4980.73 mW (+20.34%) |
+| SoC rail | 1217.15 mW | 1250.11 mW (+2.71%) |
+| CPU+GPU rail | 744.22 mW | 1502.87 mW (+101.8%; recomputed +101.9%) |
+| `cam2image` launch | 4.78 s | 10.66 s (+123%, p. 40) |
 
-<Cite>Figs. 3, 4 (pp. 36–37): Xavier NX as phone; 4G, Azure US East, RTT 253 ms. Fig. 6c (p. 39). Energy: 0.96 mAh per MB, Battery Historian (p. 36).</Cite>
+<Cite>Figs. 3, 4 (pp. 36–37): Xavier NX as phone; 4G, Azure US East, RTT 253 ms. Fig. 6c (p. 39), launch p. 40. Energy: 0.96 mAh/MB (p. 36).</Cite>
 
 <!--
 - LAN 1 Gbps, RTT 0.22 ms
 - 4G upload 1.89–12.96 Mbps
-- 5 V rail +20.34%, SoC +2.71%
+- 5V rail = total board power (+20.34%)
 -->
