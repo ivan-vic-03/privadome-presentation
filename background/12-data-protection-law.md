@@ -1,6 +1,6 @@
 # Data protection law: GDPR, CCPA, DPDP Act
 
-Slides: [2 scenario](../slides/pages/02-scenario.md), backup *errata*.
+Slides: [3 scenario](../slides/pages/03-scenario.md), backup *errata*.
 
 ## 1. What it is
 

@@ -1,5 +1,6 @@
 ---
 clicks: 3
+section: Solution
 ---
 
 # The drone shows that apps see only blurred video

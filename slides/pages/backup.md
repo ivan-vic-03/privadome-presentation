@@ -93,10 +93,10 @@ backup: true
 | U | bystander unaware, no recourse | bystander | addressed: shortlist, audit (p. 32) |
 | NC | operator breaks promises | operator | partly: audit trail (pp. 38–39) |
 
-<Cite>Lesson 11, slide 16. Slide 4 threats plus DD2 (new leak). Full table (with N): analysis/linddun.md.</Cite>
+<Cite>Lesson 11, slide 16. Slide 5 threats plus DD2 (new leak). Full table (with N): analysis/linddun.md.</Cite>
 
 <!--
-- slide 4 threats plus DD2
+- slide 5 threats plus DD2
 - DD2 = new leak
 - NC2: DPIA not discussed
 -->

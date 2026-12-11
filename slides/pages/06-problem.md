@@ -1,5 +1,6 @@
 ---
 clicks: 2
+section: Problem
 ---
 
 # A citizen cannot answer two questions today

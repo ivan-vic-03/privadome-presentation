@@ -1,3 +1,7 @@
+---
+section: 'Results & Limits'
+---
+
 # Privadome shields the querying citizen, with three gaps
 
 <div class="deck-three deck-gaps" style="margin-top: 60px">

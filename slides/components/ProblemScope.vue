@@ -1,6 +1,6 @@
 <script setup lang="ts">
 /*
- * Specific problem, limitations of prior work, and threat-model scope (slide 5).
+ * Specific problem, limitations of prior work, and threat-model scope (slide 6).
  * Covers assignment item 5: attacker/risk, assumptions, why existing approaches fail.
  * step 0: the two questions; 1: why existing approaches fall short; 2: assumptions and scope.
  */
