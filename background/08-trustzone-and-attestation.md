@@ -1,6 +1,6 @@
 # ARM TrustZone, remote attestation and audit trails
 
-Slides: [9 PD-ROS](../slides/pages/09-pdros.md), [4 LINDDUN and STRIDE](../slides/pages/04-threats.md).
+Slides: [10 PD-ROS](../slides/pages/10-pdros.md), [5 LINDDUN and STRIDE](../slides/pages/05-threats.md).
 
 ## 1. What it is
 

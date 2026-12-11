@@ -1,6 +1,6 @@
 # Prior work on drone privacy
 
-Slides: [5 problem](../slides/pages/05-problem.md).
+Slides: [6 problem](../slides/pages/06-problem.md).
 
 ## 1. What it is
 

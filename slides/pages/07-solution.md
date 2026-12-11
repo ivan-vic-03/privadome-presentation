@@ -1,5 +1,6 @@
 ---
 clicks: 3
+section: Solution
 ---
 
 # Privadome adds a secret query and a trusted sanitizer

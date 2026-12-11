@@ -1,5 +1,6 @@
 ---
 clicks: 3
+section: Solution
 ---
 
 # A citizen is flagged only if near and inside the cone

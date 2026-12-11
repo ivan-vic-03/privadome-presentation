@@ -1,6 +1,6 @@
 # Field-of-view geometry
 
-Slides: [7 worked example](../slides/pages/07-pdmpc-example.md). Script: [`scripts/check_geometry.py`](../scripts/check_geometry.py).
+Slides: [8 worked example](../slides/pages/08-pdmpc-example.md). Script: [`scripts/check_geometry.py`](../scripts/check_geometry.py).
 
 ## 1. What it is
 

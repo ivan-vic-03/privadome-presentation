@@ -35,7 +35,7 @@
   background: var(--deck-paper);
   font-size: 24px;
   line-height: 1.35;
-  padding: 36px 56px 44px;
+  padding: 26px 56px 66px;
 }
 
 /* Institutional red band along the top edge of every slide except the cover. */
@@ -53,7 +53,7 @@
   font-size: 30px;
   font-weight: 600;
   line-height: 1.2;
-  margin: 0 0 10px;
+  margin: 0 0 6px;
   color: var(--deck-ink);
   opacity: 1;
 }
@@ -164,25 +164,75 @@
 .slidev-layout .deck-band {
   background: var(--deck-red);
   margin: 0 -56px;
-  padding: 40px 56px 26px;
+  padding: 38px 56px 26px;
 }
 
 .slidev-layout .deck-band h1 {
-  font-size: 44px;
+  font-size: 42px;
   line-height: 1.15;
-  margin-bottom: 16px;
+  margin-bottom: 14px;
   color: var(--deck-paper);
 }
 
 .slidev-layout .deck-band p,
 .slidev-layout .deck-band a {
   opacity: 1;
-  font-size: 22px;
+  font-size: 21px;
   color: var(--deck-paper);
   border-color: var(--deck-paper);
+}
+
+.slidev-layout .deck-band a {
+  border-bottom: 1px solid var(--deck-paper);
+  text-decoration: none;
+}
+
+.slidev-layout .deck-affil {
+  margin-top: 8px;
+  font-size: 18px;
+  line-height: 1.45;
+  color: var(--deck-paper);
+}
+
+.slidev-layout .deck-affil a {
+  font-size: 18px;
 }
 
 .slidev-layout .deck-presenter {
   margin-top: 22px;
   font-size: 22px;
+}
+
+.slidev-layout .deck-cover-presenter {
+  margin-top: 42px;
+  line-height: 1.6;
+}
+
+.slidev-layout .deck-presenter-name {
+  font-size: 28px;
+  font-weight: 600;
+  color: var(--deck-ink);
+  margin-bottom: 4px;
+}
+
+.slidev-layout .deck-end-body {
+  margin-top: 28px;
+  line-height: 1.5;
+}
+
+.slidev-layout .deck-links {
+  margin-top: 22px;
+  padding-top: 18px;
+  border-top: 4px solid var(--deck-red);
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  font-size: 20px;
+}
+
+.slidev-layout .deck-links a {
+  color: var(--deck-red);
+  font-weight: 600;
+  text-decoration: underline;
+  border: none;
 }

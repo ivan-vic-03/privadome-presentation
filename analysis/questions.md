@@ -9,7 +9,7 @@ The three marked ★ are the most likely; each has its answer location in the pa
 - Query history alone can de-identify citizens ([76], p. 31).
 - MPC computes the field-of-view test without the regulator seeing the location (p. 31). As a side effect, drone locations are not handed to every querying citizen (pp. 31–32).
 - Course link: lesson 4 (secure computation); lesson 11, slide 18, strategy *Hide* ("Encryption, homomorphic encryption, MPC").
-- Caveat (own analysis): the citizen still learns more about drones than the shortlist. Backup slide 13 (*what the citizen receives*), [`hypotheses.md`](hypotheses.md) H1.
+- Caveat (own analysis): the citizen still learns more about drones than the shortlist. Backup slide B1 (*what the citizen receives*), [`hypotheses.md`](hypotheses.md) H1.
 
 ## ★ Q2. What stops a dishonest operator from simply not using PD-ROS?
 
@@ -27,7 +27,7 @@ The three marked ★ are the most likely; each has its answer location in the pa
 
 ## Backup questions
 
-**Q4. Why secret sharing and not garbled circuits?** (backup slide 14)
+**Q4. Why secret sharing and not garbled circuits?** (backup slide B2)
 - For n = 1000 the garbled circuit is 685 MB against about 6.5 MB, and a fresh one is needed per query (p. 35).
 - The GC variant (Algorithm 3) uses a non-oblivious `if`, so the regulator learns how many drones are near the citizen (p. 44).
 - Fig. 7, p. 45: 51.9 ± 6.2 s over WAN for n = 1000 with 10 drones nearby, on a different WAN (Azure US West-Central, RTT 282 ms).
@@ -45,7 +45,7 @@ The three marked ★ are the most likely; each has its answer location in the pa
 - Algorithm 2 masks only the vicinity values, with positive factors that keep the sign (p. 35).
 - Own analysis: this is not a one-time pad (H2). DotP and NormSquare are revealed unmasked for every drone (H1). Additive masks in Appendix A2 are bounded by the 32-bit range (H3).
 
-**Q8. What do overflow and #b have to do with privacy?** (backup slide 15)
+**Q8. What do overflow and #b have to do with privacy?** (backup slide B3)
 - Fixed point with #b fractional bits in 32-bit integers: more bits give more precision and earlier overflow (Fig. 9, p. 46).
 - Algorithm 4 reveals masked intermediates to both parties so that the computation can be re-encoded between multiplications (pp. 46–47).
 - Own reproduction: [`scripts/check_fixed_point.py`](../scripts/check_fixed_point.py).
@@ -55,13 +55,13 @@ The three marked ★ are the most likely; each has its answer location in the pa
 - Blurring gives no formal guarantee (Yang et al. 2022), and neural networks recognise blurred faces (McPherson et al. 2016).
 - Better sanitizers fit the same framework (p. 39); with TZPC, face detection could run in the secure world (p. 48).
 
-**Q10. Does regulation already make drones report their position?** (backup slide 19)
+**Q10. Does regulation already make drones report their position?** (backup slide B7)
 - The paper cites the FAA rule for drones updating the FAA (p. 31).
 - The final rule (86 FR 4390) dropped network reporting: drones broadcast (86 FR 4393, 4507). A regulator with live positions needs a network or traffic-management service. See [`paper-errata.md`](paper-errata.md) E5.
 - In the EU, yes but only in U-space airspace designated by a Member State: the network identification service processes each drone's remote identification throughout the flight and passes it to "the relevant competent authorities" (Reg. 2021/664, Arts. 1(2), 3(2), 8; applies from 26 Jan 2023). Elsewhere, EU drones of class C1–C3 only broadcast locally (Reg. 2019/945, Annex, Parts 2–4). See [`background/01`](../background/01-delivery-drones-and-regulation.md).
 - Course link: lesson 12, slide 27, "Remote ID helps accountability but makes drones trackable".
 
-**Q11. What does the regulator learn in the published code?** (backup slide 18)
+**Q11. What does the regulator learn in the published code?** (backup slide B6)
 - Own reading, not run: outputs are revealed to all parties by MOTION's default, and phase 1 adds only the regulator's mask, so the regulator could compute the citizen's coordinates ([`artifact-review.md`](artifact-review.md) R4–R5).
 - Algorithm 4 in the paper adds both masks and reveals to the citizen only.
 

@@ -20,7 +20,7 @@ Read [CONTRIBUTING.md](CONTRIBUTING.md) first; this file adds what an automated 
 - Text at least 20 px, source lines 14 px. Scope every style to `.slidev-layout` or a `deck-*` class, so nothing leaks into the presenter UI.
 - `python3 scripts/check_contrast.py` must pass for any new colour.
 - Presenter notes: keywords only, as `- ` lines of at most 10 words, no full sentences.
-- At most one main slide per minute of `duration` in `slides/slides.md`.
+- At most one content slide (excluding cover and closing slide) per minute of `duration` in `slides/slides.md`.
 - `python3 scripts/lint_slides.py` enforces these rules; look at the rendered slides after any change.
 
 ## Git

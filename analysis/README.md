@@ -4,10 +4,10 @@ Our own critical reading of the paper, kept apart from the background notes. Pap
 
 | File | Content | Used on slides |
 |---|---|---|
-| [dfd.md](dfd.md) | Our data flow diagram of the scenario, with and without Privadome | 3, 6, 12 |
-| [linddun.md](linddun.md) | LINDDUN on the DFD: which threats Privadome addresses | 4, backup |
-| [stride.md](stride.md) | Short STRIDE on the drone's software stack | 4, backup |
-| [hypotheses.md](hypotheses.md) | Five hypotheses about leakage, masking, overflow, adversary and setup, with verdicts | 11, backup |
+| [dfd.md](dfd.md) | Our data flow diagram of the scenario, with and without Privadome | 4, 7, 13 |
+| [linddun.md](linddun.md) | LINDDUN on the DFD: which threats Privadome addresses | 5, backup |
+| [stride.md](stride.md) | Short STRIDE on the drone's software stack | 5, backup |
+| [hypotheses.md](hypotheses.md) | Five hypotheses about leakage, masking, overflow, adversary and setup, with verdicts | 12, backup |
 | [paper-errata.md](paper-errata.md) | Factual, numeric, algorithmic and bibliographic slips in the paper | backup |
 | [artifact-review.md](artifact-review.md) | Reading of the published code (not built or run) | backup |
 | [questions.md](questions.md) | Likely questions, short answers, paper locations | Q&A |

@@ -1,3 +1,7 @@
+---
+section: 'Results & Limits'
+---
+
 # Queries scale with drones; blurring adds CPU and power
 
 <div class="grid grid-cols-3 gap-8" style="margin-top: 10px">

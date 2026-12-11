@@ -23,47 +23,55 @@ src: ./pages/01-title.md
 ---
 
 ---
-src: ./pages/02-scenario.md
+src: ./pages/02-why.md
 ---
 
 ---
-src: ./pages/03-dfd.md
+src: ./pages/03-scenario.md
 ---
 
 ---
-src: ./pages/04-threats.md
+src: ./pages/04-dfd.md
 ---
 
 ---
-src: ./pages/05-problem.md
+src: ./pages/05-threats.md
 ---
 
 ---
-src: ./pages/06-solution.md
+src: ./pages/06-problem.md
 ---
 
 ---
-src: ./pages/07-pdmpc-example.md
+src: ./pages/07-solution.md
 ---
 
 ---
-src: ./pages/08-pdmpc-mpc.md
+src: ./pages/08-pdmpc-example.md
 ---
 
 ---
-src: ./pages/09-pdros.md
+src: ./pages/09-pdmpc-mpc.md
 ---
 
 ---
-src: ./pages/10-results.md
+src: ./pages/10-pdros.md
 ---
 
 ---
-src: ./pages/11-limitations.md
+src: ./pages/11-results.md
 ---
 
 ---
-src: ./pages/12-end.md
+src: ./pages/12-limitations.md
+---
+
+---
+src: ./pages/13-clincher.md
+---
+
+---
+src: ./pages/14-thanks.md
 ---
 
 ---

@@ -1,5 +1,5 @@
 <script setup lang="ts">
-// Source line in the lower-left corner (Lafferty: cite published results; 12-14 pt).
+// Source line above the footer bar (Lafferty: cite published results; 12-14 pt).
 </script>
 
 <template>
@@ -12,10 +12,10 @@
 .deck-cite {
   position: absolute;
   left: 56px;
-  right: 90px;
-  bottom: 14px;
+  right: 56px;
+  bottom: 34px;
   font-size: 14px;
-  line-height: 1.3;
+  line-height: 1.25;
   color: #000000;
 }
 </style>

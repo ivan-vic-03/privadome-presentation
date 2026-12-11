@@ -1,3 +1,7 @@
+---
+section: 'Results & Limits'
+---
+
 # A privacy dome, for drones that play by the rules
 
 <Dfd mode="solution" :step="3" />

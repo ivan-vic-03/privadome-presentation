@@ -3,7 +3,7 @@
 Own DFD of the scenario, in the notation of the course (lesson 11, slide 5; lesson 12, slide 8):
 rectangle = external entity, rounded box = process, cylinder = data store, arrow = data flow, dashed box = trust boundary.
 It is drawn from the paper's text (§2, §4), not from Figure 1.
-Slides: [3 DFD](../slides/pages/03-dfd.md), [6 solution](../slides/pages/06-solution.md).
+Slides: [4 DFD](../slides/pages/04-dfd.md), [7 solution](../slides/pages/07-solution.md), [13 clincher](../slides/pages/13-clincher.md).
 
 ## Elements
 

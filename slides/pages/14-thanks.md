@@ -1,0 +1,36 @@
+---
+layout: cover
+end: true
+title: 'Thank you for your attention!'
+---
+
+<div class="deck-band">
+
+# Thank you for your attention!
+
+Privadome: Delivery Drones and Citizen Privacy
+
+<div class="deck-affil">
+Gokulnath M. Pillai, Ajith Suresh, Eikansh Gupta, Vinod Ganapathy, Arpita Patra<br>
+Proceedings on Privacy Enhancing Technologies (PoPETs) 2024(2), pp. 29–48<br>
+doi.org/10.56553/popets-2024-0039
+</div>
+
+</div>
+
+<div class="deck-presenter deck-end-body">
+  <div class="deck-presenter-name">Ivan Viceconti</div>
+  <div>MSc in Cybersecurity · Sapienza University of Rome</div>
+  <div>Security and Privacy of Smart Environments · Lecturer: Riccardo Lazzeretti</div>
+  <div class="deck-links">
+    <div><strong>Slides:</strong> <a href="https://ivan-vic-03.github.io/privadome-presentation/">https://ivan-vic-03.github.io/privadome-presentation/</a></div>
+    <div><strong>Sources &amp; notes:</strong> <a href="https://github.com/ivan-vic-03/privadome-presentation">https://github.com/ivan-vic-03/privadome-presentation</a></div>
+  </div>
+</div>
+
+<!--
+- pause after clincher, say "Thank you"
+- leave links visible during Q&A
+- listen carefully, repeat each question
+- backup slides B1–B8 ready for Q&A
+-->

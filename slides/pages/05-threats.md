@@ -1,5 +1,6 @@
 ---
 clicks: 3
+section: Threats
 ---
 
 # Privadome tackles unawareness and disclosure

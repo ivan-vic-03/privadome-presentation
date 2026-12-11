@@ -4,9 +4,9 @@
  * rectangle = external entity, rounded box = process, cylinder = data store,
  * arrow = data flow, dashed box = trust boundary (lesson 11 slide 5, lesson 12 slide 8).
  *
- * mode 'build'    : slide 3, the scenario assembled step by step
- * mode 'threats'  : slide 4, LINDDUN (circles) and STRIDE (squares) badges, analysis/linddun.md and stride.md
- * mode 'solution' : slide 6 & 12, what Privadome adds, in Rosso Sapienza
+ * mode 'build'    : slide 4, the scenario assembled step by step
+ * mode 'threats'  : slide 5, LINDDUN (circles) and STRIDE (squares) badges, analysis/linddun.md and stride.md
+ * mode 'solution' : slides 7 & 13, what Privadome adds, in Rosso Sapienza
  * step            : pass $clicks from the slide
  */
 import { computed } from 'vue'

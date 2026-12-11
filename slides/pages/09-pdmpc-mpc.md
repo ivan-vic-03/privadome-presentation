@@ -1,5 +1,6 @@
 ---
 clicks: 3
+section: Solution
 ---
 
 # The regulator runs the test without seeing the location

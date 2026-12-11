@@ -1,6 +1,6 @@
 # Threat modelling: DFD, trust boundaries, STRIDE, LINDDUN
 
-Slides: [3 DFD](../slides/pages/03-dfd.md), [4 LINDDUN and STRIDE](../slides/pages/04-threats.md).
+Slides: [4 DFD](../slides/pages/04-dfd.md), [5 LINDDUN and STRIDE](../slides/pages/05-threats.md).
 Analysis: [`analysis/dfd.md`](../analysis/dfd.md), [`analysis/linddun.md`](../analysis/linddun.md), [`analysis/stride.md`](../analysis/stride.md).
 
 ## 1. What it is
