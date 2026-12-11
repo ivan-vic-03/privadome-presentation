@@ -22,6 +22,7 @@ doi.org/10.56553/popets-2024-0039
   <div class="deck-presenter-name">Ivan Viceconti</div>
   <div>MSc in Cybersecurity · Sapienza University of Rome</div>
   <div>Security and Privacy of Smart Environments · A.Y. 2026/27</div>
+  <div>Lecturer: Riccardo Lazzeretti</div>
 </div>
 
 <!--

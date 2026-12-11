@@ -1,12 +1,12 @@
 ---
 layout: cover
 end: true
-title: 'Thank you for your attention'
+title: 'Thank you for your attention!'
 ---
 
 <div class="deck-band">
 
-# Thank you for your attention
+# Thank you for your attention!
 
 Privadome: Delivery Drones and Citizen Privacy
 
@@ -21,8 +21,9 @@ doi.org/10.56553/popets-2024-0039
 <div class="deck-presenter deck-end-body">
   <div class="deck-presenter-name">Ivan Viceconti</div>
   <div>MSc in Cybersecurity · Sapienza University of Rome</div>
+  <div>Security and Privacy of Smart Environments · Lecturer: Riccardo Lazzeretti</div>
   <div class="deck-links">
-    <div><strong>Slides (live &amp; PDF):</strong> <a href="https://ivan-vic-03.github.io/privadome-presentation/">https://ivan-vic-03.github.io/privadome-presentation/</a></div>
+    <div><strong>Slides:</strong> <a href="https://ivan-vic-03.github.io/privadome-presentation/">https://ivan-vic-03.github.io/privadome-presentation/</a></div>
     <div><strong>Sources &amp; notes:</strong> <a href="https://github.com/ivan-vic-03/privadome-presentation">https://github.com/ivan-vic-03/privadome-presentation</a></div>
   </div>
 </div>
