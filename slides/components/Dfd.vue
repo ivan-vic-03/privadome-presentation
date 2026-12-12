@@ -6,7 +6,7 @@
  *
  * mode 'build'    : slide 4, the scenario assembled step by step
  * mode 'threats'  : slide 5, LINDDUN (circles) and STRIDE (squares) badges, analysis/linddun.md and stride.md
- * mode 'solution' : slides 7 & 13, what Privadome adds, in Rosso Sapienza
+ * mode 'solution' : slides 9 and 17, what Privadome adds, in Rosso Sapienza
  * step            : pass $clicks from the slide
  */
 import { computed, useId } from 'vue'

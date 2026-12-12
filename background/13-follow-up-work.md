@@ -1,6 +1,6 @@
 # Follow-up and related work
 
-Slides: [1 title](../slides/pages/01-title.md), [2 why](../slides/pages/02-why.md), [12 limitations](../slides/pages/12-limitations.md).
+Slides: [1 title](../slides/pages/01-title.md), [2 why](../slides/pages/02-why.md), [14 limitations](../slides/pages/14-limitations.md).
 
 ## 1. What it is
 

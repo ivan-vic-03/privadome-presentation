@@ -1,6 +1,6 @@
 <script setup lang="ts">
 /*
- * Worked example of Algorithms 1 and 2 (paper pp. 33-35): top view on the left, pseudocode on
+ * Worked example (slide 10) of Algorithms 1 and 2 (paper pp. 33-35): top view on the left, pseudocode on
  * the right, with the citizens that reach each line. Circled letter = citizen (filled: stops
  * at that line; red: flagged); bold D, C = the paper's vectors.
  * Every number comes from scripts/check_geometry.py (illustrative camera d = 6 mm, f = 4 mm):

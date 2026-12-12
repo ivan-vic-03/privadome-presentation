@@ -1,9 +1,8 @@
 <script setup lang="ts">
 /*
  * Persistent slide footer (hidden on the cover slide):
- * - left/center: 6-part assignment timeline highlighting the active section (content slides)
- *   or a Backup label (backup slides);
- * - right: slide counter <current>/<main-total> on main slides, B<k>/<backup-total> on backups.
+ * - left/center: 6-part assignment timeline highlighting the active section (content slides);
+ * - right: slide counter <current>/<total>.
  */
 import { computed } from 'vue'
 import { useSlideContext } from '@slidev/client'
@@ -19,28 +18,16 @@ const SECTIONS = [
 
 const { $page, $frontmatter, $nav } = useSlideContext()
 
-const isBackup = computed(() => Boolean($frontmatter?.backup))
 const isEnd = computed(() => Boolean($frontmatter?.end))
 const activeSection = computed(() => ($frontmatter?.section as string | undefined) ?? '')
 const activeIndex = computed(() => SECTIONS.indexOf(activeSection.value as typeof SECTIONS[number]))
 
-const mainTotal = computed(() =>
-  $nav.value.slides.filter(s => !s.meta?.slide?.frontmatter?.backup).length,
-)
-const backupTotal = computed(() =>
-  $nav.value.slides.filter(s => Boolean(s.meta?.slide?.frontmatter?.backup)).length,
-)
-
-const counterText = computed(() => {
-  if (isBackup.value)
-    return `B${$page.value - mainTotal.value}/${backupTotal.value}`
-  return `${$page.value}/${mainTotal.value}`
-})
+const counterText = computed(() => `${$page.value}/${$nav.value.slides.length}`)
 </script>
 
 <template>
   <footer v-if="$page > 1" class="deck-footer" aria-label="Presentation progress and slide number">
-    <nav v-if="!isBackup && !isEnd && activeIndex >= 0" class="deck-timeline" aria-label="Presentation sections">
+    <nav v-if="!isEnd && activeIndex >= 0" class="deck-timeline" aria-label="Presentation sections">
       <div
         v-for="(sec, i) in SECTIONS"
         :key="sec"
@@ -51,7 +38,6 @@ const counterText = computed(() => {
         <span class="deck-step-label">{{ sec }}</span>
       </div>
     </nav>
-    <div v-else-if="isBackup" class="deck-backup-tag">Backup</div>
     <div v-else class="deck-spacer" />
 
     <div class="deck-page">{{ counterText }}</div>
@@ -124,11 +110,6 @@ const counterText = computed(() => {
   height: 8px;
   border-color: #822433;
   background: #822433;
-}
-.deck-backup-tag {
-  font-size: 14px;
-  font-weight: 600;
-  color: #822433;
 }
 .deck-spacer {
   flex: 1;

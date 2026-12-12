@@ -15,7 +15,7 @@ Read [CONTRIBUTING.md](CONTRIBUTING.md) first; this file adds what an automated 
 
 ## Slides
 
-- One idea per slide; a sentence-case assertion as title (at most 12 words); at most 12 words of body text on main slides, text cards (`WhyPaper`, `ProblemScope`) included; diagram labels and the pseudocode of slide 8 are not counted.
+- One idea per slide; a sentence-case assertion as title (at most 12 words); at most 12 words of body text, text cards (`WhyPaper`, `ProblemScope`) included; at most 80, in keywords, on table slides (`table: true`); diagram labels and the pseudocode of slide 10 are not counted.
 - Sapienza institutional style (`slides/styles/index.css`): Open Sans; black on white; Rosso Sapienza `#822433` for what Privadome adds; gold `#d7a900` and warm grey `#aaa38e`, `#d7d3c7` only as fills under black (threats and gaps; existing system and bars).
 - Text at least 20 px, source lines and footer 14 px. Scope every style to `.slidev-layout` or a `deck-*` class, so nothing leaks into the presenter UI.
 - `python3 scripts/check_contrast.py` must pass for any new colour.
@@ -37,5 +37,5 @@ Read [CONTRIBUTING.md](CONTRIBUTING.md) first; this file adds what an automated 
 | `pnpm install` | Dependencies, including Chromium for export |
 | `pnpm dev` | Live slides |
 | `pnpm check` | Slide lint, references and links, re-computed numbers |
-| `pnpm build` | Static site in `dist/site` |
-| `pnpm export` | PDF of the slides in `dist/` |
+| `pnpm build` | Refreshes `dist/`: the live deck as a static site (`dist/site`) and as a PDF, one page per slide |
+| `pnpm export` | The PDF only |

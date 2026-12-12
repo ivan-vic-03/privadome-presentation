@@ -5,7 +5,7 @@
 1. Open an issue for a correction or a slide change (templates in `.github/ISSUE_TEMPLATE/`).
 2. Create a branch from `main`, for example `fix/fig9-error` or `slides/timing`.
 3. Make the change. Run `pnpm check`; for slide changes, look at the slides with `pnpm dev`.
-4. Open a pull request and fill in the checklist. CI runs the checks, builds the site and exports the PDFs as an artifact.
+4. Open a pull request and fill in the checklist. CI runs the checks, builds the site and exports the PDF as an artifact.
 5. Merge after review and a green CI.
 
 ## What a reviewer checks

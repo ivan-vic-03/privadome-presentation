@@ -1,6 +1,6 @@
 # Delivery drones, regulation and privacy concerns
 
-Slides: [3 scenario](../slides/pages/03-scenario.md), [6 problem](../slides/pages/06-problem.md).
+Slides: [3 scenario](../slides/pages/03-scenario.md), [8 problem](../slides/pages/08-problem.md).
 
 ## 1. What it is
 

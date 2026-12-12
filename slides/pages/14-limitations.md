@@ -13,13 +13,11 @@ section: 'Results & Limits'
 <Cite>Leakage: own analysis of Algorithm 2 (p. 35), scripts/check_leakage.py. Trust model: pp. 32–33. Tor: p. 39. F1–F3: pp. 47–48.</Cite>
 
 <!--
-- click: DotP, NormSquare unmasked for every drone
-- 3 fake-location queries → all positions, headings (own script)
+- click: citizen receives values for every drone → next slide
 - drones → delivery customers (Ding et al. 2022)
 - click: regulator honest-but-curious, semi-honest MPC
 - DSPs untrusted, TEE trusted; rogues, GoPros excluded
 - click: Tor named, not evaluated
 - blur: no formal guarantee (Yang 2022)
 - TOCTOU, SROS bypass, covert bit (F1–F3)
-- published code: outputs to both parties (R5)
 -->

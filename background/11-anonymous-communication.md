@@ -1,6 +1,6 @@
 # Anonymous communication (Tor)
 
-Slides: [12 limitations](../slides/pages/12-limitations.md).
+Slides: [14 limitations](../slides/pages/14-limitations.md).
 
 ## 1. What it is
 

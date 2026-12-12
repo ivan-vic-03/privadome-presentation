@@ -3,9 +3,10 @@
 
 Rules (Lafferty's guide; course instructions):
 - every slide has a "# " title of at most 12 words;
-- main content slides (not cover, end or backup) show at most 12 words of body text,
-  text cards (TEXT_CARDS) included; labels of diagrams and charts, the pseudocode
-  of slide 8, the <Cite> source line and the notes are not counted;
+- content slides (not cover or end) show at most 12 words of body text, text cards
+  (TEXT_CARDS) included; slides marked "table: true" at most 80, in keywords; labels of
+  diagrams and charts, the pseudocode of slide 10, the <Cite> source line and the notes
+  are not counted;
 - every slide has presenter notes: a final HTML comment made of "- " keyword lines,
   each at most 10 words, without full stops (no sentences to read aloud);
 - no fixed SVG marker id in components: slides stay in the page when hidden, so a shared id
@@ -25,6 +26,7 @@ ROOT = Path(__file__).resolve().parent.parent
 DECK = ROOT / "slides" / "slides.md"
 MAX_TITLE = 12
 MAX_BODY = 12
+MAX_TABLE = 80
 MAX_NOTE_WORDS = 10
 TEXT_CARDS = ("WhyPaper", "ProblemScope")  # components that show text, not a diagram
 
@@ -87,13 +89,12 @@ def main() -> int:
 
     rows = []
     content_count = 0
-    main_count = 0
     number = 0
     for path in files:
         for fm, body in split_slides(path.read_text()):
             number += 1
             where = f"slide {number} ({path.relative_to(ROOT)})"
-            backup = re.search(r"^backup:\s*true", fm, flags=re.M) is not None
+            table = re.search(r"^table:\s*true", fm, flags=re.M) is not None
             end = re.search(r"^end:\s*true", fm, flags=re.M) is not None
             cover = (not end) and (re.search(r"^layout:\s*cover", fm, flags=re.M) is not None)
 
@@ -108,12 +109,11 @@ def main() -> int:
                     errors.append(f"{where}: title has {title_words} words (max {MAX_TITLE})")
 
             words = body_words(body) + card_words(body)
-            if not backup:
-                main_count += 1
-            if not backup and not cover and not end:
+            if not cover and not end:
                 content_count += 1
-                if len(words) > MAX_BODY:
-                    errors.append(f"{where}: {len(words)} body words (max {MAX_BODY}): {' '.join(words)}")
+                limit = MAX_TABLE if table else MAX_BODY
+                if len(words) > limit:
+                    errors.append(f"{where}: {len(words)} body words (max {limit}): {' '.join(words)}")
 
             notes = re.findall(r"<!--(.*?)-->", body, flags=re.S)
             if not notes or body.rstrip().endswith("-->") is False:
@@ -133,7 +133,7 @@ def main() -> int:
 
             if "[TO FILL]" in body:
                 warnings.append(f"{where}: placeholder [TO FILL]")
-            kind = "backup" if backup else ("end" if end else ("cover" if cover else "main"))
+            kind = "end" if end else ("cover" if cover else ("table" if table else "main"))
             rows.append((number, kind, title_words, len(words), note_lines,
                          re.sub(r"<[^>]+>", " ", title.group(1)) if title else ""))
 
@@ -149,7 +149,7 @@ def main() -> int:
     print(f"{'#':>3}  {'kind':6}  {'title':>5}  {'body':>4}  {'notes':>5}  title")
     for n, kind, tw, bw, nl, t in rows:
         print(f"{n:>3}  {kind:6}  {tw:>5}  {bw:>4}  {nl:>5}  {t}")
-    print(f"\n{content_count} content slides, {main_count} main slides (cover + end included), {number} in total"
+    print(f"\n{content_count} content slides, {number} in total (cover and closing slide included)"
           + (f"; duration {duration.group(1)} min" if duration else ""))
     for w in warnings:
         print("WARN", w)

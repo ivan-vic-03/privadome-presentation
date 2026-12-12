@@ -1,6 +1,6 @@
 # ROS 2 and its security (SROS, SROS2)
 
-Slides: [10 PD-ROS](../slides/pages/10-pdros.md).
+Slides: [12 PD-ROS](../slides/pages/12-pdros.md).
 
 ## 1. What it is
 

@@ -1,6 +1,6 @@
 # Secure multi-party computation: foundations
 
-Slides: [9 PD-MPC](../slides/pages/09-pdmpc-mpc.md), backup *what the citizen receives*.
+Slides: [11 PD-MPC](../slides/pages/11-pdmpc-mpc.md), [15 leaks](../slides/pages/15-leaks.md).
 
 ## 1. What it is
 

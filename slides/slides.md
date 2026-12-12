@@ -39,41 +39,53 @@ src: ./pages/05-threats.md
 ---
 
 ---
-src: ./pages/06-problem.md
+src: ./pages/06-linddun.md
 ---
 
 ---
-src: ./pages/07-solution.md
+src: ./pages/07-stride.md
 ---
 
 ---
-src: ./pages/08-pdmpc-example.md
+src: ./pages/08-problem.md
 ---
 
 ---
-src: ./pages/09-pdmpc-mpc.md
+src: ./pages/09-solution.md
 ---
 
 ---
-src: ./pages/10-pdros.md
+src: ./pages/10-pdmpc-example.md
 ---
 
 ---
-src: ./pages/11-results.md
+src: ./pages/11-pdmpc-mpc.md
 ---
 
 ---
-src: ./pages/12-limitations.md
+src: ./pages/12-pdros.md
 ---
 
 ---
-src: ./pages/13-clincher.md
+src: ./pages/13-results.md
 ---
 
 ---
-src: ./pages/14-thanks.md
+src: ./pages/14-limitations.md
 ---
 
 ---
-src: ./pages/backup.md
+src: ./pages/15-leaks.md
+---
+
+---
+src: ./pages/16-code-and-text.md
+---
+
+---
+src: ./pages/17-clincher.md
+---
+
+---
+src: ./pages/18-thanks.md
 ---
