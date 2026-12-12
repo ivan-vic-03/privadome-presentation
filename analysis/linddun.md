@@ -1,8 +1,8 @@
 # LINDDUN on the scenario
 
-Privacy threats per element of [`dfd.md`](dfd.md), using the seven categories of the course (lesson 11, slide 16).
+Privacy threats per element of [`dfd.md`](dfd.md), using the seven categories of the course (*Threat Modeling and Secure Design*, slide 16).
 Status: **addressed** (the paper's design mitigates it), **partly** (mitigated with a stated limit), **not addressed**.
-Slide 5 ([`slides/pages/05-threats.md`](../slides/pages/05-threats.md)) marks the seven starred scenario threats (`★`) on the DFD; slide 6 ([`slides/pages/06-linddun.md`](../slides/pages/06-linddun.md)) lists them together with `DD2`, the new leak introduced by Privadome (slides 14 and 15).
+Slide 4 ([`slides/pages/04-threats.md`](../slides/pages/04-threats.md)) marks the seven starred scenario threats (`★`) on the DFD; slide 5 ([`slides/pages/05-linddun.md`](../slides/pages/05-linddun.md)) lists them together with `DD2`, the new leak introduced by Privadome (slides 13 and 14).
 
 | ID | Category | Element | Threat | Status | Evidence |
 |---|---|---|---|---|---|
@@ -13,7 +13,7 @@ Slide 5 ([`slides/pages/05-threats.md`](../slides/pages/05-threats.md)) marks th
 | N1 | Non-repudiation | D1 | Time-stamped footage proves that a person was at a place. | partly | Same mitigation as I1. |
 | D1 ★ | Detecting | F5 | The regulator learns that a citizen is near some drones from traffic or timing. | addressed (secret sharing) | Computation is oblivious over all n drones (pp. 34–35). The GC variant leaks the number of nearby drones (Algorithm 3, p. 44). |
 | DD1 ★ | Data disclosure | F2, D1 | Excessive collection: raw video of bystanders is stored or uploaded. | partly | PD-ROS sanitises for well-intentioned drones (p. 38). Without TZPC, raw frames pass through the normal world (p. 48). Attached cameras are out of scope (p. 33). |
-| DD2 | Data disclosure | F5, D2 | Query outputs disclose drone positions and headings, hence the locations of delivery customers. | not addressed | Algorithm 2 reveals DotP and NormSquare for every drone (p. 35; [`hypotheses.md`](hypotheses.md) H1). Ding et al. (2022): broadcast drone trajectories let observers "link customers with their purchases". The paper discusses only colluding citizens building a map (p. 40). New leak with Privadome (slides 6, 14 and 15). |
+| DD2 | Data disclosure | F5, D2 | Query outputs disclose drone positions and headings, hence the locations of delivery customers. | not addressed | Algorithm 2 reveals DotP and NormSquare for every drone (p. 35; [`hypotheses.md`](hypotheses.md) H1). Ding et al. (2022): broadcast drone trajectories let observers "link customers with their purchases". The paper discusses only colluding citizens building a map (p. 40). New leak with Privadome (slides 5, 13 and 14). |
 | DD3 ★ | Data disclosure | F5 | The citizen's location is disclosed to the regulator. | addressed | Core goal of PD-MPC (p. 31). In the published code the regulator can compute it ([`artifact-review.md`](artifact-review.md) R5). |
 | U1 ★ | Unawareness and unintervenability | E1, F1 | Bystanders do not know they are filmed and cannot object. | addressed | Shortlist plus audit trail; drones that cannot prove compliance "can be reported" (p. 32). Only citizens who run the app and query benefit. |
 | NC1 ★ | Non-compliance | P6, D1 | The operator breaks its sanitisation or retention promises. | partly | Attestation and signed audit trail for well-intentioned drones (pp. 38–39). Deliberate evasion (rogue drones, attached cameras) is out of scope (p. 33). |

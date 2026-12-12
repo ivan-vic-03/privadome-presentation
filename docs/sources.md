@@ -30,7 +30,7 @@ Status: **checked** = opened and read this session; **identity only** = title, a
 
 | Key | Source | Checked | Notes |
 |---|---|---|---|
-| `arm2009trustzone` | ARM. *Building a Secure System using TrustZone Technology*. PRD29-GENC-009492C, 2009. | 2026-12-05, checked | Course copy (lesson 2 references). Monitor mode and SMC: PDF p. 38 (§3.3.1); TZPC: PDF pp. 54, 59. Paper's ref. [10]. |
+| `arm2009trustzone` | ARM. *Building a Secure System using TrustZone Technology*. PRD29-GENC-009492C, 2009. | 2026-12-05, checked | Course copy (references of *Internet of Things Security*). Monitor mode and SMC: PDF p. 38 (§3.3.1); TZPC: PDF pp. 54, 59. Paper's ref. [10]. |
 | `android-trusty` | Android Open Source Project. *Trusty TEE*. <https://source.android.com/docs/security/features/trusty>. | 2026-12-05, checked | TEE OS for Android on TrustZone, kernel derived from Little Kernel; "each new app increases the area of the trusted computing base". |
 | `cerdeira2020sok` | Cerdeira, Santos, Fonseca, Pinto. *SoK: Understanding the Prevailing Security Vulnerabilities in TrustZone-assisted TEE Systems*. IEEE S&P 2020. DOI 10.1109/SP40000.2020.00061. | 2026-12-05, identity only | Paper's ref. [23]. |
 | `nunes2021toctou` | De Oliveira Nunes, Jakkamsetti, Rattanavipanon, Tsudik. *On the TOCTOU Problem in Remote Attestation*. ACM CCS 2021. DOI 10.1145/3460120.3484532. | 2026-12-05, identity only | Paper's ref. [71]. |
@@ -43,7 +43,7 @@ Status: **checked** = opened and read this session; **identity only** = title, a
 
 | Key | Source | Checked | Notes |
 |---|---|---|---|
-| `nassi2021sok` | Nassi, Bitton, Masuoka, Shabtai, Elovici. *SoK: Security and Privacy in the Age of Commercial Drones*. IEEE S&P 2021. DOI 10.1109/SP40001.2021.00005. | 2026-12-05, checked | Course copy (lesson 12 references). PDF p. 13: flickering-LED watermark on the FPV bitrate, "only effective for Wi-Fi FPV drones"; PDF p. 15: autonomous drones need detection "not based on utilizing the FPV channel". |
+| `nassi2021sok` | Nassi, Bitton, Masuoka, Shabtai, Elovici. *SoK: Security and Privacy in the Age of Commercial Drones*. IEEE S&P 2021. DOI 10.1109/SP40001.2021.00005. | 2026-12-05, checked | Course copy (references of *Drones*). PDF p. 13: flickering-LED watermark on the FPV bitrate, "only effective for Wi-Fi FPV drones"; PDF p. 15: autonomous drones need detection "not based on utilizing the FPV channel". |
 | `nassi2019flicker` | Nassi, Ben-Netanel, Shamir, Elovici. *Drones' Cryptanalysis – Smashing Cryptography with a Flicker*. IEEE S&P 2019. DOI 10.1109/SP.2019.00051. | 2026-12-05, identity only | Paper's ref. [67]. |
 | `nassi2021gameofdrones` | Nassi, Ben-Netanel, Shamir, Elovici. *Game of Drones – Detecting Spying Drones Using Time Domain Analysis*. CSCML 2021, LNCS. DOI 10.1007/978-3-030-78086-9_10. | 2026-12-05, identity only | Paper's ref. [68]. |
 | `bennetanel2021spying` | Ben Netanel, Nassi, Shamir, Elovici. *Detecting Spying Drones*. IEEE Security & Privacy 19(1), 2021. DOI 10.1109/MSEC.2020.3034171. | 2026-12-05, identity only | Paper's ref. [17]. |
@@ -79,7 +79,7 @@ Status: **checked** = opened and read this session; **identity only** = title, a
 | Key | Source | Checked | Notes |
 |---|---|---|---|
 | `faa2021remoteid` | FAA. *Remote Identification of Unmanned Aircraft*. Final rule, 86 FR 4390, 2021-01-15. <https://www.govinfo.gov/content/pkg/FR-2021-01-15/pdf/2020-28948.pdf>. | 2026-12-05, checked | Effective 2021-03-16; operators must comply from 2023-09-16 (p. 4390). The network-based requirement was eliminated (p. 4393); standard Remote ID UA broadcast the § 89.305 message elements (p. 4507): ID, control-station and UA position and altitude, UA velocity, time mark, emergency status. |
-| `gdpr2016` | Regulation (EU) 2016/679 (GDPR), OJ L 119, 4.5.2016. | 2026-12-05, checked | Course copy (lesson 11 references). Art. 2(2)(c) household exemption; Art. 4(1) "any information relating to an identified or identifiable natural person"; Art. 5(2) accountability; Arts. 15, 17, 25; Art. 35(3)(c) DPIA for "systematic monitoring of a publicly accessible area on a large scale". EUR-Lex could not be read this session (it answers scripts with an anti-bot challenge). |
+| `gdpr2016` | Regulation (EU) 2016/679 (GDPR), OJ L 119, 4.5.2016. | 2026-12-05, checked | Course copy (references of *Threat Modeling and Secure Design*). Art. 2(2)(c) household exemption; Art. 4(1) "any information relating to an identified or identifiable natural person"; Art. 5(2) accountability; Arts. 15, 17, 25; Art. 35(3)(c) DPIA for "systematic monitoring of a publicly accessible area on a large scale". EUR-Lex could not be read this session (it answers scripts with an anti-bot challenge). |
 | `edpb2020video` | EDPB. *Guidelines 3/2019 on processing of personal data through video devices*, v2.0 (2020-01-29). | 2026-12-05, checked (§2) | Course copy. §2.3: household exemption "narrowly construed"; it does not cover surveillance that covers "even partially, a public space" (CJEU C-212/13 Ryneš). |
 | `ccpa` | California Department of Justice. *California Consumer Privacy Act (CCPA)*. <https://oag.ca.gov/privacy/ccpa>. | 2026-12-05, checked | Official name "California Consumer Privacy Act of 2018"; amended by the CPRA (Proposition 24), in effect since 2023-01-01. |
 | `dpdp2023` | India. *The Digital Personal Data Protection Act, 2023* (No. 22 of 2023), assent 2023-08-11. MeitY PDF. | 2026-12-05, checked (title page) | Enacted after the paper's data and not mentioned by it. |
@@ -90,15 +90,16 @@ Status: **checked** = opened and read this session; **identity only** = title, a
 
 ## Course material (local, not in this repository)
 
-Lecturer's slides, Security and Privacy of Smart Environments, Sapienza, A.Y. 2026/27. Checked 2026-12-05.
+Lecturer's slides, Security and Privacy of Smart Environments, Sapienza, A.Y. 2026/27. Checked 2026-12-05; titles and slide numbers again on 2026-12-12.
+Cited by the title on the first slide of each set, with the printed slide numbers; *Drones* is short for *Security and Privacy in the Internet of Things: Drones*.
 
-| Lesson | Slides used |
+| Slide set (file) | Slides used |
 |---|---|
-| 2, IoT security | 4 (remote attestation), 18 (TOCTTOU), 26–29 (hardware attestation, roots of trust), 32 (hybrid attestation, TrustZone) |
-| 4, Secure computation | PDF p. 23 (semi-honest, malicious, covert), pp. 61–84 (garbled circuits, OT), pp. 87–142 (Shamir sharing) |
-| 11, Threat modelling | 3 (four questions), 4 (bystanders), 5–7 (DFD, trust boundaries), 9–11 (STRIDE), 15–17 (privacy threat model, LINDDUN, bystanders), 18 (privacy design strategies), 19 (threat to control), 26 (pitfalls) |
-| 12, Drones | 2, 6–9 (drone DFD and STRIDE), 27 (privacy issues, Remote ID trackability), 33 (defence in depth), 35 (regulation) |
-| 12b, Drone security (guest lecture) | `cornacchia2026tpsi`. t-PSI work: Cornacchia, Lazzeretti, Rigoni, Ventura, *When Drones Meet Privately: Secure Coordination with t-PSI*, PoPETs 2026(4), DOI 10.56553/popets-2026-0121. Related work by the lecturer; it does not cite Privadome (full text searched). |
+| *Internet of Things Security* (`02 - IoT.pdf`) | 4 (remote attestation), 18 (TOCTTOU), 26–29 (hardware attestation, roots of trust), 32 (hybrid attestation, TrustZone) |
+| *Privacy-Preserving Computation* (`04 - Secure computation.pdf`) | 14 (multi-party computation), 23 (semi-honest, malicious, covert), 61–84 (garbled circuits, OT), 87–90 (secret sharing), from 147 (MPC from secret sharing). From PDF p. 95 on, the printed numbers run ahead of the pages |
+| *Threat Modeling and Secure Design* (`11 - Threat_modeling_and_secure_design_template.pdf`) | 3 (four questions), 4 (bystanders), 5–7 (DFD, trust boundaries), 9–11 (STRIDE), 15–17 (privacy threat model, LINDDUN, bystanders), 18 (privacy design strategies), 19 (threat to control), 26 (pitfalls) |
+| *Drones* (`lecture12-slides.pdf`) | 2, 6–9 (drone DFD and STRIDE), 27 (privacy issues, Remote ID trackability), 33 (defence in depth), 35 (regulation) |
+| *Drone Security* (`12b - drones.pdf`, guest lecture) | `cornacchia2026tpsi`. t-PSI work: Cornacchia, Lazzeretti, Rigoni, Ventura, *When Drones Meet Privately: Secure Coordination with t-PSI*, PoPETs 2026(4), DOI 10.56553/popets-2026-0121. Related work by the lecturer; it does not cite Privadome (full text searched). |
 
 ## Follow-up work (cited-by search, 2026-12-05)
 

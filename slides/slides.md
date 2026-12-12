@@ -27,65 +27,57 @@ src: ./pages/02-why.md
 ---
 
 ---
-src: ./pages/03-scenario.md
+src: ./pages/03-dfd.md
 ---
 
 ---
-src: ./pages/04-dfd.md
+src: ./pages/04-threats.md
 ---
 
 ---
-src: ./pages/05-threats.md
+src: ./pages/05-linddun.md
 ---
 
 ---
-src: ./pages/06-linddun.md
+src: ./pages/06-stride.md
 ---
 
 ---
-src: ./pages/07-stride.md
+src: ./pages/07-problem.md
 ---
 
 ---
-src: ./pages/08-problem.md
+src: ./pages/08-solution.md
 ---
 
 ---
-src: ./pages/09-solution.md
+src: ./pages/09-pdmpc-example.md
 ---
 
 ---
-src: ./pages/10-pdmpc-example.md
+src: ./pages/10-pdmpc-mpc.md
 ---
 
 ---
-src: ./pages/11-pdmpc-mpc.md
+src: ./pages/11-pdros.md
 ---
 
 ---
-src: ./pages/12-pdros.md
+src: ./pages/12-results.md
 ---
 
 ---
-src: ./pages/13-results.md
+src: ./pages/13-limitations.md
 ---
 
 ---
-src: ./pages/14-limitations.md
+src: ./pages/14-leaks.md
 ---
 
 ---
-src: ./pages/15-leaks.md
+src: ./pages/15-code-and-text.md
 ---
 
 ---
-src: ./pages/16-code-and-text.md
----
-
----
-src: ./pages/17-clincher.md
----
-
----
-src: ./pages/18-thanks.md
+src: ./pages/16-thanks.md
 ---

@@ -4,7 +4,7 @@ section: 'Results & Limits'
 
 # Queries scale with drones; blurring adds CPU and power
 
-<div class="grid grid-cols-3 gap-8" style="margin-top: 10px">
+<div class="grid grid-cols-3 gap-8" style="margin-top: 22px">
 <div v-click>
 <BarChart title="MB per query" xlabel="drones in city"
   :categories="['100', '200', '500', '1k', '2k', '10k']"
@@ -21,15 +21,15 @@ section: 'Results & Limits'
   :max="100" :highlight="3" />
 </div>
 <div v-click>
-<BarChart title="PD-ROS cost" xlabel="Fig. 6c vs. baseline"
-  :categories="['time', '5V\npower', 'CPU\nuse', 'CPU+\nGPU']"
-  :values="[0.26, 20.34, 70.34, 101.9]"
-  :labels="['+0.3%', '+20%', '+70%', '+102%']"
-  :max="125" :highlight="1" />
+<BarChart title="Extra cost on the drone" xlabel="vs. raw feed"
+  :categories="['time', 'CPU\nuse', 'system\npower', 'CPU+\nGPU\npower']"
+  :values="[0.26, 70.34, 20.34, 101.9]"
+  :labels="['+0.3%', '+70%', '+20%', '+102%']"
+  :max="125" :highlight="2" />
 </div>
 </div>
 
-<Cite>Figs. 3–4 (pp. 36–37): phone emulated by NVIDIA Xavier NX; 4G to Azure US East; mean ± s.d. Fig. 6c (p. 39): 250 frames, 320×240, Xavier NX.</Cite>
+<Cite>Figs. 3–4 (pp. 36–37): phone emulated by NVIDIA Xavier NX; 4G to Azure US East; mean ± s.d.<br>Fig. 6c (p. 39): Xavier NX, 250 frames, 320×240; baseline: the app reads the raw feed.</Cite>
 
 <!--
 - click: linear in n; n = 1000 → 6.59 MB

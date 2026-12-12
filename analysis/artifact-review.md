@@ -67,4 +67,4 @@ The last column of each table says how the item was established:
 
 - The artifact supports the order of magnitude of the cost figures, with an open question on the traffic (R20). It does not support functional correctness or the stated output privacy.
 - R5 is the most important item for a question about trust in the regulatory authority; R23 for one about the operator.
-- Slide 16 shows R5, R2 and R23. Answers for the questions: [`questions.md`](questions.md) Q11.
+- Slide 15 shows R5, R2 and R23. Answers for the questions: [`questions.md`](questions.md) Q11.

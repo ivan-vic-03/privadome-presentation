@@ -83,17 +83,22 @@
   padding: 0 8px;
 }
 
-/* Large single figure, e.g. the hook statistic. */
-.slidev-layout .deck-big {
-  font-size: 120px;
-  font-weight: 600;
-  line-height: 1;
+/* Hook statistic in the free corner below the DFD of slide 3. */
+.slidev-layout .deck-hook {
+  position: absolute;
+  left: 56px;
+  top: 338px;
+  display: flex;
+  align-items: center;
+  gap: 24px;
+  font-size: 26px;
+  line-height: 1.35;
 }
 
-/* Text slides: one idea per line, revealed one at a time. */
-.slidev-layout .deck-points {
-  font-size: 30px;
-  line-height: 1.5;
+.slidev-layout .deck-hook-number {
+  font-size: 96px;
+  font-weight: 600;
+  line-height: 1;
 }
 
 /* Three-column keyword layout (limitations). */
@@ -134,6 +139,16 @@
   padding: 4px 10px;
   line-height: 1.25;
   white-space: nowrap;
+}
+
+/* Short tables: taller rows fill the slide. */
+.slidev-layout.deck-table.deck-roomy th,
+.slidev-layout.deck-table.deck-roomy td {
+  padding: 12px 10px;
+}
+
+.slidev-layout.deck-table.deck-roomy table {
+  margin-top: 28px;
 }
 
 .slidev-layout.deck-table .deck-line {
@@ -241,6 +256,12 @@
   text-decoration: none;
 }
 
+.slidev-layout .deck-clincher {
+  font-size: 26px;
+  font-weight: 600;
+  color: var(--deck-paper);
+}
+
 .slidev-layout .deck-affil {
   margin-top: 8px;
   font-size: 18px;
@@ -270,7 +291,7 @@
 }
 
 .slidev-layout .deck-end-body {
-  margin-top: 28px;
+  margin-top: 20px;
   line-height: 1.5;
 }
 

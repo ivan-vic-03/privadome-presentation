@@ -7,11 +7,11 @@ section: Intro
 
 <WhyPaper :step="$clicks" />
 
-<Cite>Course links: lesson 2 (attestation, TrustZone), lesson 4 (MPC), lesson 11 (bystanders, slide 17), lesson 12 (drones).</Cite>
+<Cite>Course slides: <em>Privacy-Preserving Computation</em>, 14 (MPC); <em>Internet of Things Security</em>, 4 and 32 (attestation, TrustZone); <em>Threat Modeling and Secure Design</em>, 17 (bystanders); <em>Security and Privacy in the Internet of Things: Drones</em>, 27 (privacy).</Cite>
 
 <!--
-- why 1: MPC hides the location (lesson 4)
-- TrustZone attests the drone's software (lesson 2)
+- why 1: MPC hides the location (Privacy-Preserving Computation)
+- TrustZone attests the drone's software (IoT Security)
 - click: why 2: regulation plus privacy tech
 - audit trail: proof, not promises
 - paper assumes a regulator tracking drones (p. 31)

@@ -1,6 +1,6 @@
 # Fixed-point arithmetic in MPC: precision, overflow, masking
 
-Slides: [16 code and text](../slides/pages/16-code-and-text.md) (overflow in the published code). Script: [`scripts/check_fixed_point.py`](../scripts/check_fixed_point.py).
+Slides: [15 code and text](../slides/pages/15-code-and-text.md) (overflow in the published code). Script: [`scripts/check_fixed_point.py`](../scripts/check_fixed_point.py).
 
 ## 1. What it is
 

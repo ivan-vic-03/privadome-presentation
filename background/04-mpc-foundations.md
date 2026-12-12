@@ -1,6 +1,6 @@
 # Secure multi-party computation: foundations
 
-Slides: [11 PD-MPC](../slides/pages/11-pdmpc-mpc.md), [15 leaks](../slides/pages/15-leaks.md).
+Slides: [10 PD-MPC](../slides/pages/10-pdmpc-mpc.md), [14 leaks](../slides/pages/14-leaks.md).
 
 ## 1. What it is
 
@@ -10,7 +10,7 @@ Slides: [11 PD-MPC](../slides/pages/11-pdmpc-mpc.md), [15 leaks](../slides/pages
 - A protocol is secure if whatever an adversary can do in the real execution, it could also do in an ideal world where a trusted party computes the function.
 - Proof: a simulator, given only the corrupt party's input and output, produces a view indistinguishable from the real one.
 
-**Adversaries** (§2.3.2–2.3.3; course lesson 4, PDF p. 23).
+**Adversaries** (§2.3.2–2.3.3; *Privacy-Preserving Computation*, slide 23).
 - *Semi-honest* (honest-but-curious): follows the protocol and tries to learn from its view.
 - *Malicious*: may deviate. The ideal functionality still accepts whatever input the corrupt party chooses ("extraction"), so even a perfect protocol lets a party lie about its input.
 - *Covert*: cheating is caught with some probability.
@@ -28,7 +28,7 @@ Slides: [11 PD-MPC](../slides/pages/11-pdmpc-mpc.md), [15 leaks](../slides/pages
 - To multiply [x] and [y], the parties open d = x − a and e = y − b, then compute locally [z] = [c] + e[x] + d[y] − d·e. These are the same equations as MOTION (Braun et al. 2022, §6.1).
 - Rounds grow with the circuit's multiplicative depth.
 
-**Yao's garbled circuits (GC)** (§3.1; course lesson 4, PDF pp. 61–84).
+**Yao's garbled circuits (GC)** (§3.1; *Privacy-Preserving Computation*, slides 61–84).
 - The garbler encrypts each gate's truth table under random wire keys.
 - The evaluator gets the keys for its own inputs by OT and decrypts one row per gate.
 - Constant rounds, but a fresh garbled circuit is needed for every evaluation.
@@ -61,4 +61,4 @@ Slides: [11 PD-MPC](../slides/pages/11-pdmpc-mpc.md), [15 leaks](../slides/pages
 
 ## 5. References
 
-`evans2018pragmatic` (§2.3, §3.1, §3.2, §3.4, §3.7), `braun2022motion`, `pillai2024privadome`. Course: lesson 4, PDF pp. 23, 61–84.
+`evans2018pragmatic` (§2.3, §3.1, §3.2, §3.4, §3.7), `braun2022motion`, `pillai2024privadome`. Course: *Privacy-Preserving Computation*, slides 14, 23, 61–84, 87–90, 147.

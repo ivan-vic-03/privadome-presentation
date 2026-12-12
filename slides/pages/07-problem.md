@@ -7,7 +7,7 @@ section: Problem
 
 <ProblemScope :step="$clicks" />
 
-<Cite>§2 (pp. 31–33), §6 (p. 41). FPV (first-person view) detectors: Wi-Fly (2017), Nassi et al. (2019–21). Airspace policies: AliDrone (2018), Privaros (2020).</Cite>
+<Cite>§2 (pp. 31–33), §6 (p. 41). FPV: first-person view. Detectors: Wi-Fly (2017), Nassi et al. (2019–21).<br>Airspace policies: AliDrone (2018), Privaros (2020). TEE: trusted execution environment.</Cite>
 
 <!--
 - Q1: ask without revealing my location

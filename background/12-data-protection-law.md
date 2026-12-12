@@ -1,6 +1,6 @@
 # Data protection law: GDPR, CCPA, DPDP Act
 
-Slides: [3 scenario](../slides/pages/03-scenario.md), [16 code and text](../slides/pages/16-code-and-text.md).
+Slides: [3 scenario and DFD](../slides/pages/03-dfd.md), [15 code and text](../slides/pages/15-code-and-text.md).
 
 ## 1. What it is
 

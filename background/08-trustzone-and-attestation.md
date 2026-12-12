@@ -1,6 +1,6 @@
 # ARM TrustZone, remote attestation and audit trails
 
-Slides: [12 PD-ROS](../slides/pages/12-pdros.md), [7 STRIDE](../slides/pages/07-stride.md).
+Slides: [11 PD-ROS](../slides/pages/11-pdros.md), [6 STRIDE](../slides/pages/06-stride.md).
 
 ## 1. What it is
 
@@ -12,11 +12,11 @@ Slides: [12 PD-ROS](../slides/pages/12-pdros.md), [7 STRIDE](../slides/pages/07-
 - A TEE operating system for Android on TrustZone, with a kernel derived from Little Kernel.
 - "Each new app increases the area of the trusted computing base".
 
-**Remote attestation** (course lesson 2, slide 4). A challenger verifies that a prover is in an expected state; a compromised state must show in the token.
-- Roots of trust: secure boot and TPM measurements (slides 26–29).
-- Hybrid attestation with a small trusted component, e.g. TrustZone (slide 32).
+**Remote attestation** (*Internet of Things Security*, slide 4). A challenger verifies that a prover is in an expected state; a compromised state must show in the token.
+- Roots of trust: secure boot and TPM measurements (*Internet of Things Security*, slides 26–29).
+- Hybrid attestation with a small trusted component, e.g. TrustZone (*Internet of Things Security*, slide 32).
 
-**TOCTOU** (lesson 2, slide 18). Code can change between check and use, so "attestation cannot guarantee untampered code execution". Nunes et al. (2021) study this problem for remote attestation.
+**TOCTOU** (*Internet of Things Security*, slide 18). Code can change between check and use, so "attestation cannot guarantee untampered code execution". Nunes et al. (2021) study this problem for remote attestation.
 
 **Integrity measurement at load time.** The OS measures each application it launches and includes the measurements in the attestation report (Sailer et al. 2004, a TCG-based integrity measurement architecture).
 
@@ -54,4 +54,4 @@ Further points:
 
 ## 5. References
 
-`arm2009trustzone`, `android-trusty`, `nunes2021toctou`, `sailer2004ima`, `cerdeira2020sok`, `pillai2024privadome`. Course: lesson 2, slides 4, 18, 26–29, 32.
+`arm2009trustzone`, `android-trusty`, `nunes2021toctou`, `sailer2004ima`, `cerdeira2020sok`, `pillai2024privadome`. Course: *Internet of Things Security*, slides 4, 18, 26–29, 32.

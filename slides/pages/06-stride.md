@@ -15,12 +15,12 @@ section: Threats
 | <span class="deck-badge sq addressed">D</span> | audit requests ignored | audit trail | addressed by policy: reported |
 | <span class="deck-badge sq not">E</span> | zero-day in kernel or ROS | camera, apps | not addressed: assumed away |
 
-<Cite>STRIDE per element: lesson 11, slides 9–10; lesson 12, slide 9. Privadome: pp. 32, 38–39, 47–48. Full table: analysis/stride.md.</Cite>
+<Cite>Privadome: pp. 32, 38–39, 47–48. SROS: Secure ROS. Full table: analysis/stride.md.<br>STRIDE per element: <em>Threat Modeling and Secure Design</em>, slides 9–10; <em>Drones</em>, slide 9.</Cite>
 
 <!--
 - T, I, E: on the DFD
 - S, R, D: appear with the audit trail
-- T = TOCTOU (lesson 2), F1: future work (p. 47)
+- T = TOCTOU, seen in class, F1: future work (p. 47)
 - I: factors F2, F3 (pp. 47–48)
 - E: zero-days excluded (p. 39)
 -->

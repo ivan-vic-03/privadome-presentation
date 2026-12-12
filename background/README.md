@@ -17,7 +17,7 @@ Each note follows the same template:
 | 3 | [Threat modelling](03-threat-modelling.md) | DFD, LINDDUN and STRIDE slides |
 | 4 | [MPC foundations](04-mpc-foundations.md) | PD-MPC slides |
 | 5 | [MPC frameworks](05-mpc-frameworks.md) | PD-MPC slides |
-| 6 | [Fixed point in MPC](06-fixed-point-in-mpc.md) | slide 16 |
+| 6 | [Fixed point in MPC](06-fixed-point-in-mpc.md) | slide 15 |
 | 7 | [Field-of-view geometry](07-field-of-view-geometry.md) | worked example |
 | 8 | [TrustZone and attestation](08-trustzone-and-attestation.md) | PD-ROS slide |
 | 9 | [ROS 2 and SROS](09-ros2-and-sros.md) | PD-ROS slide |

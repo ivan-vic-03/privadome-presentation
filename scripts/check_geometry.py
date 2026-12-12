@@ -52,7 +52,7 @@ def main() -> int:
         phi_deg_units = angle(vectorize(*drone, *drone_next, radians=False), vectorize(*drone, *c, radians=False))
         ok &= abs(phi - phi_deg_units) < 1e-9
         near = abs(c[0] - drone[0]) <= lat_vic and abs(c[1] - drone[1]) <= lon_vic
-        # Algorithm 1, lines 1-2, gives the same answer for the three citizens of slide 10.
+        # Algorithm 1, lines 1-2, gives the same answer for the three citizens of slide 9.
         ok &= (haversine(*drone, *c) <= radius) == near
         # Artifact (privadome.cpp l. 63-66, 72-73): signed drone - citizen difference, no abs.
         near_signed = (drone[0] - c[0]) - lat_vic <= 0 and (drone[1] - c[1]) - lon_vic <= 0
