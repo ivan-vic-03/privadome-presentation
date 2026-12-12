@@ -8,7 +8,13 @@
  *    attests the normal world at each launch (p. 38);
  * 3: on a citizen's query the audit logger signs and sends the audit trail (p. 38, Figure 5).
  */
+import { useId } from 'vue'
+
 withDefaults(defineProps<{ step?: number }>(), { step: 0 })
+
+// One marker id per instance: a shared id would resolve to a hidden slide and lose the arrowheads.
+const uid = useId()
+const arrows = { '--arrow-k': `url(#${uid}-k)`, '--arrow-r': `url(#${uid}-r)` }
 
 function cyl(x: number, y: number, w: number, h: number): string {
   const rx = w / 2
@@ -19,12 +25,12 @@ function cyl(x: number, y: number, w: number, h: number): string {
 </script>
 
 <template>
-  <svg viewBox="0 0 880 400" class="deck-ros" role="img" aria-label="PD-ROS flow redirection and audit trail">
+  <svg viewBox="0 0 880 400" class="deck-ros" :style="arrows" role="img" aria-label="PD-ROS flow redirection and audit trail">
     <defs>
-      <marker id="pdR-k" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <marker :id="`${uid}-k`" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
         <path d="M0,0 L10,5 L0,10 z" fill="#000000" />
       </marker>
-      <marker id="pdR-r" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <marker :id="`${uid}-r`" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
         <path d="M0,0 L10,5 L0,10 z" fill="#822433" />
       </marker>
     </defs>
@@ -109,7 +115,7 @@ function cyl(x: number, y: number, w: number, h: number): string {
   fill: none;
   stroke: #000000;
   stroke-width: 2.5;
-  marker-end: url(#pdR-k);
+  marker-end: var(--arrow-k);
 }
 .flbl {
   font-size: 20.5px;
@@ -160,10 +166,10 @@ function cyl(x: number, y: number, w: number, h: number): string {
 .add .flow {
   stroke: #822433;
   stroke-width: 3;
-  marker-end: url(#pdR-r);
+  marker-end: var(--arrow-r);
 }
 .add .flow.both {
-  marker-start: url(#pdR-r);
+  marker-start: var(--arrow-r);
 }
 .add .flbl {
   fill: #822433;
@@ -172,7 +178,7 @@ function cyl(x: number, y: number, w: number, h: number): string {
 .add .flow.k {
   stroke: #000000;
   stroke-width: 2.5;
-  marker-end: url(#pdR-k);
+  marker-end: var(--arrow-k);
 }
 .add .flbl.k {
   fill: #000000;

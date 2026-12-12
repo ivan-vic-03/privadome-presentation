@@ -30,7 +30,6 @@ doi.org/10.56553/popets-2024-0039
 
 <!--
 - pause after clincher, say "Thank you"
-- after applause: one step back, slide 13
+- after applause: one step back, slide 17
 - listen carefully, repeat each question
-- backup slides B1–B8 ready for Q&A
 -->

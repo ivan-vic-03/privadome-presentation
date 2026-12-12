@@ -6,15 +6,19 @@
  *
  * mode 'build'    : slide 4, the scenario assembled step by step
  * mode 'threats'  : slide 5, LINDDUN (circles) and STRIDE (squares) badges, analysis/linddun.md and stride.md
- * mode 'solution' : slides 7 & 13, what Privadome adds, in Rosso Sapienza
+ * mode 'solution' : slides 9 and 17, what Privadome adds, in Rosso Sapienza
  * step            : pass $clicks from the slide
  */
-import { computed } from 'vue'
+import { computed, useId } from 'vue'
 
 const props = withDefaults(defineProps<{ mode?: 'build' | 'threats' | 'solution', step?: number }>(), {
   mode: 'build',
   step: 0,
 })
+
+// One marker id per instance: a shared id would resolve to a hidden slide and lose the arrowheads.
+const uid = useId()
+const arrows = { '--arrow-k': `url(#${uid}-k)`, '--arrow-r': `url(#${uid}-r)` }
 
 const shown = computed(() => {
   const s = new Set<string>()
@@ -62,7 +66,7 @@ type Status = 'addressed' | 'partly' | 'not'
 const linddun: { id: string, x: number, y: number, s: Status }[] = [
   { id: 'U', x: 12, y: 132, s: 'addressed' }, // U1: bystander unaware, cannot object
   { id: 'I', x: 184, y: 118, s: 'partly' }, // I1: faces identify bystanders
-  { id: 'DD', x: 518, y: 196, s: 'partly' }, // DD1: raw video stored or uploaded
+  { id: 'DD', x: 530, y: 196, s: 'partly' }, // DD1: raw video stored or uploaded
   { id: 'NC', x: 632, y: 348, s: 'partly' }, // NC1: operator breaks promises
 ]
 const query: { id: string, x: number, y: number, s: Status }[] = [
@@ -71,19 +75,19 @@ const query: { id: string, x: number, y: number, s: Status }[] = [
   { id: 'DD', x: 496, y: 22, s: 'addressed' }, // DD3: citizen location disclosed to regulator
 ]
 const stride: { id: string, x: number, s: Status }[] = [
-  { id: 'T', x: 274, s: 'partly' }, // T1: normal world changed after attestation (TOCTOU)
-  { id: 'I', x: 326, s: 'not' }, // I1: ROS app bypasses SROS or uses a covert bit
-  { id: 'E', x: 378, s: 'not' }, // E1: zero-day in kernel, ROS 2 or SROS
+  { id: 'T', x: 358, s: 'partly' }, // T1: normal world changed after attestation (TOCTOU)
+  { id: 'I', x: 402, s: 'not' }, // I1: ROS app bypasses SROS or uses a covert bit
+  { id: 'E', x: 446, s: 'not' }, // E1: zero-day in kernel, ROS 2 or SROS
 ]
 </script>
 
 <template>
-  <svg viewBox="0 0 880 400" class="deck-dfd" :class="{ muted }" role="img" aria-label="Data flow diagram of the delivery-drone scenario">
+  <svg viewBox="0 0 880 400" class="deck-dfd" :class="{ muted }" :style="arrows" role="img" aria-label="Data flow diagram of the delivery-drone scenario">
     <defs>
-      <marker id="pdA-k" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <marker :id="`${uid}-k`" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
         <path d="M0,0 L10,5 L0,10 z" fill="#000000" />
       </marker>
-      <marker id="pdA-r" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <marker :id="`${uid}-r`" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
         <path d="M0,0 L10,5 L0,10 z" fill="#822433" />
       </marker>
     </defs>
@@ -98,14 +102,21 @@ const stride: { id: string, x: number, s: Status }[] = [
       <text class="blabel" x="630" y="251">Operator cloud</text>
     </g>
 
-    <!-- Bystander filmed by the drone camera -->
+    <!-- Bystander filmed by the drone camera; the apps consume the video -->
     <g v-if="shown.has('base0')" class="base">
       <rect class="el" x="6" y="144" width="140" height="50" />
       <text class="lbl" x="76" y="169">Bystander</text>
-      <rect class="el" x="262" y="144" width="180" height="50" rx="18" />
-      <text class="lbl" x="352" y="169">Camera + apps</text>
-      <line class="flow" x1="146" y1="169" x2="260" y2="169" />
+      <rect class="el" x="250" y="144" width="84" height="50" rx="18" />
+      <text class="lbl" x="292" y="169">Camera</text>
+      <rect class="el" x="382" y="144" width="76" height="50" rx="18" />
+      <text class="lbl" x="420" y="169">Apps</text>
+      <line class="flow" x1="146" y1="169" x2="248" y2="169" />
       <text class="flbl" x="182" y="159" text-anchor="middle">image</text>
+      <!-- Direct raw feed (flow F9): PD-ROS replaces it with camera, sanitizer, apps (p. 38, Figure 5) -->
+      <g v-if="!shown.has('ros')">
+        <line class="flow" x1="334" y1="169" x2="380" y2="169" />
+        <text class="flbl" x="355" y="155" text-anchor="middle">raw</text>
+      </g>
     </g>
 
     <!-- Footage to the operator cloud, then external entity Delivery company -->
@@ -114,22 +125,22 @@ const stride: { id: string, x: number, s: Status }[] = [
       <text class="lbl" x="726" y="292">Footage</text>
       <rect class="el" x="632" y="348" width="228" height="46" />
       <text class="lbl" x="746" y="371">Delivery company</text>
-      <polyline class="flow" points="442,169 605,169 605,286 650,286" />
+      <polyline class="flow" points="458,169 605,169 605,286 650,286" />
       <line class="flow" x1="726" y1="314" x2="726" y2="346" />
       <text class="flbl" x="742" y="343">video</text>
     </g>
-    <text v-if="shown.has('base1') && !shown.has('ros')" class="flbl" x="518" y="159" text-anchor="middle">raw video</text>
-    <text v-if="shown.has('ros')" class="flbl add-text" x="518" y="159" text-anchor="middle">blurred video</text>
+    <text v-if="shown.has('base1') && !shown.has('ros')" class="flbl" x="530" y="159" text-anchor="middle">raw video</text>
+    <text v-if="shown.has('ros')" class="flbl add-text" x="530" y="159" text-anchor="middle">blurred</text>
 
     <!-- Location reporting to the regulator -->
     <g v-if="shown.has('base2')" class="base">
-      <rect class="el" x="262" y="80" width="180" height="50" rx="18" />
-      <text class="lbl" x="352" y="105">Location report</text>
+      <rect class="el" x="250" y="80" width="180" height="50" rx="18" />
+      <text class="lbl" x="340" y="105">Location report</text>
       <rect class="el" x="644" y="80" width="164" height="46" rx="18" />
       <text class="lbl" x="726" y="103">Regulator</text>
       <path class="el" :d="cyl(634, 158, 184, 54)" />
       <text class="lbl" x="726" y="191">Drone locations</text>
-      <line class="flow" x1="442" y1="105" x2="642" y2="105" />
+      <line class="flow" x1="430" y1="105" x2="642" y2="105" />
       <text class="flbl" x="518" y="95" text-anchor="middle">ID, position</text>
       <line class="flow" x1="726" y1="126" x2="726" y2="156" />
       <text class="flbl" x="742" y="148">log</text>
@@ -150,25 +161,25 @@ const stride: { id: string, x: number, s: Status }[] = [
 
     <!-- Privadome: PD-ROS in the drone's secure world -->
     <g v-if="shown.has('ros')" class="add">
-      <text class="tag" x="578" y="236" text-anchor="end">PD-ROS</text>
-      <rect class="bound" x="262" y="244" width="316" height="136" />
-      <text class="blabel" x="568" y="265" text-anchor="end">Secure world</text>
-      <rect class="el" x="272" y="274" width="128" height="54" rx="18" />
-      <text class="lbl" x="336" y="290">Sanitizer</text>
-      <text class="lbl" x="336" y="312">+ logger</text>
-      <path class="el" :d="cyl(456, 274, 114, 56)" />
-      <text class="lbl" x="513" y="308">Audit trail</text>
-      <line class="flow" x1="330" y1="194" x2="330" y2="272" />
-      <text class="flbl" x="322" y="226" text-anchor="end">frames</text>
-      <line class="flow" x1="378" y1="274" x2="378" y2="196" />
-      <text class="flbl" x="392" y="226">blurred</text>
-      <line :class="['flow', { both: shown.has('audit') }]" x1="402" y1="302" x2="454" y2="302" />
+      <text class="tag" x="584" y="236" text-anchor="end">PD-ROS</text>
+      <rect class="bound" x="254" y="244" width="332" height="136" />
+      <text class="blabel" x="576" y="265" text-anchor="end">Secure world</text>
+      <rect class="el" x="264" y="274" width="152" height="54" rx="18" />
+      <text class="lbl" x="340" y="290">Sanitizer</text>
+      <text class="lbl" x="340" y="312">+ logger</text>
+      <path class="el" :d="cyl(466, 274, 112, 56)" />
+      <text class="lbl" x="522" y="308">Audit trail</text>
+      <line class="flow" x1="292" y1="194" x2="292" y2="272" />
+      <text class="flbl" x="302" y="226">raw</text>
+      <line class="flow" x1="399" y1="274" x2="399" y2="196" />
+      <text class="flbl" x="415" y="228">blurred</text>
+      <line :class="['flow', { both: shown.has('audit') }]" x1="418" y1="302" x2="464" y2="302" />
     </g>
 
     <!-- Privadome: audit request to the logger, which signs and sends the trail (Figure 5, p. 38; flow F8) -->
     <g v-if="shown.has('audit')" class="add">
-      <polyline class="flow both" points="190,358 336,358 336,330" />
-      <text class="flbl" x="350" y="358">signed trail</text>
+      <polyline class="flow both" points="190,358 340,358 340,330" />
+      <text class="flbl" x="354" y="358">signed trail</text>
     </g>
 
     <!-- Threats: a naive query would send the citizen's location to the regulator -->
@@ -232,7 +243,7 @@ const stride: { id: string, x: number, s: Status }[] = [
   fill: none;
   stroke: #000000;
   stroke-width: 2.5;
-  marker-end: url(#pdA-k);
+  marker-end: var(--arrow-k);
 }
 .flbl {
   font-size: 20.5px;
@@ -267,10 +278,10 @@ const stride: { id: string, x: number, s: Status }[] = [
 .add .flow {
   stroke: #822433;
   stroke-width: 3;
-  marker-end: url(#pdA-r);
+  marker-end: var(--arrow-r);
 }
 .add .flow.both {
-  marker-start: url(#pdA-r);
+  marker-start: var(--arrow-r);
 }
 .add .lbl,
 .add .flbl,

@@ -1,6 +1,6 @@
 # MPC frameworks: ABY, ABY2.0, MOTION, EMP
 
-Slides: [9 PD-MPC](../slides/pages/09-pdmpc-mpc.md), backup *garbled circuits*.
+Slides: [11 PD-MPC](../slides/pages/11-pdmpc-mpc.md), [15 leaks](../slides/pages/15-leaks.md).
 
 ## 1. What it is
 

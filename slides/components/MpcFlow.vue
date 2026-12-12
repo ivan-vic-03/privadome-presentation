@@ -7,16 +7,22 @@
  *    21.5 MB -> 45.1 KB for one loop iteration; arithmetic-only avoids Boolean
  *    switch, 104.7 -> 6.59 MB at n = 1000, p. 36).
  */
+import { useId } from 'vue'
+
 withDefaults(defineProps<{ step?: number }>(), { step: 0 })
+
+// One marker id per instance: a shared id would resolve to a hidden slide and lose the arrowheads.
+const uid = useId()
+const arrows = { '--arrow-k': `url(#${uid}-k)`, '--arrow-r': `url(#${uid}-r)` }
 </script>
 
 <template>
-  <svg viewBox="0 0 880 400" class="deck-mpc" role="img" aria-label="PD-MPC between the citizen and the regulatory authority">
+  <svg viewBox="0 0 880 400" class="deck-mpc" :style="arrows" role="img" aria-label="PD-MPC between the citizen and the regulatory authority">
     <defs>
-      <marker id="pdM-k" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto">
+      <marker :id="`${uid}-k`" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto">
         <path d="M0,0 L10,5 L0,10 z" fill="#000000" />
       </marker>
-      <marker id="pdM-r" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto">
+      <marker :id="`${uid}-r`" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto">
         <path d="M0,0 L10,5 L0,10 z" fill="#822433" />
       </marker>
     </defs>
@@ -116,11 +122,11 @@ withDefaults(defineProps<{ step?: number }>(), { step: 0 })
   stroke: #000000;
   stroke-width: 2.5;
   fill: none;
-  marker-end: url(#pdM-k);
+  marker-end: var(--arrow-k);
 }
 .flow.out {
   stroke: #822433;
   stroke-width: 3;
-  marker-end: url(#pdM-r);
+  marker-end: var(--arrow-r);
 }
 </style>

@@ -10,10 +10,10 @@
   },
   "scripts": {
     "dev": "slidev slides/slides.md",
-    "build": "slidev build slides/slides.md --out ../dist/site",
+    "build": "pnpm build:site && scripts/retry_export.sh dist/privadome-slides.pdf pnpm export",
+    "build:site": "slidev build slides/slides.md --out ../dist/site",
     "export": "slidev export slides/slides.md --output dist/privadome-slides.pdf",
     "export:clicks": "slidev export slides/slides.md --with-clicks --output dist/privadome-slides-clicks.pdf",
-    "export:notes": "slidev export-notes slides/slides.md --output dist/privadome-notes.pdf",
     "lint": "python3 scripts/lint_slides.py",
     "check": "python3 scripts/run_checks.py"
   },

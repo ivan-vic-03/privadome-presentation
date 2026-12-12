@@ -1,6 +1,6 @@
 # Field-of-view geometry
 
-Slides: [8 worked example](../slides/pages/08-pdmpc-example.md). Script: [`scripts/check_geometry.py`](../scripts/check_geometry.py).
+Slides: [10 worked example](../slides/pages/10-pdmpc-example.md). Script: [`scripts/check_geometry.py`](../scripts/check_geometry.py).
 
 ## 1. What it is
 
@@ -10,7 +10,8 @@ Slides: [8 worked example](../slides/pages/08-pdmpc-example.md). Script: [`scrip
   - Error against the haversine distance: below 0.03% up to about 14 km (script).
 - **Angle between heading and target.** φ = arccos(D·C / (|D| |C|)), where
   - D is the drone's displacement over a short interval δ (direction of motion);
-  - C is the vector from the drone to the citizen.
+  - C is the vector from the drone to the citizen;
+  - D·C = X_D X_C + Y_D Y_C is the dot product: positive when the citizen is ahead of the drone, negative when behind.
 - **Degrees to metres.** 0.001° of latitude ≈ 111 m (USNA table, archived).
 
 ## 2. How Privadome uses it
@@ -21,6 +22,7 @@ Slides: [8 worked example](../slides/pages/08-pdmpc-example.md). Script: [`scrip
   3. shortlist the drone if φ ≤ θ.
 - The camera is assumed fixed and forward-facing. A gimbal adds an angle α that the drone reports (p. 34).
 - In MPC, the distance is replaced by thresholds on latitude and longitude differences: 6 gates instead of 284 for haversine (p. 35).
+- The worked example on slide 10 uses the radius for Algorithm 1 (111 m) and the thresholds for Algorithm 2 (0.001°); the three citizens get the same answer from both (script).
 
 ## 3. Limitations and open points
 

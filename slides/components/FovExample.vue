@@ -1,33 +1,68 @@
 <script setup lang="ts">
 /*
- * Worked example of Algorithms 1 and 2 (paper pp. 33-35), top view, 1 px = 1 m.
+ * Worked example (slide 10) of Algorithms 1 and 2 (paper pp. 33-35): top view on the left, pseudocode on
+ * the right, with the citizens that reach each line. Circled letter = citizen (filled: stops
+ * at that line; red: flagged); bold D, C = the paper's vectors.
  * Every number comes from scripts/check_geometry.py (illustrative camera d = 6 mm, f = 4 mm):
  *   theta = arctan(6 / 8) = 36.87 deg (half angle)
- *   drone (41.9000, 12.5000) heading north; vicinity 0.001 deg = 111.2 m N-S, 82.8 m E-W
- *   A in view     C = (33.1, 100.1) m  phi = 18.30 deg  near, shortlisted
- *   B behind      C = (0.0, -89.0) m   phi = 180 deg    near, not shortlisted
- *   C to the side C = (248.3, 22.2) m  phi = 84.88 deg  not near
- * step: pass $clicks (0 cone, 1 citizens, 2 vicinity test, 3 angle test).
- * Red: flagged (shortlisted). Warm grey: ruled out.
+ *   drone (41.9000, 12.5000) heading north; radius 111.2 m (Algorithm 1);
+ *   0.001 deg = 111.2 m N-S, 82.8 m E-W (Algorithm 2)
+ *   A in view     C = (33.1, 100.1) m  105.4 m  phi = 18.30 deg  near, shortlisted
+ *   B behind      C = (0.0, -89.0) m    89.0 m  phi = 180 deg    near, not shortlisted
+ *   C to the side C = (248.3, 22.2) m  249.3 m  phi = 84.88 deg  not near
+ * step: pass $clicks (0 cone, 1 citizens, 2 lines 1-2, 3 lines 3-6, 4 Algorithm 2).
  */
-withDefaults(defineProps<{ step?: number }>(), { step: 0 })
+import { computed, useId } from 'vue'
 
-const O = { x: 300, y: 248 } // drone
-const A = { x: O.x + 33.1, y: O.y - 100.1 }
-const B = { x: O.x + 0.0, y: O.y + 89.0 }
-const C = { x: O.x + 248.3, y: O.y - 22.2 }
-const L = 190 // cone length drawn
+const props = withDefaults(defineProps<{ step?: number }>(), { step: 0 })
+
+// One marker id per instance: a shared id would resolve to a hidden slide and lose the arrowhead.
+const uid = useId()
+const arrows = { '--arrow': `url(#${uid}-k)` }
+
+const K = 0.95 // pixels per metre
+const O = { x: 110, y: 196 } // drone
+const at = (east: number, north: number) => ({ x: O.x + K * east, y: O.y - K * north })
+const A = at(33.1, 100.1)
+const B = at(0, -89.0)
+const C = at(248.3, 22.2)
+const L = 166 // cone length drawn
 const sinT = 0.6
 const cosT = 0.8 // sin and cos of 36.87 deg
 const sinPhi = 33.1 / Math.hypot(33.1, 100.1)
 const cosPhi = 100.1 / Math.hypot(33.1, 100.1)
-const vic = { x: O.x - 82.8, y: O.y - 111.2, w: 165.6, h: 222.4 }
+const radius = K * 111.2
+const box = { x: O.x - K * 82.8, y: O.y - radius, w: 2 * K * 82.8, h: 2 * radius }
+
+// Pseudocode, abridged from pp. 34-35. reach: citizens that execute the line; stop: those that end there.
+type Line = { n: string, code: string, reach: string, stop?: string }
+const plain: Line[] = [
+  { n: '1', code: 'Dist = Distance(citizen, drone)', reach: 'ABC' },
+  { n: '2', code: 'if Dist > VicinityRadius return False', reach: 'ABC', stop: 'C' },
+  { n: '3', code: '*D* = Vectorize(drone, drone next)', reach: 'AB' },
+  { n: '4', code: '*C* = Vectorize(drone, citizen)', reach: 'AB' },
+  { n: '5', code: 'φ = arccos(*D* · *C* / (|*D*| |*C*|))', reach: 'AB' },
+  { n: '6', code: 'if φ ≤ θ return True else False', reach: 'AB', stop: 'AB' },
+]
+const mpc: Line[] = [
+  { n: 'M4–M8', code: 'in MPC, for every drone', reach: 'ABC' },
+  { n: 'M13', code: 'if NearbyLat, NearbyLong ≤ 0', reach: 'ABC', stop: 'C' },
+  { n: 'M14', code: 'φ = arccos(DotP / √NormSquare)', reach: 'AB' },
+  { n: 'M15', code: 'if φ ≤ θ shortlist the drone', reach: 'AB', stop: 'AB' },
+]
+const PITCH = 29
+const rows = computed(() => [
+  ...plain.map((l, i) => ({ ...l, y: 52 + i * PITCH, traced: props.step >= (i < 2 ? 2 : 3), now: props.step === (i < 2 ? 2 : 3) })),
+  ...(props.step >= 4 ? mpc.map((l, i) => ({ ...l, y: 278 + i * PITCH, traced: true, now: i === 0 })) : []),
+])
+const parts = (code: string) => code.split('*').map((text, i) => ({ text, vec: i % 2 === 1 }))
+const traceX = { A: 802, B: 832, C: 862 } as const
 </script>
 
 <template>
-  <svg viewBox="0 0 880 400" class="deck-fov" role="img" aria-label="Field-of-view test on three citizens">
+  <svg viewBox="0 0 880 400" class="deck-fov" :style="arrows" role="img" aria-label="Field-of-view test on three citizens, with the lines of Algorithms 1 and 2 that each one reaches">
     <defs>
-      <marker id="pdF-k" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto">
+      <marker :id="`${uid}-k`" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto">
         <path d="M0,0 L10,5 L0,10 z" fill="#000000" />
       </marker>
     </defs>
@@ -36,52 +71,62 @@ const vic = { x: O.x - 82.8, y: O.y - 111.2, w: 165.6, h: 222.4 }
     <path class="cone" :d="`M${O.x},${O.y} L${O.x - L * sinT},${O.y - L * cosT} L${O.x + L * sinT},${O.y - L * cosT} Z`" />
     <line class="edge" :x1="O.x" :y1="O.y" :x2="O.x - L * sinT" :y2="O.y - L * cosT" />
     <line class="edge" :x1="O.x" :y1="O.y" :x2="O.x + L * sinT" :y2="O.y - L * cosT" />
-    <line class="heading" :x1="O.x" :y1="O.y" :x2="O.x" :y2="O.y - 72" />
-    <text class="t vec" :x="O.x - 10" :y="O.y - 44" text-anchor="end">D</text>
+    <line class="heading" :x1="O.x" :y1="O.y" :x2="O.x" :y2="O.y - 56" />
+    <text class="t vec" :x="O.x - 11" :y="O.y - 37" text-anchor="end">D</text>
 
     <!-- Half-angle theta arc on the uncluttered left side of the cone -->
-    <path class="arc" :d="`M${O.x - 74 * sinT},${O.y - 74 * cosT} A74,74 0 0,1 ${O.x},${O.y - 74}`" />
-    <text class="t" :x="O.x - 28" :y="O.y - 84" text-anchor="middle">θ</text>
+    <path class="arc" :d="`M${O.x - 62 * sinT},${O.y - 62 * cosT} A62,62 0 0,1 ${O.x},${O.y - 62}`" />
+    <text class="t" :x="O.x - 26" :y="O.y - 69" text-anchor="middle">θ</text>
 
-    <!-- Scale bar -->
-    <line class="scale" x1="20" y1="382" x2="120" y2="382" />
-    <text class="t" x="20" y="368">100 m</text>
+    <!-- Scale bar and parameters -->
+    <line class="scale" x1="8" y1="382" :x2="8 + 100 * K" y2="382" />
+    <text class="t" x="8" y="368">100 m</text>
+    <text class="t" x="124" y="386">θ = 36.9°, {{ step >= 4 ? '|Δ| ≤ 0.001°' : 'radius 111 m' }}</text>
 
-    <!-- Parameters and rules -->
-    <g class="rules">
-      <text class="t" x="620" y="284">camera: θ = 36.9°</text>
-      <text :class="['t', { on: step === 2 }]" x="620" y="322">1. near: |Δ| ≤ 0.001°</text>
-      <text :class="['t', { on: step >= 3 }]" x="620" y="360">2. in view: φ ≤ θ</text>
-    </g>
+    <!-- Vicinity: radius in Algorithm 1, latitude and longitude thresholds in Algorithm 2 -->
+    <circle v-if="step === 2 || step === 3" class="vic" :cx="O.x" :cy="O.y" :r="radius" />
+    <rect v-if="step >= 4" class="vic" :x="box.x" :y="box.y" :width="box.w" :height="box.h" />
+    <text v-if="step >= 2" class="t strong" :x="C.x" :y="C.y + 40" text-anchor="middle">too far</text>
 
-    <!-- Test 1: vicinity box (drawn before dots and labels) -->
-    <g v-if="step >= 2">
-      <rect class="vic" :x="vic.x" :y="vic.y" :width="vic.w" :height="vic.h" />
-      <text class="t no-text" :x="C.x" :y="C.y + 42" text-anchor="middle">C: too far</text>
-    </g>
-
-    <!-- Test 2: rays and phi angle (drawn BEFORE citizen dots so dots sit cleanly on top) -->
+    <!-- Angle test: rays and phi -->
     <g v-if="step >= 3">
       <line class="ray yes-line" :x1="O.x" :y1="O.y" :x2="A.x" :y2="A.y" />
-      <path class="arc yes-arc" :d="`M${O.x},${O.y - 60} A60,60 0 0,1 ${O.x + 60 * sinPhi},${O.y - 60 * cosPhi}`" />
-      <text class="t yes-text" :x="O.x + 14" :y="O.y - 68" text-anchor="middle">φ</text>
-      <text class="t yes-text" :x="O.x" y="72" text-anchor="middle">A: φ = 18°, in view</text>
-      <line class="ray no-line" :x1="O.x" :y1="O.y" :x2="B.x" :y2="B.y" />
-      <text class="t no-text" :x="O.x" y="390" text-anchor="middle">B: φ = 180°</text>
+      <path class="arc yes-arc" :d="`M${O.x},${O.y - 50} A50,50 0 0,1 ${O.x + 50 * sinPhi},${O.y - 50 * cosPhi}`" />
+      <text class="t yes-text" :x="O.x" y="46" text-anchor="middle">φ = 18°, in view</text>
+      <line class="ray" :x1="O.x" :y1="O.y" :x2="B.x" :y2="B.y" />
+      <text class="t strong" :x="O.x" y="324" text-anchor="middle">φ = 180°</text>
     </g>
 
     <!-- Drone marker -->
     <rect class="drone" :x="O.x - 9" :y="O.y - 9" width="18" height="18" />
-    <text class="t" :x="O.x + 16" :y="O.y + 24">drone</text>
+    <text class="t" :x="O.x + 11" :y="O.y + 25">drone</text>
 
     <!-- Citizens (painted on top of rays) -->
     <g v-if="step >= 1">
-      <circle :class="['person', { yes: step >= 3 }]" :cx="A.x" :cy="A.y" r="10" />
-      <text class="t" :x="A.x + 16" :y="A.y + 7">A</text>
-      <circle :class="['person', { no: step >= 3 }]" :cx="B.x" :cy="B.y" r="10" />
-      <text class="t" :x="B.x + 16" :y="B.y + 7">B</text>
-      <circle :class="['person', { no: step >= 2 }]" :cx="C.x" :cy="C.y" r="10" />
-      <text class="t" :x="C.x + 16" :y="C.y + 7">C</text>
+      <g :class="['person', { yes: step >= 3 }]">
+        <circle :cx="A.x" :cy="A.y" r="13" /><text :x="A.x" :y="A.y + 1">A</text>
+      </g>
+      <g :class="['person', { no: step >= 3 }]">
+        <circle :cx="B.x" :cy="B.y" r="13" /><text :x="B.x" :y="B.y + 1">B</text>
+      </g>
+      <g :class="['person', { no: step >= 2 }]">
+        <circle :cx="C.x" :cy="C.y" r="13" /><text :x="C.x" :y="C.y + 1">C</text>
+      </g>
+    </g>
+
+    <!-- Pseudocode with the citizens that reach each line -->
+    <text class="t strong" x="392" y="22">Algorithm 1: in the clear</text>
+    <text v-if="step >= 4" class="t yes-text" x="392" y="248">Algorithm 2: with MPC</text>
+    <g v-for="r in rows" :key="r.n">
+      <rect v-if="r.now" class="band" x="386" :y="r.y - PITCH / 2" width="494" :height="PITCH + 0.5" />
+      <text class="t mid" x="392" :y="r.y">{{ r.n }}</text>
+      <text class="t mid" :x="r.n.length > 3 ? 472 : r.n.length > 1 ? 442 : 418" :y="r.y"><tspan v-for="(p, i) in parts(r.code)" :key="i" :class="{ vec: p.vec }">{{ p.text }}</tspan></text>
+      <template v-if="r.traced">
+        <g v-for="c in r.reach" :key="c" :class="['person small', { yes: r.stop?.includes(c) && c === 'A', no: r.stop?.includes(c) && c !== 'A' }]">
+          <circle :cx="traceX[c as 'A' | 'B' | 'C']" :cy="r.y" r="12.5" />
+          <text :x="traceX[c as 'A' | 'B' | 'C']" :y="r.y + 1">{{ c }}</text>
+        </g>
+      </template>
     </g>
   </svg>
 </template>
@@ -90,12 +135,18 @@ const vic = { x: O.x - 82.8, y: O.y - 111.2, w: 165.6, h: 222.4 }
 .deck-fov {
   width: 100%;
   height: auto;
+  overflow: visible;
 }
 .t {
   font-size: 20.5px;
   fill: #000000;
+  white-space: pre;
 }
-.vec {
+.mid {
+  dominant-baseline: central;
+}
+.vec,
+.strong {
   font-weight: 600;
 }
 .cone {
@@ -109,7 +160,7 @@ const vic = { x: O.x - 82.8, y: O.y - 111.2, w: 165.6, h: 222.4 }
 .heading {
   stroke: #000000;
   stroke-width: 3;
-  marker-end: url(#pdF-k);
+  marker-end: var(--arrow);
 }
 .arc {
   fill: none;
@@ -133,42 +184,44 @@ const vic = { x: O.x - 82.8, y: O.y - 111.2, w: 165.6, h: 222.4 }
   stroke-width: 2.5;
   stroke-dasharray: 8 6;
 }
-.person {
+.band {
+  fill: #d7d3c7;
+}
+.person circle {
   fill: #ffffff;
   stroke: #000000;
-  stroke-width: 3;
+  stroke-width: 2.5;
 }
-.person.yes {
+.person.small circle {
+  stroke-width: 1.5;
+}
+.person text {
+  font-size: 20.5px;
+  font-weight: 600;
+  fill: #000000;
+  text-anchor: middle;
+  dominant-baseline: central;
+}
+.person.yes circle {
   fill: #822433;
   stroke: #822433;
 }
-.person.no {
+.person.yes text {
+  fill: #ffffff;
+}
+.person.no circle {
   fill: #aaa38e;
-  stroke: #000000;
 }
 .ray {
+  stroke: #000000;
   stroke-width: 2.5;
   stroke-dasharray: 6 5;
 }
 .yes-line {
   stroke: #822433;
 }
-.no-line {
-  stroke: #000000;
-}
 .yes-text {
   fill: #822433;
-  font-weight: 600;
-}
-.no-text {
-  fill: #000000;
-  font-weight: 600;
-}
-.rules .t {
-  fill: #000000;
-}
-.rules .t.on {
-  fill: #000000;
   font-weight: 600;
 }
 </style>

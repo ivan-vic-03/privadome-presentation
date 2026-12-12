@@ -9,7 +9,9 @@ Paper pages are the printed pages of PoPETs 2024(2). The last column points to t
 | Audit trail | Time-stamped log in the drone's secure world: manifests and attestation reports, signed on a citizen's query (p. 38) | [08](08-trustzone-and-attestation.md) |
 | Beaver (multiplication) triple | Precomputed shares of a, b, c = a·b, used to multiply shared values | [04](04-mpc-foundations.md) |
 | Boolean sharing | XOR sharing of bits, used for comparisons | [04](04-mpc-foundations.md) |
+| Circuit garbler | The party that builds the garbled circuit: it encrypts the gate tables and sends them to the *evaluator*, who runs them. In Privadome's garbled-circuit variant (Algorithm 3) the citizen is the garbler and the regulatory authority the evaluator (p. 44); the main protocol has no garbler | [04](04-mpc-foundations.md) |
 | DFD | Data flow diagram: external entities, processes, data stores, flows, trust boundaries | [03](03-threat-modelling.md) |
+| Dot product | D·C = X_D X_C + Y_D Y_C = \|D\| \|C\| cos φ: links the drone's heading D and the citizen's position C to the angle φ. Algorithm 2 computes it in MPC for every drone (line M7, p. 35); Algorithm 3 only for drones in the vicinity (p. 44) | [07](07-field-of-view-geometry.md) |
 | DotP, NormSquare | Dot product D·C and squared norms revealed by Algorithm 2 to compute the angle φ outside MPC (p. 35) | [06](06-fixed-point-in-mpc.md) |
 | DSP | Third-party delivery service fleet operator that runs drones for e-commerce companies (p. 32) | [01](01-delivery-drones-and-regulation.md) |
 | Early termination | Revealing intermediate values so that division, square root and arccos run in the clear (pp. 35–36) | [04](04-mpc-foundations.md) |
@@ -25,6 +27,7 @@ Paper pages are the printed pages of PoPETs 2024(2). The last column points to t
 | Manifest | List of the topics an application publishes and subscribes to; in SROS2, the signed `permissions.xml` | [09](09-ros2-and-sros.md) |
 | MOTION | Mixed-protocol MPC framework (N parties, passive security) used by PD-MPC | [05](05-mpc-frameworks.md) |
 | Normal / secure world | The two TrustZone execution worlds; the secure world is isolated from the normal one | [08](08-trustzone-and-attestation.md) |
+| Oblivious `if` statement | A conditional that does the same work whether it is true or false, with dummy statements, so that timing and traffic do not reveal the condition. Too costly with garbled circuits: about 685 MB for n = 1000 (p. 44) | [04](04-mpc-foundations.md) |
 | Oblivious transfer (OT) | The receiver gets one of two messages; the sender does not learn which | [04](04-mpc-foundations.md) |
 | PD-MPC | Privadome's 2PC between citizen and regulatory authority that shortlists drones that may have filmed the citizen | [04](04-mpc-foundations.md) |
 | PD-ROS | Privadome's TrustZone-based tools that redirect the camera feed to a trusted sanitizer and keep an audit trail | [08](08-trustzone-and-attestation.md) |

@@ -1,6 +1,6 @@
 <script setup lang="ts">
 /*
- * The specific problem (slide 6), keywords only: assignment item 5 asks for the
+ * The specific problem (slide 8), keywords only: assignment item 5 asks for the
  * privacy risk, why existing approaches are not enough, and the assumptions.
  * The details are in the presenter notes; scripts/lint_slides.py counts these words.
  * step 0: the two questions; 1: what existing work covers (gold: its gap, p. 41);

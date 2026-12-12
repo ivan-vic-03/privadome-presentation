@@ -44,18 +44,22 @@ def main() -> int:
     citizens = {"in view": (41.9009, 12.5004), "behind": (41.8992, 12.5000), "to the side": (41.9002, 12.5030)}
     d_vec = vectorize(*drone, *drone_next)
     print(f"D = {d_vec[0]:.1f}, {d_vec[1]:.1f} m (heading north, {math.hypot(*d_vec):.1f} m per delta)")
-    lat_vic = lon_vic = 0.001                                   # ~111 m (USNA table)
+    lat_vic = lon_vic = 0.001                                   # Algorithm 2; ~111 m (USNA table)
+    radius = R * math.radians(0.001)                            # Algorithm 1: the same distance as a radius
     for name, c in citizens.items():
         c_vec = vectorize(*drone, *c)
         phi = angle(d_vec, c_vec)
         phi_deg_units = angle(vectorize(*drone, *drone_next, radians=False), vectorize(*drone, *c, radians=False))
         ok &= abs(phi - phi_deg_units) < 1e-9
         near = abs(c[0] - drone[0]) <= lat_vic and abs(c[1] - drone[1]) <= lon_vic
+        # Algorithm 1, lines 1-2, gives the same answer for the three citizens of slide 10.
+        ok &= (haversine(*drone, *c) <= radius) == near
         # Artifact (privadome.cpp l. 63-66, 72-73): signed drone - citizen difference, no abs.
         near_signed = (drone[0] - c[0]) - lat_vic <= 0 and (drone[1] - c[1]) - lon_vic <= 0
         print(f"  citizen {name:12}: C = ({c_vec[0]:7.1f}, {c_vec[1]:7.1f}) m, |C| = {math.hypot(*c_vec):6.1f} m, "
               f"phi = {phi:6.2f} deg, near = {near!s:5} (signed: {near_signed!s:5}), "
               f"shortlisted = {near and phi <= theta}")
+    print(f"  Algorithm 1 with radius {radius:.1f} m: same near/far result for all three citizens = {ok}")
 
     # Equirectangular distance versus haversine at city scale.
     worst = 0.0

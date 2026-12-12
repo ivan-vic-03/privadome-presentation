@@ -23,7 +23,7 @@ PAIRS = [
     ("#ffffff", "#822433", "white text on red: cover band, badge letters", 4.5),
     ("#000000", "#d7a900", "black text and dashes on gold: threats and gaps", 4.5),
     ("#000000", "#d7d3c7", "black text on light warm grey: table headers, existing system", 4.5),
-    ("#000000", "#aaa38e", "black outline on warm-grey bars and markers", 3.0),
+    ("#000000", "#aaa38e", "black letters and outlines on warm-grey bars and markers", 4.5),
 ]
 # Fills that never carry meaning alone: each sits under black text, dashes or an outline.
 DECORATIVE = {

@@ -1,6 +1,6 @@
 # Anticipated questions
 
-The three marked ★ are the most likely; each has its answer location in the paper (printed pages) and, where useful, a backup slide.
+The three marked ★ are the most likely; each has its answer location in the paper (printed pages) and, where useful, a slide.
 "Own analysis" marks answers that go beyond the paper.
 
 ## ★ Q1. Why MPC? Why not send the location to the regulator, which is a government body anyway?
@@ -9,7 +9,7 @@ The three marked ★ are the most likely; each has its answer location in the pa
 - Even anonymous queries can be de-identified from their history (p. 31, citing [76]). Peddinti and Saxena (2011) attack decoy queries (SybilQuery): with query history, they identify 93.67% of the real trips (k = 5; abstract).
 - MPC computes the field-of-view test without the regulator seeing the location (p. 31). As a side effect, drone locations are not handed to every querying citizen (pp. 31–32).
 - Course link: lesson 4 (secure computation); lesson 11, slide 18, strategy *Hide* ("Encryption, homomorphic encryption, MPC").
-- Caveat (own analysis): the citizen still learns more about drones than the shortlist. Backup slide B1 (*what the citizen receives*), [`hypotheses.md`](hypotheses.md) H1.
+- Caveat (own analysis): the citizen still learns more about drones than the shortlist. Slide 15, [`hypotheses.md`](hypotheses.md) H1.
 
 ## ★ Q2. What stops a dishonest operator from simply not using PD-ROS?
 
@@ -25,11 +25,28 @@ The three marked ★ are the most likely; each has its answer location in the pa
 - Caveat: the phone was emulated by an NVIDIA Xavier NX board, because no public MPC framework exists for Android (p. 36). The energy figure is per MB, measured with Android's Battery Historian on an unnamed device ([`hypotheses.md`](hypotheses.md) H5).
 - On the drone (PD-ROS, Xavier NX): the system 5V rail rises +20.34% (4.14 → 4.98 W), while the CPU+GPU sub-rail doubles (+101.8% printed, +101.9% recomputed) and `cam2image` launch grows from 4.78 s to 10.66 s (+123%, pp. 39–40).
 
-## Backup questions
+Measured values behind slide 13 (Figs. 3–4, pp. 36–37; Fig. 6c, p. 39; launch time p. 40):
 
-**Q4. Why secret sharing and not garbled circuits?** (backup slide B2)
-- For n = 1000 the garbled circuit is 685 MB against about 6.5 MB, and a fresh one is needed per query (p. 35).
-- The GC variant (Algorithm 3) uses a non-oblivious `if`, so the regulator learns how many drones are near the citizen (p. 44).
+| Drones in city | 100 | 200 | 500 | 1000 | 2000 | 10,000 |
+|---|---|---|---|---|---|---|
+| MB per query | 0.69 | 1.34 | 3.31 | 6.59 | 13.14 | 65.60 |
+| LAN, mean ms | 3.73 | 10.77 | 28.36 | 78.66 | 153.56 | 1281.32 |
+| 4G, mean ± s.d. s | 4.52 ± 1.29 | 8.84 ± 1.59 | 13.36 ± 1.96 | 16.33 ± 4.09 | 23.82 ± 4.06 | 65.89 ± 29.02 |
+
+| PD-ROS (Xavier NX) | Baseline | With PD-ROS |
+|---|---|---|
+| Time (250 frames) | 16.643 s | 16.687 s (+0.26%) |
+| CPU use | 18.68% | 31.82% (+70.34%) |
+| System 5V rail | 4138.58 mW | 4980.73 mW (+20.34%) |
+| SoC rail | 1217.15 mW | 1250.11 mW (+2.71%) |
+| CPU+GPU rail | 744.22 mW | 1502.87 mW (+101.8%; recomputed +101.9%) |
+| `cam2image` launch | 4.78 s | 10.66 s (+123%) |
+
+## Other questions
+
+**Q4. Why secret sharing and not garbled circuits?** (slide 15)
+- Algorithm 2 as a garbled circuit takes 685 MB for n = 1000 against about 6.5 MB, and a fresh one is needed per query (p. 35).
+- The GC variant (Algorithm 3) uses a non-oblivious `if`, so the regulator learns how many drones are near the citizen (p. 44). It still needs 12.1 MB per query with 10 drones nearby, about double the 6.59 MB of secret sharing (Fig. 8, p. 45).
 - Fig. 7, p. 45: 51.9 ± 6.2 s over WAN for n = 1000 with 10 drones nearby, on a different WAN (Azure US West-Central, RTT 282 ms).
 
 **Q5. How accurate is the field-of-view test?**
@@ -45,7 +62,7 @@ The three marked ★ are the most likely; each has its answer location in the pa
 - Algorithm 2 masks only the vicinity values, with positive factors that keep the sign (p. 35).
 - Own analysis: this is not a one-time pad (H2). DotP and NormSquare are revealed unmasked for every drone (H1). Additive masks in Appendix A2 are bounded by the 32-bit range (H3).
 
-**Q8. What do overflow and #b have to do with privacy?** (backup slide B3)
+**Q8. What do overflow and #b have to do with privacy?**
 - Fixed point with #b fractional bits in 32-bit integers: more bits give more precision and earlier overflow (Fig. 9, p. 46).
 - Algorithm 4 reveals masked intermediates to both parties so that the computation can be re-encoded between multiplications (pp. 46–47).
 - Own reproduction: [`scripts/check_fixed_point.py`](../scripts/check_fixed_point.py).
@@ -55,13 +72,13 @@ The three marked ★ are the most likely; each has its answer location in the pa
 - Blurring gives no formal guarantee (Yang et al. 2022), and neural networks recognise blurred faces (McPherson et al. 2016).
 - Better sanitizers fit the same framework (p. 39); with TZPC, face detection could run in the secure world (p. 48).
 
-**Q10. Does regulation already make drones report their position?** (backup slide B7)
+**Q10. Does regulation already make drones report their position?** (slide 16)
 - The paper cites the FAA rule for drones updating the FAA (p. 31).
 - The final rule (86 FR 4390) dropped network reporting: drones broadcast (86 FR 4393, 4507). A regulator with live positions needs a network or traffic-management service. See [`paper-errata.md`](paper-errata.md) E5.
 - In the EU, yes but only in U-space airspace designated by a Member State: the network identification service processes each drone's remote identification throughout the flight and passes it to "the relevant competent authorities" (Reg. 2021/664, Arts. 1(2), 3(2), 8; applies from 26 Jan 2023). Elsewhere, EU drones of class C1–C3 only broadcast locally (Reg. 2019/945, Annex, Parts 2–4). See [`background/01`](../background/01-delivery-drones-and-regulation.md).
 - Course link: lesson 12, slide 27, "Remote ID helps accountability but makes drones trackable".
 
-**Q11. What does the regulator learn in the published code?** (backup slide B6)
+**Q11. What does the regulator learn in the published code?** (slide 16)
 - Own reading, not run: outputs are revealed to all parties by MOTION's default, and phase 1 adds only the regulator's mask, so the regulator could compute the citizen's coordinates ([`artifact-review.md`](artifact-review.md) R4–R5).
 - Algorithm 4 in the paper adds both masks and reveals to the citizen only.
 
