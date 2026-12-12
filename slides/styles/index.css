@@ -12,6 +12,8 @@
  *   gold       threats and gaps, always as a fill under black text or black dashes
  *              (gold on white is 2.2:1, too light for text or thin lines);
  *   warm grey  the existing system and comparison bars, as fills under black.
+ * Sizes: title 26 px, key terms 24, text 22, diagrams and tables 20 (Lafferty's minimum, 20 pt);
+ *   only the cover, the closing slide and the 88% hook differ; source lines and footer 14.
  * Every selector is scoped to .slidev-layout or a deck-* class, so the presenter UI keeps its own style.
  * Contrast ratios: scripts/check_contrast.py.
  */
@@ -33,7 +35,7 @@
   font-weight: 400;
   color: var(--deck-ink);
   background: var(--deck-paper);
-  font-size: 24px;
+  font-size: 22px;
   line-height: 1.35;
   padding: 26px 56px 66px;
 }
@@ -50,7 +52,7 @@
 }
 
 .slidev-layout h1 {
-  font-size: 30px;
+  font-size: 26px;
   font-weight: 600;
   line-height: 1.2;
   margin: 0 0 6px;
@@ -91,12 +93,12 @@
   display: flex;
   align-items: center;
   gap: 24px;
-  font-size: 26px;
+  font-size: 22px;
   line-height: 1.35;
 }
 
 .slidev-layout .deck-hook-number {
-  font-size: 96px;
+  font-size: 72px;
   font-weight: 600;
   line-height: 1;
 }
@@ -119,13 +121,13 @@
 }
 
 .slidev-layout .deck-three .deck-key {
-  font-size: 32px;
+  font-size: 24px;
   font-weight: 600;
   margin-bottom: 6px;
 }
 
 .slidev-layout .deck-three .deck-sub {
-  font-size: 24px;
+  font-size: 22px;
 }
 
 /* Table slides: short keywords, never below 20 px. */
@@ -152,7 +154,7 @@
 }
 
 .slidev-layout.deck-table .deck-line {
-  font-size: 24px;
+  font-size: 22px;
   margin-top: 36px;
 }
 
@@ -165,7 +167,7 @@
 .slidev-layout.deck-table li {
   margin: 14px 0;
   padding: 0;
-  font-size: 24px;
+  font-size: 22px;
 }
 
 .slidev-layout .deck-three.deck-two {
@@ -230,6 +232,11 @@
   padding-top: 0;
 }
 
+/* The theme centres the cover: keep the red band on the top edge whatever the text height. */
+.slidev-layout.cover > .my-auto {
+  margin-top: 0;
+}
+
 .slidev-layout .deck-band {
   background: var(--deck-red);
   margin: 0 -56px;
@@ -237,7 +244,7 @@
 }
 
 .slidev-layout .deck-band h1 {
-  font-size: 42px;
+  font-size: 36px;
   line-height: 1.15;
   margin-bottom: 14px;
   color: var(--deck-paper);
@@ -257,7 +264,7 @@
 }
 
 .slidev-layout .deck-clincher {
-  font-size: 26px;
+  font-size: 22px;
   font-weight: 600;
   color: var(--deck-paper);
 }
@@ -275,7 +282,7 @@
 
 .slidev-layout .deck-presenter {
   margin-top: 22px;
-  font-size: 22px;
+  font-size: 20px;
 }
 
 .slidev-layout .deck-cover-presenter {
@@ -284,7 +291,7 @@
 }
 
 .slidev-layout .deck-presenter-name {
-  font-size: 28px;
+  font-size: 24px;
   font-weight: 600;
   color: var(--deck-ink);
   margin-bottom: 4px;

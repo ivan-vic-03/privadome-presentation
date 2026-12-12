@@ -14,9 +14,8 @@ withDefaults(defineProps<{ step?: number }>(), { step: 0 })
       <rect class="card" x="0" y="84" width="276" height="200" />
       <rect class="head" x="0" y="84" width="276" height="88" />
       <text class="ch" x="138" y="128">MPC + TEE</text>
-      <text class="sub" x="138" y="195">multi-party</text>
-      <text class="sub" x="138" y="228">computation,</text>
-      <text class="sub" x="138" y="261">trusted hardware</text>
+      <text class="sub" x="138" y="212">multi-party computation</text>
+      <text class="sub" x="138" y="244">+ trusted hardware</text>
     </g>
 
     <!-- Pillar 2: Law -->
@@ -54,14 +53,14 @@ withDefaults(defineProps<{ step?: number }>(), { step: 0 })
   stroke-width: 2;
 }
 .ch {
-  font-size: 32px;
+  font-size: 24px;
   font-weight: 600;
   fill: #ffffff;
   text-anchor: middle;
   dominant-baseline: central;
 }
 .sub {
-  font-size: 25px;
+  font-size: 22px;
   fill: #000000;
   text-anchor: middle;
   dominant-baseline: central;
