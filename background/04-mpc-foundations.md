@@ -33,12 +33,17 @@ Slides: [9 PD-MPC](../slides/pages/09-pdmpc-mpc.md), backup *what the citizen re
 - The evaluator gets the keys for its own inputs by OT and decrypts one row per gate.
 - Constant rounds, but a fresh garbled circuit is needed for every evaluation.
 
+**Oblivious `if` statement** (paper, p. 44).
+- The parties do the same work whatever the condition is: dummy statements run when it is false.
+- Timing and traffic then do not reveal the condition. The price is a larger circuit.
+- Some frameworks offer it (e.g. Obliv-C); EMP does not.
+
 ## 2. How Privadome uses it
 
 - PD-MPC is two-party MPC between the citizen and the regulatory authority, in MOTION's arithmetic GMW (pp. 35–36).
 - It avoids Boolean sharing, because switching from arithmetic to Boolean is expensive: 104.7 MB against 6.59 MB for n = 1000 (p. 36).
-- It runs obliviously over all n drones, so that message counts do not reveal how many drones are nearby (pp. 34–35).
-- A GC variant with EMP is described and rejected: 685 MB circuits, and its non-oblivious `if` leaks the number of nearby drones (pp. 35, 44).
+- It runs obliviously over all n drones, so that message counts do not reveal how many drones are nearby (pp. 34–35). Algorithm 2 has no `if` inside the MPC part; the tests are on the phone (lines M13–M15).
+- A GC variant with EMP (Algorithm 3, citizen as garbler, regulator as evaluator) is described and rejected. With an oblivious `if` the circuit takes about 685 MB for n = 1000; without it, the regulator learns the number of nearby drones (p. 44).
 
 ## 3. Limitations and open points
 
