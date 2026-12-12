@@ -44,8 +44,10 @@ def main() -> int:
     for key in sorted(register - bib):
         errors.append(f"docs/sources.md key not in references.bib: {key}")
 
-    notes = sorted((ROOT / "background").glob("[0-9][0-9]-*.md")) + sorted(
-        (ROOT / "background/bibliography").glob("[0-9][0-9]-*.md")
+    notes = (
+        sorted((ROOT / "background").glob("[0-9][0-9]-*.md"))
+        + sorted((ROOT / "background/bibliography").glob("[0-9][0-9]-*.md"))
+        + sorted((ROOT / "background/topics").glob("[0-9][0-9]-*.md"))
     )
     for note in notes:
         text = note.read_text()
