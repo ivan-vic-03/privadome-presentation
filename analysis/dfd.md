@@ -29,7 +29,7 @@ Slides: [4 DFD](../slides/pages/04-dfd.md), [7 solution](../slides/pages/07-solu
 | F4 | E1 → P4: own location (GNSS) | inside the phone |
 | F5 | P4 ↔ P3: MPC messages (shares, OT); masked results to the citizen | phone ↔ regulator |
 | F6 | P1 → P5 → P1: raw frames in, sanitised frames out (Sanitizer-FE) | normal ↔ secure world |
-| F7 | P5 → D3: manifests and measurements, signed | inside secure world |
+| F7 | P5 ↔ D3: manifests and measurements stored; read back and signed on request (p. 38) | inside secure world |
 | F8 | P4 ↔ P5: audit request, signed audit trail (anonymous, e.g. Tor) | phone ↔ drone, via regulator or direct |
 
 ## Trust boundaries
@@ -39,7 +39,7 @@ Slides: [4 DFD](../slides/pages/04-dfd.md), [7 solution](../slides/pages/07-solu
 | T1 | Citizen's phone | the citizen's own device |
 | T2 | Regulatory authority | honest-but-curious; no collusion with operators (p. 32) |
 | T3 | Drone, normal world | controlled by the DSP: not trusted (p. 33); ROS apps may be malicious (pp. 39, 47–48) |
-| T4 | Drone, secure world | trusted root (TrustZone), attested (p. 38) |
+| T4 | Drone, secure world | trusted root (TrustZone): it attests the normal world (pp. 32–33, 38); its own integrity rests on boot-time attestation (p. 47) |
 | T5 | Operator cloud | e-commerce company: trusted only to deploy trusted hardware (p. 32) |
 
 ## Scenario without Privadome
@@ -96,7 +96,7 @@ flowchart LR
   E1 -- "F1 image" --> P1
   P1 -- "F6 raw frames" --> P5
   P5 -- "F6 sanitised frames" --> P1
-  P5 -- "F7 signed manifests" --> D3
+  P5 <-- "F7 manifests, measurements" --> D3
   P1 -- "F2 footage" --> D1
   D1 --> E2
   P2 -- "F3 ID, position, heading" --> P3

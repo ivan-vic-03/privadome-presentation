@@ -57,6 +57,7 @@ Status: **checked** = opened and read this session; **identity only** = title, a
 
 | Key | Source | Checked | Notes |
 |---|---|---|---|
+| `peddinti2011obfuscation` | Peddinti, Saxena. *On the Limitations of Query Obfuscation Techniques for Location Privacy*. UbiComp 2011, pp. 187–196. DOI 10.1145/2030112.2030139. | 2026-12-12, checked (abstract; identity on Crossref) | Paper's ref. [76]. Attacks SybilQuery, which hides a real query among k − 1 decoys: with query history, machine learning identifies 93.67% of user trips (k = 5). The paper (p. 31) cites it for de-identifying citizens from historical query data. |
 | `dingledine2004tor` | Dingledine, Mathewson, Syverson. *Tor: The Second-Generation Onion Router*. USENIX Security 2004. <https://www.usenix.org/legacy/publications/library/proceedings/sec04/tech/full_papers/dingledine/dingledine.pdf>. | 2026-12-05, checked (§1, §3.1) | Low-latency onion routing. "Tor does not protect against" a global passive adversary; "does not claim to completely solve end-to-end timing or intersection attacks". Not cited by the paper, which names Tor once (p. 39). |
 
 ## Video sanitisation

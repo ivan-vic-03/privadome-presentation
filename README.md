@@ -4,7 +4,7 @@
 [![PDF: download](https://img.shields.io/badge/PDF-download-822433)](https://ivan-vic-03.github.io/privadome-presentation/privadome-slides.pdf)
 [![GitHub Pages: deployments](https://img.shields.io/badge/GitHub%20Pages-deployments-000000)](https://github.com/ivan-vic-03/privadome-presentation/deployments/github-pages)
 
-A 15-minute talk, questions included, on
+A 10-minute talk, followed by 2 minutes of questions, on
 
 > G. M. Pillai, A. Suresh, E. Gupta, V. Ganapathy, A. Patra. *Privadome: Delivery Drones and Citizen Privacy.*
 > Proceedings on Privacy Enhancing Technologies 2024(2), 29–48. [doi:10.56553/popets-2024-0039](https://doi.org/10.56553/popets-2024-0039)

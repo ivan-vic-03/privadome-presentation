@@ -53,6 +53,13 @@ info("flights per hour, uniform density", f"{per_km2 * 100e-6:.3f} over 100 m^2,
 info("GC 685 MB / secret sharing 6.5 MB", f"{685 / 6.5:.0f}x (paper quotes GC as '10-100x' larger)")
 info("early termination 21.5 MB -> 45.1 KB", f"{21.5e3 / 45.1:.0f}x less per iteration")
 info("1-drone 45.1 KB vs n=1000 6.59 KB/drone", f"{45.1 / (fig3[1000] * 1000 / 1000):.1f}x lower per drone when batched")
+# Least-squares line through Fig. 3: fixed traffic per query plus traffic per drone (own analysis).
+mean_n, mean_kb = sum(fig3) / len(fig3), sum(fig3.values()) * 1000 / len(fig3)
+slope = (sum((n - mean_n) * (mb * 1000 - mean_kb) for n, mb in fig3.items())
+         / sum((n - mean_n) ** 2 for n in fig3))
+fixed = mean_kb - slope * mean_n
+info("Fig. 3 as fixed + per-drone traffic", f"{fixed:.0f} KB + {slope:.2f} KB per drone, "
+     f"so {fixed + slope:.0f} KB for one drone (paper: 45.1 KB for one iteration)")
 info("Boolean comparison 104.7 MB / Algorithm 2 6.59 MB", f"{104.7 / 6.59:.1f}x")
 info("Haversine 179.9 KB / coordinate difference 0.239 KB", f"{179.9 / 0.239:.0f}x")
 

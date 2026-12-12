@@ -59,7 +59,7 @@ const bars = computed(() => {
       <text :class="['val', { hi: b.hi }]" :x="b.cx" :y="Math.min(b.y, b.eTop) - 8">{{ b.label }}</text>
       <text v-for="(line, j) in b.cat" :key="j" class="cat" :x="b.cx" :y="Y1 + 24 + j * 21">{{ line }}</text>
     </g>
-    <text class="xlabel" :x="(X0 + X1) / 2" y="302">{{ xlabel }}</text>
+    <text class="xlabel" :x="(X0 + X1) / 2" y="304">{{ xlabel }}</text>
   </svg>
 </template>
 
@@ -70,7 +70,7 @@ const bars = computed(() => {
   overflow: visible;
 }
 .title {
-  font-size: 21px;
+  font-size: 22px;
   font-weight: 600;
   fill: #000000;
 }
@@ -92,7 +92,7 @@ const bars = computed(() => {
   stroke-width: 2;
 }
 .val {
-  font-size: 19.5px;
+  font-size: 21px;
   text-anchor: middle;
   fill: #000000;
 }
@@ -101,12 +101,12 @@ const bars = computed(() => {
   fill: #822433;
 }
 .cat {
-  font-size: 19.5px;
+  font-size: 21px;
   text-anchor: middle;
   fill: #000000;
 }
 .xlabel {
-  font-size: 20px;
+  font-size: 21px;
   text-anchor: middle;
   fill: #000000;
 }

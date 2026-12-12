@@ -4,7 +4,7 @@ Python 3.10 or later, standard library only. Run from the repository root, or al
 
 | Script | Checks |
 |---|---|
-| `lint_slides.py` | Slide rules: title and body word limits, keyword-only notes, slides per minute, placeholders |
+| `lint_slides.py` | Slide rules: title and body word limits (text cards included), keyword-only notes; warns on slides per minute and placeholders |
 | `check_refs.py` | `background/references.bib` matches `docs/sources.md`; note keys exist; Markdown links resolve |
 | `check_numbers.py` | Ratios and percentages printed in the paper, recomputed |
 | `check_fixed_point.py` | Fig. 9 (precision against overflow) reproduced; behaviour of the artifact's encoding |

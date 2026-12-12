@@ -1,6 +1,6 @@
 # Instructions for agents and contributors
 
-This repository holds a 15-minute paper talk (Slidev) and its supporting material.
+This repository holds a 10-minute paper talk (Slidev), followed by 2 minutes of questions, and its supporting material.
 Read [CONTRIBUTING.md](CONTRIBUTING.md) first; this file adds what an automated assistant must not get wrong.
 
 ## Sources
@@ -15,13 +15,13 @@ Read [CONTRIBUTING.md](CONTRIBUTING.md) first; this file adds what an automated 
 
 ## Slides
 
-- One idea per slide; a sentence-case assertion as title (at most 12 words); at most 12 words of body text on main slides.
+- One idea per slide; a sentence-case assertion as title (at most 12 words); at most 12 words of body text on main slides, text cards (`WhyPaper`, `ProblemScope`) included.
 - Sapienza institutional style (`slides/styles/index.css`): Open Sans; black on white; Rosso Sapienza `#822433` for what Privadome adds; gold `#d7a900` and warm grey `#aaa38e`, `#d7d3c7` only as fills under black (threats and gaps; existing system and bars).
-- Text at least 20 px, source lines 14 px. Scope every style to `.slidev-layout` or a `deck-*` class, so nothing leaks into the presenter UI.
+- Text at least 20 px, source lines and footer 14 px. Scope every style to `.slidev-layout` or a `deck-*` class, so nothing leaks into the presenter UI.
 - `python3 scripts/check_contrast.py` must pass for any new colour.
 - Presenter notes: keywords only, as `- ` lines of at most 10 words, no full sentences.
-- At most one content slide (excluding cover and closing slide) per minute of `duration` in `slides/slides.md`.
-- `python3 scripts/lint_slides.py` enforces these rules; look at the rendered slides after any change.
+- Aim for at most one content slide (excluding cover and closing slide) per minute of `duration` in `slides/slides.md`; the linter warns above that.
+- `python3 scripts/lint_slides.py` checks these rules; look at the rendered slides after any change.
 
 ## Git
 

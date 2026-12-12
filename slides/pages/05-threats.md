@@ -11,7 +11,7 @@ section: Threats
 Full tables: analysis/linddun.md, analysis/stride.md.</Cite>
 
 <!--
-- LINDDUN per DFD element
+- click: LINDDUN per DFD element
 - U: unaware, cannot object → addressed
 - I: faces → blur, partly
 - DD: raw video kept → partly

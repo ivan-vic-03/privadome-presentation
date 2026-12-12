@@ -104,7 +104,7 @@ withDefaults(defineProps<{ step?: number }>(), { step: 0 })
   text-anchor: start;
 }
 .s {
-  font-size: 20px;
+  font-size: 20.5px;
   text-anchor: middle;
   fill: #000000;
 }

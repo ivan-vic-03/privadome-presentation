@@ -6,7 +6,7 @@ The three marked ★ are the most likely; each has its answer location in the pa
 ## ★ Q1. Why MPC? Why not send the location to the regulator, which is a government body anyway?
 
 - The regulator is honest-but-curious (p. 32).
-- Query history alone can de-identify citizens ([76], p. 31).
+- Even anonymous queries can be de-identified from their history (p. 31, citing [76]). Peddinti and Saxena (2011) attack decoy queries (SybilQuery): with query history, they identify 93.67% of the real trips (k = 5; abstract).
 - MPC computes the field-of-view test without the regulator seeing the location (p. 31). As a side effect, drone locations are not handed to every querying citizen (pp. 31–32).
 - Course link: lesson 4 (secure computation); lesson 11, slide 18, strategy *Hide* ("Encryption, homomorphic encryption, MPC").
 - Caveat (own analysis): the citizen still learns more about drones than the shortlist. Backup slide B1 (*what the citizen receives*), [`hypotheses.md`](hypotheses.md) H1.
@@ -21,9 +21,9 @@ The three marked ★ are the most likely; each has its answer location in the pa
 ## ★ Q3. Is it practical on a phone?
 
 - For n = 1000 drones: 6.59 MB per query (Fig. 3, p. 36), 16.33 ± 4.09 s over 4G to Azure US East (Fig. 4, p. 37), about 76 mAh per hour at one query every 5 minutes (p. 37).
-- Why 6.59 MB for 1000 drones (~6.59 KB/drone) when p. 36 quotes 45.1 KB for one loop iteration? The 45.1 KB figure is for a single isolated iteration (which pays fixed base-OT/setup traffic); batching all 1000 drones in one unrolled circuit amortises setup down to ~6.59 KB per drone (`scripts/check_numbers.py`, own analysis).
+- Why 6.59 MB for 1000 drones (~6.59 KB/drone) when p. 36 quotes 45.1 KB for one loop iteration? The paper does not explain it. Own analysis (`scripts/check_numbers.py`): Fig. 3 fits a fixed cost of about 31 KB per query plus 6.56 KB per drone, so one drone alone would cost about 37 KB. A fixed set-up cost, spread over all drones, therefore explains most of the gap, not all of it.
 - Caveat: the phone was emulated by an NVIDIA Xavier NX board, because no public MPC framework exists for Android (p. 36). The energy figure is per MB, measured with Android's Battery Historian on an unnamed device ([`hypotheses.md`](hypotheses.md) H5).
-- On the drone (PD-ROS, Xavier NX): total board power (System 5V rail) rises +20.34% (4.14 → 4.98 W, small next to propulsion motors), while the CPU+GPU sub-rail doubles (+101.8% printed, +101.9% recomputed) and `cam2image` launch grows from 4.78 s to 10.66 s (+123%, pp. 39–40).
+- On the drone (PD-ROS, Xavier NX): the system 5V rail rises +20.34% (4.14 → 4.98 W), while the CPU+GPU sub-rail doubles (+101.8% printed, +101.9% recomputed) and `cam2image` launch grows from 4.78 s to 10.66 s (+123%, pp. 39–40).
 
 ## Backup questions
 

@@ -15,7 +15,7 @@ fonts:
   weights: '300,400,600'
   provider: none
 transition: none
-duration: 12min
+duration: 10min
 timer: countdown
 download: false
 exportFilename: privadome-slides

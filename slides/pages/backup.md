@@ -187,7 +187,7 @@ backup: true
 |---|---|---|
 | Time (250 frames) | 16.643 s | 16.687 s (+0.26%) |
 | CPU use | 18.68% | 31.82% (+70.34%) |
-| System 5V rail (board) | 4138.58 mW | 4980.73 mW (+20.34%) |
+| System 5V rail | 4138.58 mW | 4980.73 mW (+20.34%) |
 | SoC rail | 1217.15 mW | 1250.11 mW (+2.71%) |
 | CPU+GPU rail | 744.22 mW | 1502.87 mW (+101.8%; recomputed +101.9%) |
 | `cam2image` launch | 4.78 s | 10.66 s (+123%, p. 40) |
@@ -197,5 +197,5 @@ backup: true
 <!--
 - LAN 1 Gbps, RTT 0.22 ms
 - 4G upload 1.89–12.96 Mbps
-- 5V rail = total board power (+20.34%)
+- 5V rail = "system" power (p. 40)
 -->
