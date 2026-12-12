@@ -25,8 +25,8 @@ Three scientific items could not be downloaded and are marked `[TO VERIFY]` in t
 | `[68]` | Nassi, Ben-Netanel, Shamir, Elovici, *Game of Drones – Detecting Spying Drones Using Time Domain Analysis*, CSCML 2021, LNCS 12716 | `10.1007/978-3-030-78086-9_10` | Not downloadable (Springer paywall) |
 | Follow-up | *Integrating Drones into Manufacturing: Real Time Inspection, Environmental Monitoring, and Quality Assurance*, IGI Global, 2026 | `10.4018/979-8-3373-5756-0.ch007` | Not downloadable (publisher paywall) |
 
-Two additional partial-access notes:
-- `[29]` Couteau et al. (*Silver*, CRYPTO 2021): verified from the published abstract only; full paper behind paywall / anti-bot gates.
+Additional source-scope notes:
+- `[29]` Couteau et al. (*Silver*, CRYPTO 2021): full paper prose and equations (§§1–7) verified from HTML-to-Markdown copy (Table 1 and Figs. 1–7 plots omitted in source HTML).
 - `[49]` Garg & Roy (HotMobile 2020): Privadome cites the companion poster/demo (`10.1145/3376897.3379167`); the note analyzes the full 6-page HotMobile '20 paper *Enabling Self-defense in Small Drones* (`10.1145/3376897.3377866`).
 - Follow-up work Dong et al. (ACM Computing Surveys 2025, `10.1145/3763788`) is also not yet obtained locally and remains `[TO VERIFY]` in [`../13-follow-up-work.md`](../13-follow-up-work.md).
 
