@@ -22,7 +22,7 @@ Slides: [12 PD-ROS](../slides/pages/12-pdros.md).
 ## 2. How Privadome uses it
 
 - PD-ROS relies on SROS application *manifests* (the topics an application publishes and subscribes to) to force the camera feed through the sanitizer (pp. 37–38).
-- It stores each manifest in the secure world as part of the audit trail. In the artifact, the manifest is the enclave's `permissions.xml`, sent to the secure world by a patched `ros2 run` ([`analysis/artifact-review.md`](../analysis/artifact-review.md) R13).
+- It stores each manifest in the secure world as part of the audit trail (p. 38). In the artifact, a patched `ros2 run` sends the enclave's `permissions.xml` to the secure world, which does not store it ([`analysis/artifact-review.md`](../analysis/artifact-review.md) R13, R23).
 
 ## 3. Limitations and open points
 

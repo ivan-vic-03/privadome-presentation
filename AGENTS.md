@@ -3,6 +3,12 @@
 This repository holds a 10-minute paper talk (Slidev), followed by 2 minutes of questions, and its supporting material.
 Read [CONTRIBUTING.md](CONTRIBUTING.md) first; this file adds what an automated assistant must not get wrong.
 
+## Project memory
+
+- `MEMORY.md`, next to this file, holds the state of the project: decisions, open points, history. Read it first if it exists.
+- It is a local file, not in git: never add it, and do not quote it in files, commits or pull requests.
+- Update it every time something is done in the project, before reporting the work as finished.
+
 ## Sources
 
 - Every factual claim must be traceable to the paper (cite **printed** page numbers 29–48), to a work in its bibliography, to the course slides, or to a primary source checked live.
@@ -28,7 +34,7 @@ Read [CONTRIBUTING.md](CONTRIBUTING.md) first; this file adds what an automated 
 - English only, in files, commits and pull requests.
 - Do not add AI attribution anywhere: no `Co-Authored-By` trailers for assistants, no "Generated with" lines, no session links.
 - Work on a branch and open a pull request; merge only with a green CI.
-- Never commit `node_modules/`, `dist/`, `docs/local/` or secrets.
+- Never commit `node_modules/`, `dist/`, `docs/local/`, `MEMORY.md` or secrets.
 
 ## Commands
 

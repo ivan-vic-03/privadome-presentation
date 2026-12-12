@@ -1,0 +1,26 @@
+# MOTION as of 2022-04-01, the last commit before the artifact was published, with the authors' two programs.
+# Build context: the temporary folder prepared by run.py.
+FROM ubuntu:20.04
+ENV DEBIAN_FRONTEND=noninteractive
+RUN apt-get update -qq && apt-get install -y -qq git cmake g++-10 gcc-10 libssl-dev make ca-certificates wget \
+    python3 autoconf automake libtool bzip2 >/dev/null \
+    && ln -sf /usr/bin/g++-10 /usr/bin/g++ && ln -sf /usr/bin/gcc-10 /usr/bin/gcc
+WORKDIR /w
+RUN wget -q https://archives.boost.io/release/1.76.0/source/boost_1_76_0.tar.bz2 \
+    && echo "f0397ba6e982c4450f27bf32a2a83292aba035b827a5623a14636ea583318c41  boost_1_76_0.tar.bz2" | sha256sum -c \
+    && tar xjf boost_1_76_0.tar.bz2 && cd boost_1_76_0 \
+    && ./bootstrap.sh --with-toolset=gcc --prefix=/usr/local \
+       --with-libraries=context,fiber,log,filesystem,system,thread,program_options,json >/dev/null \
+    && ./b2 install toolset=gcc cxxstd=17 link=shared,static variant=release threading=multi -j "$(nproc)" >/dev/null \
+    && ldconfig
+RUN git clone -q https://github.com/encryptogroup/MOTION \
+    && git -C MOTION checkout -q 6a7c1c759d2269127df9d2cc799a2c3448310b58
+RUN wget -q -P MOTION/src/motioncore/utility \
+    https://raw.githubusercontent.com/encryptogroup/MOTION2NX/50e608f42172708ac5270f92a53cbfaf818c9ed5/src/motioncore/utility/fixed_point.h \
+    && echo "dcb94b48785eb989107dc1f09e81252f93cdfdd27491a5c3ce4460e8ad215b05  MOTION/src/motioncore/utility/fixed_point.h" | sha256sum -c
+COPY motion/ MOTION/src/examples/
+RUN cd MOTION && for d in privadome privadome-pt-2 probe1 probe2; do echo "add_subdirectory($d)"; done >> src/examples/CMakeLists.txt \
+    && mkdir build && cd build && cmake .. -DMOTION_BUILD_EXE=On -DMOTION_BUILD_TESTS=Off >/dev/null \
+    && make -j "$(nproc)" privadome phase2 probe1 probe2 >/dev/null 2>&1 && ls bin
+COPY motion.sh /
+CMD ["bash", "/motion.sh"]

@@ -21,7 +21,7 @@ Slides: [11 PD-MPC](../slides/pages/11-pdmpc-mpc.md), [15 leaks](../slides/pages
 ## 3. Limitations and open points
 
 - All three frameworks used or cited are semi-honest.
-- MOTION reveals an output to all parties unless an owner is given (`Out()` default `kAll`). This matters for the artifact ([`analysis/artifact-review.md`](../analysis/artifact-review.md) R5).
+- MOTION reveals an output to all parties unless an owner is given (`Out()` default `kAll`). In the artifact this lets each party compute the other's positions ([`analysis/artifact-review.md`](../analysis/artifact-review.md) R5, R16).
 - The paper cites MOTION's journal data wrongly ([`analysis/paper-errata.md`](../analysis/paper-errata.md) B1).
 - No public MPC framework for Android existed, so the phone was emulated (p. 36).
 

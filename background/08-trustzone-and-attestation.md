@@ -30,7 +30,7 @@ PD-ROS (§4, pp. 37–40):
 5. Audit-trail entries are time-stamped; on a citizen's query the secure world signs and sends the trail or a snippet (p. 38).
 
 Goals (p. 37): G1 "Use only sanitized data" (camera data is never used unsanitized); G2 "Offer compliance proof" (convince a citizen that G1 holds).
-Prototype: NVIDIA Xavier NX with Trusty (p. 39); artifact `PD-ROS/`.
+Prototype: NVIDIA Xavier NX with Trusty (p. 39); artifact `PD-ROS/`, which lacks the stored and signed audit trail ([`analysis/artifact-review.md`](../analysis/artifact-review.md) R23).
 
 ## 3. Limitations and open points
 

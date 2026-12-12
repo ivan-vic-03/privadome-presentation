@@ -16,6 +16,7 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
 SKIP_DIRS = {"node_modules", "dist", ".git", ".slidev", "local"}
+SKIP_FILES = {ROOT / "MEMORY.md"}  # local notes, not in git
 
 BIB_KEY = re.compile(r"^@\w+\{([^,\s]+),", re.M)
 REGISTER_KEY = re.compile(r"^\| `([^`]+)` \|", re.M)
@@ -27,7 +28,7 @@ MD_LINK = re.compile(r"\]\(([^)\s]+)\)")
 def markdown_files() -> list[Path]:
     return [
         p for p in ROOT.rglob("*.md")
-        if not SKIP_DIRS.intersection(p.relative_to(ROOT).parts)
+        if not SKIP_DIRS.intersection(p.relative_to(ROOT).parts) and p not in SKIP_FILES
     ]
 
 

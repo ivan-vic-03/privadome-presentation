@@ -9,7 +9,7 @@ Our own critical reading of the paper, kept apart from the background notes. Pap
 | [stride.md](stride.md) | Short STRIDE on the drone's software stack | 5, 7 |
 | [hypotheses.md](hypotheses.md) | Five hypotheses about leakage, masking, overflow, adversary and setup, with verdicts | 14, 15 |
 | [paper-errata.md](paper-errata.md) | Factual, numeric, algorithmic and bibliographic slips in the paper | 16 |
-| [artifact-review.md](artifact-review.md) | Reading of the published code (not built or run) | 16 |
+| [artifact-review.md](artifact-review.md) | The published code: read in full, run in part | 16 |
 | [questions.md](questions.md) | Likely questions, short answers, paper locations | Q&A |
 
 Rules:
