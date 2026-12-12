@@ -22,6 +22,7 @@ Slides: [12 PD-ROS](../slides/pages/12-pdros.md), [14 limitations](../slides/pag
 - A whole-frame box blur both over-sanitises (it degrades navigation) and under-sanitises (no privacy guarantee).
 - Face detection plus blurring inside the secure world is proposed for TZPC-equipped SoCs (p. 48).
 - Raw frames pass through the normal world in the non-TZPC prototype (artifact `dummy_node.cpp`; p. 48).
+- The published blur does not average: it stores the sum of nine pixels in one byte, so colours are garbled and shapes stay visible ([`analysis/artifact-review.md`](../analysis/artifact-review.md) R24).
 - Sanitisation cannot help against cameras outside the attested stack (p. 33).
 
 ## 4. Self-check

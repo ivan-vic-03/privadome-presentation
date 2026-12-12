@@ -3,7 +3,7 @@
 | Path | Content |
 |---|---|
 | [`sources.md`](sources.md) | Every source used: what was checked, and when. Add new sources here first. |
-| `local/` | Not in git. Sources kept on your machine only: the paper, the Lafferty guide, EU regulations and other PDFs listed in `sources.md`. |
+| `local/` | Not in git. Sources kept on your machine only: the paper, the Lafferty guide, EU regulations and other PDFs listed in `sources.md`, and the authors' code (`PrivaDome-master/`). |
 
 ## The paper
 

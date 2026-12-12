@@ -22,6 +22,7 @@ The three marked ★ are the most likely; each has its answer location in the pa
 
 - For n = 1000 drones: 6.59 MB per query (Fig. 3, p. 36), 16.33 ± 4.09 s over 4G to Azure US East (Fig. 4, p. 37), about 76 mAh per hour at one query every 5 minutes (p. 37).
 - Why 6.59 MB for 1000 drones (~6.59 KB/drone) when p. 36 quotes 45.1 KB for one loop iteration? The paper does not explain it. Own analysis (`scripts/check_numbers.py`): Fig. 3 fits a fixed cost of about 31 KB per query plus 6.56 KB per drone, so one drone alone would cost about 37 KB. A fixed set-up cost, spread over all drones, therefore explains most of the gap, not all of it.
+- Own measurement (`scripts/check_artifact.py`): the published programs exchange 7.1 MB from regulator to citizen for n = 1000 and 15.1 MB in both directions. The paper does not say which it counts ([`artifact-review.md`](artifact-review.md) R20).
 - Caveat: the phone was emulated by an NVIDIA Xavier NX board, because no public MPC framework exists for Android (p. 36). The energy figure is per MB, measured with Android's Battery Historian on an unnamed device ([`hypotheses.md`](hypotheses.md) H5).
 - On the drone (PD-ROS, Xavier NX): the system 5V rail rises +20.34% (4.14 → 4.98 W), while the CPU+GPU sub-rail doubles (+101.8% printed, +101.9% recomputed) and `cam2image` launch grows from 4.78 s to 10.66 s (+123%, pp. 39–40).
 
@@ -78,9 +79,13 @@ Measured values behind slide 13 (Figs. 3–4, pp. 36–37; Fig. 6c, p. 39; launc
 - In the EU, yes but only in U-space airspace designated by a Member State: the network identification service processes each drone's remote identification throughout the flight and passes it to "the relevant competent authorities" (Reg. 2021/664, Arts. 1(2), 3(2), 8; applies from 26 Jan 2023). Elsewhere, EU drones of class C1–C3 only broadcast locally (Reg. 2019/945, Annex, Parts 2–4). See [`background/01`](../background/01-delivery-drones-and-regulation.md).
 - Course link: lesson 12, slide 27, "Remote ID helps accountability but makes drones trackable".
 
-**Q11. What does the regulator learn in the published code?** (slide 16)
-- Own reading, not run: outputs are revealed to all parties by MOTION's default, and phase 1 adds only the regulator's mask, so the regulator could compute the citizen's coordinates ([`artifact-review.md`](artifact-review.md) R4–R5).
-- Algorithm 4 in the paper adds both masks and reveals to the citizen only.
+**Q11. What is wrong in the published code?** (slide 16; own analysis, [`artifact-review.md`](artifact-review.md))
+- We ran the MPC programs with MOTION as of April 2022. The ROS nodes, Trusty and the kernel patch need the board: those parts were read, not run.
+- The regulator recovers the citizen's coordinates: outputs go to both parties by default, and phase 1 adds only the regulator's mask (R4–R5). Algorithm 4 adds a mask from each party before revealing X and Y to both (p. 46).
+- The citizen recovers every drone's position: one mask is 65,536 times too small and both masks are used twice (R16).
+- The nearness test loses its sign in 32 bits: a drone 50 m away counted as far, one 5 km away as near (R2).
+- No audit trail is stored, time-stamped or signed (R23). The "blur" does not average (R24).
+- These are faults of the published prototype. They do not show that the design is wrong, and the authors may have used other code for their measurements.
 
 **Q12. How is this related to the course?**
 - Lesson 11: bystanders (slide 17), privacy design strategies Hide, Enforce, Demonstrate (slide 18).

@@ -14,6 +14,7 @@ CHECKS = [
     "check_fixed_point.py",
     "check_geometry.py",
     "check_leakage.py",
+    "check_artifact.py",
     "check_contrast.py",
 ]
 

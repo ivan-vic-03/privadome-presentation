@@ -12,15 +12,15 @@ Status: **checked** = opened and read this session; **identity only** = title, a
 |---|---|---|---|
 | `pillai2024privadome` | Pillai, Suresh, Gupta, Ganapathy, Patra. *Privadome: Delivery Drones and Citizen Privacy*. PoPETs 2024(2), 29–48. DOI [10.56553/popets-2024-0039](https://doi.org/10.56553/popets-2024-0039). CC BY 4.0. | 2026-12-05, checked | Not in git; downloaded to `docs/local/pillai2024privadome.pdf` (see `docs/README.md`). Byte-identical to <https://petsymposium.org/popets/2024/popets-2024-0039.pdf> (SHA-256 `b3a0aeee956d972d0c8720738f70936b728e6c59ec6061c5bbb02e4624c46ebc`). Read in full. |
 | `pillai2022privadome` | Pillai, Gupta, Suresh, Ganapathy, Patra. *Privadome: Protecting Citizen Privacy from Delivery Drones*. arXiv:2205.04961 (v1, 2022-05-10). | 2026-12-05, identity only | Earlier version, cited by TriFSS (see below). |
-| `privadome2022code` | *Code for Privadome*. Zenodo, DOI [10.5281/zenodo.6442206](https://doi.org/10.5281/zenodo.6442206), creator "Anon", 2022-05-02, CC BY 4.0. | 2026-12-05, checked | `PrivaDome.zip` SHA-256 `7c445d2ec62268913d3f6dfeb7dbc6f16441667059d5f993447741c0ebae5da0`. Code read, not built or run. Findings in [`analysis/artifact-review.md`](../analysis/artifact-review.md). |
+| `privadome2022code` | *Code for Privadome*. Zenodo, DOI [10.5281/zenodo.6442206](https://doi.org/10.5281/zenodo.6442206), creator "Anon", 2022-05-02, CC BY 4.0. | 2026-12-05, checked | `PrivaDome.zip` SHA-256 `7c445d2ec62268913d3f6dfeb7dbc6f16441667059d5f993447741c0ebae5da0`. Code read again on 2026-12-12; the MPC programs, the blur and the hash loop were run ([`scripts/artifact/run.py`](../scripts/artifact/run.py)), the ROS nodes and the kernel and Trusty builds were not. Not read: NVIDIA's `platform/tegra_se/` and `gen_ekb.py`. Findings in [`analysis/artifact-review.md`](../analysis/artifact-review.md). |
 
 ## Secure computation
 
 | Key | Source | Checked | Notes |
 |---|---|---|---|
 | `braun2022motion` | Braun, Demmler, Schneider, Tkachenko. *MOTION – A Framework for Mixed-Protocol Multi-Party Computation*. ACM TOPS 25(2), Art. 8, Feb 2022. DOI 10.1145/3490390. Open copy: <https://encrypto.de/papers/BDST22.pdf>. | 2026-12-05, checked | §3.4 adversary model (passive, N−1 corruptions); §6.1 arithmetic GMW over Z_2^ℓ with multiplication triples, `z = c + e·x + d·y − d·e`. The paper's ref. [20] gives "8:8:1–8:35, May 2022": the volume is 25, issue 2. |
-| `motion-src` | MOTION source, <https://github.com/encryptogroup/MOTION> (master; commits `6ccf5afc36`, `9db1841f5e`). | 2026-12-05, checked | `ShareWrapper::Out()` default owner `kAll` = all parties. |
-| `motion2nx-src` | MOTION2NX `src/motioncore/utility/fixed_point.h`, <https://github.com/encryptogroup/MOTION2NX>. | 2026-12-05, checked | `encode` = `lround(x · 2^f)`; `truncate_shared` exists, unused by the artifact. |
+| `motion-src` | MOTION source, <https://github.com/encryptogroup/MOTION> (master; commits `6ccf5afc36`, `9db1841f5e`, `6a7c1c759d`). | 2026-12-12, checked | `ShareWrapper::Out()` default owner `kAll` = all parties, confirmed by running `6a7c1c759d` (2022-04-01). |
+| `motion2nx-src` | MOTION2NX `src/motioncore/utility/fixed_point.h`, <https://github.com/encryptogroup/MOTION2NX> (commit `50e608f421`). | 2026-12-12, checked | `encode` = `lround(x · 2^f)`; `truncate_shared` exists, unused by the artifact. |
 | `demmler2015aby` | Demmler, Schneider, Zohner. *ABY – A Framework for Efficient Mixed-Protocol Secure Two-Party Computation*. NDSS 2015. DOI 10.14722/ndss.2015.23113. <https://encrypto.de/papers/DSZ15.pdf>. | 2026-12-05, checked | Paper's ref. [35]. |
 | `patra2021aby2` | Patra, Schneider, Suresh, Yalame. *ABY2.0: Improved Mixed-Protocol Secure Two-Party Computation*. USENIX Security 2021. <https://www.usenix.org/system/files/sec21-patra.pdf>. | 2026-12-05, checked | Paper's ref. [75]. Semi-honest 2PC; not the framework Privadome uses. |
 | `evans2018pragmatic` | Evans, Kolesnikov, Rosulek. *A Pragmatic Introduction to Secure Multi-Party Computation*. NOW Publishers, 2018 (version of 2022-06-11). <https://securecomputation.org/docs/pragmaticmpc.pdf>. | 2026-12-05, checked | §2.3 real/ideal paradigm, semi-honest and malicious security (input extraction); §3.1 Yao's garbled circuits (constant rounds; evaluator's keys by OT; point-and-permute); §3.2 GMW (rounds grow with circuit depth); §3.4 Beaver triples; §3.7 OT. Used instead of Lindell's ePrint tutorial (ePrint returned HTTP 403). |
@@ -121,6 +121,9 @@ dblp could not be queried by script (anti-bot challenge); search it by hand if n
 
 | Source | Checked | Notes |
 |---|---|---|
+| EMP toolkit, <https://github.com/emp-toolkit>: `emp-tool` `e8a06ebea2`, `emp-ot` `5ef3187393`, `emp-sh2pc` `61589f5211` | 2026-12-12 | Last commits before the artifact's date (2022-05-02); used to run the garbled-circuit program. |
+| Linux 4.9, `fs/read_write.c`, <https://github.com/torvalds/linux/blob/v4.9/fs/read_write.c> | 2026-12-12 | `vfs_read` passes `pos` on and `new_sync_read` writes the new position back (l. 431–446, 460–482). |
+| ROS 2 Galactic, `rclcpp_components/src/node_main.cpp.in`, <https://github.com/ros2/rclcpp/tree/galactic> | 2026-12-12 | The generated executable only loads the node's shared library (`class_loader`). |
 | Slidev docs, <https://github.com/slidevjs/slidev/tree/main/docs> (commit `dd05e1d`) | 2026-12-05 | Notes = last comment block of a slide; `src:` imports; directory conventions; export needs `playwright-chromium`; GitHub Pages workflow. |
 | `@slidev/cli` on npm | 2026-12-05 | Latest 53.2.1 (2026-11-29), Node ≥ 22.22.0. |
 | GitHub Docs, *About READMEs* | 2026-12-05 | A README in `.github/` takes precedence over the root README, so `.github/` has none. |

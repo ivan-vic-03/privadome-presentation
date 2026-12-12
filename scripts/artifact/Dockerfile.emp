@@ -1,0 +1,19 @@
+# EMP toolkit as of 2022-05-02 (the artifact's date), the authors' garbled circuit, and the drone-side files
+# that run on a PC. Build context: the temporary folder prepared by run.py.
+FROM ubuntu:20.04
+ENV DEBIAN_FRONTEND=noninteractive
+RUN apt-get update -qq && apt-get install -y -qq git cmake g++ libssl-dev make ca-certificates >/dev/null
+WORKDIR /w
+RUN for r in "emp-tool e8a06ebea27983de4c0fd25e4a7345de4767c095" "emp-ot 5ef31873932096e672039bf41bc5ce5ac60f0bae" \
+             "emp-sh2pc 61589f52111a26015b2bb8ab359dc457f8a246eb"; do set -- $r; \
+      git clone -q "https://github.com/emp-toolkit/$1" && cd "/w/$1" && git checkout -q "$2" \
+      && cmake -DCMAKE_BUILD_TYPE=Release . >/dev/null && make -j "$(nproc)" >/dev/null && make install >/dev/null \
+      && cd /w || exit 1; done; ldconfig
+COPY emp/ emp/
+COPY drone/ drone/
+RUN cd emp && for v in original products original_print products_print; do \
+      g++ -std=c++11 -O3 -march=native -maes -mrdseed -pthread -w "$v.cpp" -o "$v" -lemp-tool -lssl -lcrypto || exit 1; done
+RUN cd drone && gcc -w -I. blur.c rng_srv.c -o blur && gcc -w -I. overflow.c rng_srv.c -o overflow \
+    && gcc -w -I. hash.c sha256.c -o hash
+COPY emp.sh /
+CMD ["bash", "/emp.sh"]
