@@ -1,6 +1,6 @@
 # Standalone topic guides
 
-Complete, narrative guides explaining eleven core technologies, algorithms, standards, and prior systems referenced in *Privadome: Delivery Drones and Citizen Privacy* (Pillai et al., PoPETs 2024(2), pp. 29–48).
+Complete, narrative guides explaining twelve core technologies, protocols, algorithms, standards, and prior systems referenced in *Privadome: Delivery Drones and Citizen Privacy* (Pillai et al., PoPETs 2024(2), pp. 29–48).
 Unlike the concise bullet summaries in [`../README.md`](../README.md) or the multi-paper syntheses in [`../bibliography/README.md`](../bibliography/README.md), each file here treats a single topic from first principles, explains how Privadome uses or contrasts with it (including published-artifact findings where applicable), and highlights exam-ready nuances.
 
 ## Index
@@ -18,9 +18,10 @@ Unlike the concise bullet summaries in [`../README.md`](../README.md) or the mul
 | 9 | [Privaros](09-privaros.md) | `[16]` | pp. 39, 41, 48 | IISc predecessor enforcing host-airspace privacy policies via a `1,651`-SLOC AppArmor LSM, binary hashes, and Normal-world `BlurFilter` |
 | 10 | [AliDrone](10-alidrone.md) | `[61]` | p. 41 | OP-TEE Proof-of-Alibi for circular No-Fly Zones via $100\text{ mph}$ reachability ellipses, adaptive sampling, Auditor model, and p. 41 misstatements |
 | 11 | [Wi-Fly?](11-wifly.md) | `[18]` | pp. 30–31, 41 | Window-mounted Raspberry Pi Wi-Fi RSS dual-window detector (Approach/Surveillance/Escape, `< 5 m` proximity) and p. 30/41 citation imprecisions |
+| 12 | [GMW protocol](12-gmw-protocol.md) | `[51]` | p. 34 | Foundational secret-sharing MPC protocol (STOC 1987 completeness theorem, passive-to-malicious GMW compiler, modern Boolean/Arithmetic GMW with Beaver triples) |
 
 ## Citation notes verified against the paper
 
-- **Haversine's formula is `[87]`, not `[51]`.** In Pillai et al.'s bibliography, `[87]` is R. W. Sinnott, *Virtues of the Haversine* (*Sky and Telescope* 68(2), 1984, cited on p. 35), whereas `[51]` is Goldreich, Micali, and Wigderson's GMW protocol (STOC 1987, cited on p. 34).
+- **Haversine's formula is `[87]`, not `[51]`.** In Pillai et al.'s bibliography, `[87]` is R. W. Sinnott, *Virtues of the Haversine* (*Sky and Telescope* 68(2), 1984, cited on p. 35; covered in [03-haversine-formula.md](03-haversine-formula.md)), whereas `[51]` is Goldreich, Micali, and Wigderson's GMW protocol (STOC 1987, cited on p. 34; covered in [12-gmw-protocol.md](12-gmw-protocol.md)).
 - **TZPC naming (`[11]`).** Privadome p. 48 writes *"TrustZone Peripheral Controller (TZPC) [11]"*, whereas ARM's BP147 specification `[11]` and whitepaper `[10]` officially name it the **TrustZone Protection Controller (TZPC)**.
 - **Source register.** Every bibliography key in `## 5. References` is registered in [`../../docs/sources.md`](../../docs/sources.md) and [`../references.bib`](../references.bib) and verified by [`../../scripts/check_refs.py`](../../scripts/check_refs.py).

@@ -1,7 +1,7 @@
 # Haversine's formula (`[87]`)
 
 Standalone guide to **Haversine's formula** (R. W. Sinnott, *Virtues of the Haversine*, *Sky and Telescope* 68(2), pp. 158–159, August 1984; cited by Privadome as **`[87]`** on p. 35 alongside Vincenty `[94]`).
-*(Citation note: in Privadome's bibliography, `[51]` is the Goldreich–Micali–Wigderson (GMW) MPC protocol, cited on p. 34, whereas Haversine's formula is `[87]` on p. 35.)*
+*(Citation note: in Privadome's bibliography, `[51]` is the [Goldreich–Micali–Wigderson (GMW) MPC protocol](12-gmw-protocol.md), cited on p. 34, whereas Haversine's formula is `[87]` on p. 35.)*
 Related repo notes: [`../07-field-of-view-geometry.md`](../07-field-of-view-geometry.md), [`../06-fixed-point-in-mpc.md`](../06-fixed-point-in-mpc.md).
 Slides: [9 worked example](../../slides/pages/09-pdmpc-example.md), [10 PD-MPC](../../slides/pages/10-pdmpc-mpc.md). Script: [`../../scripts/check_geometry.py`](../../scripts/check_geometry.py).
 
