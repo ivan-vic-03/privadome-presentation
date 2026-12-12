@@ -10,6 +10,6 @@ section: 'Results & Limits'
 - back to 88%
 - dome: citizen can check, not only trust
 - only regulated, cooperating drones
-- clincher, then "Thank you"
-- Q&A: analysis/questions.md
+- clincher, then slide 14: "Thank you"
+- back here for questions (analysis/questions.md)
 -->

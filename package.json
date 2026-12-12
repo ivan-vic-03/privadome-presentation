@@ -2,7 +2,7 @@
   "name": "privadome-presentation",
   "version": "1.0.0",
   "private": true,
-  "description": "Slides and background for a 15-minute talk on Privadome (PoPETs 2024).",
+  "description": "Slides and background for a 10-minute talk on Privadome (PoPETs 2024).",
   "type": "module",
   "packageManager": "pnpm@12.14.0",
   "engines": {
