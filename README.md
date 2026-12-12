@@ -33,7 +33,6 @@ pnpm dev              # slides at http://localhost:3030, presenter view at /pres
 pnpm check            # all checks
 pnpm build            # static site in dist/site
 pnpm export           # dist/privadome-slides.pdf
-pnpm export:notes     # dist/privadome-notes.pdf
 ```
 
 ## Licence
