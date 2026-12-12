@@ -24,7 +24,7 @@ Read [CONTRIBUTING.md](CONTRIBUTING.md) first; this file adds what an automated 
 
 - One idea per slide; a sentence-case assertion as title (at most 12 words); at most 12 words of body text, text cards (`WhyPaper`, `ProblemScope`) included; at most 80, in keywords, on table slides (`table: true`); diagram labels and the pseudocode of slide 9 are not counted.
 - Sapienza institutional style (`slides/styles/index.css`): Open Sans; black on white; Rosso Sapienza `#822433` for what Privadome adds; gold `#d7a900` and warm grey `#aaa38e`, `#d7d3c7` only as fills under black (threats and gaps; existing system and bars).
-- Text at least 20 px, source lines and footer 14 px. Scope every style to `.slidev-layout` or a `deck-*` class, so nothing leaks into the presenter UI.
+- Sizes: title 26 px, key terms 24, text 22, diagrams and tables 20 (never below), source lines and footer 14. Scope every style to `.slidev-layout` or a `deck-*` class, so nothing leaks into the presenter UI.
 - `python3 scripts/check_contrast.py` must pass for any new colour.
 - Presenter notes: keywords only, as `- ` lines of at most 10 words, no full sentences.
 - Aim for at most one content slide (excluding cover and closing slide) per minute of `duration` in `slides/slides.md`; the linter warns above that.

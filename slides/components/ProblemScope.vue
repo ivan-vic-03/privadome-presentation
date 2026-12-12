@@ -47,14 +47,14 @@ withDefaults(defineProps<{ step?: number }>(), { step: 0 })
   stroke-width: 2;
 }
 .q {
-  font-size: 32px;
+  font-size: 24px;
   font-weight: 600;
   fill: #000000;
   text-anchor: middle;
   dominant-baseline: central;
 }
 .key {
-  font-size: 25px;
+  font-size: 22px;
   fill: #000000;
   text-anchor: middle;
   dominant-baseline: central;
