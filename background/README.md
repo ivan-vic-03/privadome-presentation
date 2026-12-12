@@ -26,7 +26,7 @@ Each note follows the same template:
 | 12 | [Data protection law](12-data-protection-law.md) | scenario slide |
 | 13 | [Follow-up work](13-follow-up-work.md) | questions |
 
-Also: [glossary](glossary.md), [references.bib](references.bib), [bibliography deep dives](bibliography/README.md) (thematic notes on underlined citations and Section 6 *Related Work*), and [standalone topic guides](topics/README.md) (narrative first-principles guides on 11 core technologies, formulas, and prior systems).
+Also: [glossary](glossary.md), [references.bib](references.bib), [bibliography deep dives](bibliography/README.md) (thematic notes on underlined citations and Section 6 *Related Work*), and [standalone topic guides](topics/README.md) (narrative first-principles guides on 12 core technologies, protocols, formulas, and prior systems).
 Every source, with what was checked and when, is in [`docs/sources.md`](../docs/sources.md).
 
 ## How PD-MPC and PD-ROS fit together
