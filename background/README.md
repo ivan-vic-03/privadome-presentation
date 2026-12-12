@@ -26,7 +26,7 @@ Each note follows the same template:
 | 12 | [Data protection law](12-data-protection-law.md) | scenario slide |
 | 13 | [Follow-up work](13-follow-up-work.md) | questions |
 
-Also: [glossary](glossary.md), [references.bib](references.bib).
+Also: [glossary](glossary.md), [references.bib](references.bib), and [bibliography deep dives](bibliography/README.md) (detailed notes on underlined citations and Section 6 *Related Work*).
 Every source, with what was checked and when, is in [`docs/sources.md`](../docs/sources.md).
 
 ## How PD-MPC and PD-ROS fit together
