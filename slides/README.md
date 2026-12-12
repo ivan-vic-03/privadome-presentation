@@ -23,8 +23,8 @@ Run from the repository root: `pnpm dev`, then open `/presenter` for notes and t
 | 5 | LINDDUN and STRIDE | Threats | 1:15 | threat analysis |
 | 6 | Two questions & scope | Problem | 0:45 | problem |
 | 7 | Privadome on the DFD | Solution | 0:50 | solution: idea |
-| 8 | Worked example | Solution | 1:00 | solution: how |
-| 9 | PD-MPC | Solution | 0:50 | solution: how |
+| 8 | Worked example | Solution | 1:10 | solution: how |
+| 9 | PD-MPC | Solution | 0:40 | solution: how |
 | 10 | PD-ROS | Solution | 1:00 | solution: how |
 | 11 | Results | Results & Limits | 0:50 | solution: results |
 | 12 | Three gaps | Results & Limits | 0:55 | solution: limitations |

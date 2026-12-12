@@ -4,10 +4,12 @@
 Rules (Lafferty's guide; course instructions):
 - every slide has a "# " title of at most 12 words;
 - main content slides (not cover, end or backup) show at most 12 words of body text,
-  text cards (TEXT_CARDS) included; labels of diagrams and charts, the <Cite> source
-  line and the notes are not counted;
+  text cards (TEXT_CARDS) included; labels of diagrams and charts, the pseudocode
+  of slide 8, the <Cite> source line and the notes are not counted;
 - every slide has presenter notes: a final HTML comment made of "- " keyword lines,
   each at most 10 words, without full stops (no sentences to read aloud);
+- no fixed SVG marker id in components: slides stay in the page when hidden, so a shared id
+  resolves to a hidden slide and the arrowheads vanish in the live talk (PDFs do not show it).
 Warnings, not failures: more than one content slide (cover and closing slide excluded) per
 minute of the planned duration; placeholders "[TO FILL]".
 
@@ -134,6 +136,10 @@ def main() -> int:
             kind = "backup" if backup else ("end" if end else ("cover" if cover else "main"))
             rows.append((number, kind, title_words, len(words), note_lines,
                          re.sub(r"<[^>]+>", " ", title.group(1)) if title else ""))
+
+    for vue in sorted((DECK.parent / "components").glob("*.vue")):
+        if re.search(r"<marker\s[^>]*(?<![:\w])id=", vue.read_text()):
+            errors.append(f"{vue.relative_to(ROOT)}: fixed <marker> id; build it with useId()")
 
     if "[TO FILL]" in head:
         warnings.append("slides.md headmatter: placeholder [TO FILL]")

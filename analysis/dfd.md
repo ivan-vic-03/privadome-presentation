@@ -11,7 +11,8 @@ Slides: [4 DFD](../slides/pages/04-dfd.md), [7 solution](../slides/pages/07-solu
 |---|---|---|---|
 | E1 | Bystander citizen (filmed, never asked) | external entity | p. 29–30 |
 | E2 | E-commerce company / delivery service provider (DSP) | external entity | p. 32–33 |
-| P1 | Drone camera and ROS 2 applications (navigation, upload) | process, drone normal world | p. 37–38 |
+| P1 | Camera app, publishes `VideoFeed`; with PD-ROS, the only application with raw access to the camera | process, drone normal world | p. 38, Fig. 5 |
+| P6 | ROS 2 applications that consume the video (navigation, upload) | process, drone normal world | p. 38, Fig. 5 |
 | P2 | Location reporting (identity, position, heading) | process, drone | p. 31 (step 1) |
 | P3 | Regulatory authority service | process | p. 31–32 |
 | D1 | Footage store (on board or operator cloud) | data store | p. 29 |
@@ -24,13 +25,17 @@ Slides: [4 DFD](../slides/pages/04-dfd.md), [7 solution](../slides/pages/07-solu
 | ID | Flow | Crosses |
 |---|---|---|
 | F1 | E1 → P1: image of the person (optical) | public space → drone |
-| F2 | P1 → D1 → E2: raw footage and telemetry | drone → operator |
+| F2 | P6 → D1 → E2: footage and telemetry (raw today, sanitised with PD-ROS) | drone → operator |
 | F3 | P2 → P3 → D2: identity, live position, heading | drone → regulator |
 | F4 | E1 → P4: own location (GNSS) | inside the phone |
 | F5 | P4 ↔ P3: MPC messages (shares, OT); masked results to the citizen | phone ↔ regulator |
-| F6 | P1 → P5 → P1: raw frames in, sanitised frames out (Sanitizer-FE) | normal ↔ secure world |
+| F6 | P1 → P5 → P6: raw frames in, sanitised frames out on `PrivVideoFeed`, through Sanitizer-FE; replaces F9 | normal ↔ secure world |
 | F7 | P5 ↔ D3: manifests and measurements stored; read back and signed on request (p. 38) | inside secure world |
 | F8 | P4 ↔ P5: audit request, signed audit trail (anonymous, e.g. Tor) | phone ↔ drone, via regulator or direct |
+| F9 | P1 → P6: raw frames on `VideoFeed`; only without Privadome (Fig. 5 crosses this arrow out) | inside the drone normal world |
+
+The camera and the applications are separate processes because their privileges differ: on a well-intentioned drone with PD-ROS, the applications no longer receive raw frames, except vetted cases (p. 38).
+Sanitizer-FE, a normal-world application that relays the frames to P5, is left out at this level of detail; slide 10 shows it.
 
 ## Trust boundaries
 
@@ -49,7 +54,8 @@ flowchart LR
   E1["E1 Bystander citizen"]
   E2["E2 E-commerce company / DSP"]
   subgraph T3["T3 Drone (DSP-controlled)"]
-    P1("P1 Camera + ROS 2 apps")
+    P1("P1 Camera app")
+    P6("P6 ROS 2 apps")
     P2("P2 Location reporting")
   end
   subgraph T5["T5 Operator cloud"]
@@ -60,7 +66,8 @@ flowchart LR
     D2[("D2 Registry + live locations")]
   end
   E1 -- "F1 image (optical)" --> P1
-  P1 -- "F2 footage, telemetry" --> D1
+  P1 -- "F9 raw frames" --> P6
+  P6 -- "F2 footage, telemetry" --> D1
   D1 --> E2
   P2 -- "F3 ID, position, heading" --> P3
   P3 --> D2
@@ -79,7 +86,8 @@ flowchart LR
     P4("P4 Citizen app (PD-MPC)")
   end
   subgraph T3["T3 Drone normal world (untrusted)"]
-    P1("P1 Camera + ROS 2 apps")
+    P1("P1 Camera app")
+    P6("P6 ROS 2 apps")
     P2("P2 Location reporting")
   end
   subgraph T4["T4 Drone secure world (TrustZone)"]
@@ -95,9 +103,9 @@ flowchart LR
   end
   E1 -- "F1 image" --> P1
   P1 -- "F6 raw frames" --> P5
-  P5 -- "F6 sanitised frames" --> P1
+  P5 -- "F6 sanitised frames" --> P6
   P5 <-- "F7 manifests, measurements" --> D3
-  P1 -- "F2 footage" --> D1
+  P6 -- "F2 sanitised footage" --> D1
   D1 --> E2
   P2 -- "F3 ID, position, heading" --> P3
   P3 --> D2
