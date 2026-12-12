@@ -6,7 +6,7 @@
  *    to the trusted blur, publishes PrivVideoFeed (p. 38);
  * 2: the launcher stores each app's SROS manifest, while the secure-world audit logger
  *    attests the normal world at each launch (p. 38);
- * 3: on a citizen's query the secure world signs and sends the audit trail (p. 38).
+ * 3: on a citizen's query the audit logger signs and sends the audit trail (p. 38, Figure 5).
  */
 withDefaults(defineProps<{ step?: number }>(), { step: 0 })
 
@@ -53,8 +53,8 @@ function cyl(x: number, y: number, w: number, h: number): string {
     <g v-if="step >= 1" class="add">
       <rect class="el" x="284" y="76" width="184" height="54" rx="18" />
       <text class="lbl" x="376" y="103">Sanitizer-FE</text>
-      <rect class="el" x="604" y="76" width="240" height="54" rx="18" />
-      <text class="lbl" x="724" y="103">Trusted blur</text>
+      <rect class="el" x="604" y="76" width="216" height="54" rx="18" />
+      <text class="lbl" x="712" y="103">Trusted blur</text>
       <line class="flow k" x1="162" y1="103" x2="282" y2="103" />
       <text class="flbl k" x="222" y="92" text-anchor="middle">VideoFeed</text>
       <line class="flow" x1="468" y1="94" x2="602" y2="94" />
@@ -68,23 +68,23 @@ function cyl(x: number, y: number, w: number, h: number): string {
     <g v-if="step >= 2" class="add">
       <rect class="el" x="26" y="248" width="150" height="54" rx="18" />
       <text class="lbl" x="101" y="275">Launcher</text>
-      <rect class="el" x="604" y="152" width="240" height="54" rx="18" />
-      <text class="lbl" x="724" y="179">Audit logger</text>
-      <path class="el" :d="cyl(638, 236, 172, 56)" />
-      <text class="lbl" x="724" y="270">Audit trail</text>
-      <line class="flow" x1="604" y1="169" x2="490" y2="169" />
-      <text class="flbl" x="533" y="159" text-anchor="middle">attests</text>
-      <polyline class="flow" points="101,302 101,346 533,346 533,192 602,192" />
+      <rect class="el" x="604" y="146" width="216" height="52" rx="18" />
+      <text class="lbl" x="712" y="172">Audit logger</text>
+      <path class="el" :d="cyl(626, 246, 172, 52)" />
+      <text class="lbl" x="712" y="278">Audit trail</text>
+      <line class="flow" x1="604" y1="163" x2="490" y2="163" />
+      <text class="flbl" x="536" y="149" text-anchor="middle">attests</text>
+      <polyline class="flow" points="101,302 101,346 533,346 533,186 602,186" />
       <text class="flbl" x="316" y="336" text-anchor="middle">SROS manifests</text>
-      <line class="flow" x1="724" y1="206" x2="724" y2="234" />
+      <line :class="['flow', { both: step >= 3 }]" x1="712" y1="200" x2="712" y2="244" />
     </g>
 
-    <!-- Citizen obtains the signed trail -->
+    <!-- The citizen asks the logger, which signs and sends the trail -->
     <g v-if="step >= 3" class="add">
-      <rect class="el ext" x="618" y="342" width="212" height="48" />
-      <text class="lbl" x="724" y="366">Citizen</text>
-      <line class="flow both" x1="724" y1="294" x2="724" y2="340" />
-      <text class="flbl" x="738" y="330">signed</text>
+      <rect class="el ext" x="606" y="342" width="212" height="48" />
+      <text class="lbl" x="712" y="366">Citizen</text>
+      <polyline class="flow both" points="822,172 848,172 848,366 820,366" />
+      <text class="flbl" x="836" y="330" text-anchor="end">signed trail</text>
     </g>
   </svg>
 </template>
@@ -112,7 +112,7 @@ function cyl(x: number, y: number, w: number, h: number): string {
   marker-end: url(#pdR-k);
 }
 .flbl {
-  font-size: 20px;
+  font-size: 20.5px;
   fill: #000000;
 }
 .bound {
@@ -126,7 +126,7 @@ function cyl(x: number, y: number, w: number, h: number): string {
   stroke-width: 3;
 }
 .blabel {
-  font-size: 20px;
+  font-size: 20.5px;
   font-style: italic;
   fill: #000000;
 }

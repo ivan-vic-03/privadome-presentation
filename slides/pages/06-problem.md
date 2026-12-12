@@ -7,15 +7,16 @@ section: Problem
 
 <ProblemScope :step="$clicks" />
 
-<Cite>§1–2 (pp. 29–33), §6 (p. 41); Wi-Fly (2017), Nassi et al. (2019–21), Privaros (2020), Peddinti &amp; Saxena (2011).</Cite>
+<Cite>§2 (pp. 31–33), §6 (p. 41). FPV (first-person view) detectors: Wi-Fly (2017), Nassi et al. (2019–21). Airspace policies: AliDrone (2018), Privaros (2020).</Cite>
 
 <!--
-- Q1: find drones that filmed me privately
-- Q2: provable sanitization, not operator trust
+- Q1: ask without revealing my location
+- Q2: proof of sanitization, not operator's word
 - click: FPV detectors fail on autonomous drones
 - Privaros, AliDrone serve airspaces, not bystanders
-- anonymous queries still de-identify via history [76]
-- click: regulator honest-but-curious, tracks fleet (p. 32)
-- DSPs untrusted, TEE attests drone stack (p. 33)
+- even anonymous queries: history de-identifies (p. 31, [76])
+- click: regulator semi-honest = honest-but-curious (p. 32)
+- it knows drone positions (p. 31)
+- DSPs untrusted; trusted TEE attests drone stack (p. 33)
 - out of scope: rogue drones, GoPros, audio
 -->

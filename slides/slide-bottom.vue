@@ -87,7 +87,7 @@ const counterText = computed(() => {
   align-items: center;
   gap: 6px;
   height: 100%;
-  font-size: 13px;
+  font-size: 14px;
   font-weight: 300;
   color: #000000;
 }
@@ -126,7 +126,7 @@ const counterText = computed(() => {
   background: #822433;
 }
 .deck-backup-tag {
-  font-size: 13px;
+  font-size: 14px;
   font-weight: 600;
   color: #822433;
 }

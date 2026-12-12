@@ -96,7 +96,7 @@
   line-height: 1.5;
 }
 
-/* Three-column keyword layout (why this paper, limitations). */
+/* Three-column keyword layout (limitations). */
 .slidev-layout .deck-three {
   display: grid;
   grid-template-columns: repeat(3, 1fr);

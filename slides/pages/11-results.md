@@ -37,7 +37,7 @@ section: 'Results & Limits'
 - click: 4G 16.33 ± 4.09 s; LAN 78.66 ms
 - phone emulated on Xavier NX, no Android MPC
 - field test: 19/20 correct (p. 37)
-- click: PD-ROS time +0.26%, 5V board power +20.3%
+- click: PD-ROS time +0.26%, system 5V rail +20.3%
 - CPU 18.7 → 31.8% (+70%); CPU+GPU +101.9%
 - cam2image launch: 4.78 s → 10.66 s (+123%, p. 40)
 -->

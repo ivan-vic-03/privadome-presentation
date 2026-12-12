@@ -6,7 +6,7 @@ section: 'Results & Limits'
 
 <div class="deck-three deck-gaps" style="margin-top: 60px">
   <div v-click><div class="deck-key"><span class="deck-gap">Leakage</span></div><div class="deck-sub">drone positions exposed</div></div>
-  <div v-click><div class="deck-key">Trust</div><div class="deck-sub">honest regulator, TEEs</div></div>
+  <div v-click><div class="deck-key">Trust</div><div class="deck-sub">semi-honest regulator, TEEs</div></div>
   <div v-click><div class="deck-key">Untested</div><div class="deck-sub">Tor, blur, TOCTOU</div></div>
 </div>
 

@@ -1,38 +1,36 @@
 <script setup lang="ts">
 /*
- * Specific problem, limitations of prior work, and threat-model scope (slide 6).
- * Covers assignment item 5: attacker/risk, assumptions, why existing approaches fail.
- * step 0: the two questions; 1: why existing approaches fall short; 2: assumptions and scope.
+ * The specific problem (slide 6), keywords only: assignment item 5 asks for the
+ * privacy risk, why existing approaches are not enough, and the assumptions.
+ * The details are in the presenter notes; scripts/lint_slides.py counts these words.
+ * step 0: the two questions; 1: what existing work covers (gold: its gap, p. 41);
+ * 2: trust assumptions (pp. 32-33).
  */
 withDefaults(defineProps<{ step?: number }>(), { step: 0 })
 </script>
 
 <template>
-  <svg viewBox="0 0 880 390" class="deck-prob" role="img" aria-label="Privadome problem statement, prior work gaps, and threat-model assumptions">
-    <!-- Core two questions -->
+  <svg viewBox="0 0 880 390" class="deck-prob" role="img" aria-label="Two questions a citizen cannot answer, the gap of existing work, and the trust assumptions">
+    <!-- The two questions -->
     <g>
-      <text class="q" x="0" y="42">1. Which drones filmed me, <tspan class="accent">privately</tspan>?</text>
-      <text class="q" x="0" y="96">2. Was footage sanitized, <tspan class="accent">provably</tspan>?</text>
+      <rect class="card" x="0" y="50" width="424" height="190" />
+      <text class="q" x="212" y="104">Who filmed me?</text>
+      <rect class="card" x="456" y="50" width="424" height="190" />
+      <text class="q" x="668" y="104">Was footage sanitized?</text>
     </g>
 
-    <!-- Why existing approaches are not enough -->
+    <!-- Why existing work is not enough: FPV detectors; Privaros and AliDrone -->
     <g v-if="step >= 1">
-      <rect class="card" x="0" y="144" width="424" height="228" />
-      <rect class="head-grey" x="0" y="144" width="424" height="44" />
-      <text class="ch" x="18" y="173">Why existing work is not enough</text>
-      <text class="item" x="18" y="224">• FPV detectors: no autonomous drones</text>
-      <text class="item" x="18" y="274">• Privaros, AliDrone: airspaces, not people</text>
-      <text class="item" x="18" y="324">• Plain queries: history de-identifies</text>
+      <rect class="gap" x="112" y="158" width="200" height="50" />
+      <text class="key" x="212" y="183">FPV-only</text>
+      <rect class="gap" x="568" y="158" width="200" height="50" />
+      <text class="key" x="668" y="183">airspace-only</text>
     </g>
 
-    <!-- Threat-model assumptions and scope -->
+    <!-- Trust assumptions -->
     <g v-if="step >= 2">
-      <rect class="card" x="452" y="144" width="428" height="228" />
-      <rect class="head-gold" x="452" y="144" width="428" height="44" />
-      <text class="ch" x="470" y="173">Assumptions and scope</text>
-      <text class="item" x="470" y="224">• Regulator: honest-but-curious, live GPS</text>
-      <text class="item" x="470" y="274">• DSPs untrusted; drone TEE attested</text>
-      <text class="item" x="470" y="324">• Excluded: rogue drones, GoPros, audio</text>
+      <rect class="trust" x="0" y="280" width="880" height="62" />
+      <text class="key" x="440" y="311">Assumed: TEE, semi-honest regulator</text>
     </g>
   </svg>
 </template>
@@ -43,36 +41,32 @@ withDefaults(defineProps<{ step?: number }>(), { step: 0 })
   height: auto;
   overflow: visible;
 }
-.q {
-  font-size: 30px;
-  fill: #000000;
-}
-.accent {
-  fill: #822433;
-  font-weight: 600;
-}
 .card {
   fill: #ffffff;
   stroke: #000000;
   stroke-width: 2;
 }
-.head-grey {
+.q {
+  font-size: 32px;
+  font-weight: 600;
+  fill: #000000;
+  text-anchor: middle;
+  dominant-baseline: central;
+}
+.key {
+  font-size: 25px;
+  fill: #000000;
+  text-anchor: middle;
+  dominant-baseline: central;
+}
+.gap {
+  fill: #d7a900;
+  stroke: #000000;
+  stroke-width: 1.5;
+}
+.trust {
   fill: #d7d3c7;
   stroke: #000000;
   stroke-width: 2;
-}
-.head-gold {
-  fill: #d7a900;
-  stroke: #000000;
-  stroke-width: 2;
-}
-.ch {
-  font-size: 21px;
-  font-weight: 600;
-  fill: #000000;
-}
-.item {
-  font-size: 20.5px;
-  fill: #000000;
 }
 </style>

@@ -16,6 +16,6 @@ section: Solution
 - apps read PrivVideoFeed
 - click: launcher sends SROS manifests to secure world
 - secure-world logger attests kernel, ROS 2, SROS
-- click: citizen gets signed, time-stamped trail
+- click: logger signs, sends time-stamped trail
 - checks: integrity, Sanitizer-FE, pub/sub (pp. 38–39)
 -->

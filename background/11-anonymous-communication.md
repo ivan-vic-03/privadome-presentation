@@ -8,6 +8,7 @@ Slides: [12 limitations](../slides/pages/12-limitations.md).
 - Threat model (§3.1): an adversary who observes *some* fraction of traffic, controls some relays and can delay or modify traffic.
   - "Tor does not protect against" a global passive adversary.
   - It "does not claim to completely solve end-to-end timing or intersection attacks".
+- Hiding a real query among decoys is weak too: with query history, 93.67% of real trips were identified (SybilQuery, k = 5; Peddinti and Saxena 2011, abstract).
 
 ## 2. How Privadome uses it
 
@@ -29,4 +30,4 @@ Slides: [12 limitations](../slides/pages/12-limitations.md).
 
 ## 5. References
 
-`dingledine2004tor`, `pillai2024privadome`.
+`dingledine2004tor`, `peddinti2011obfuscation`, `pillai2024privadome`.

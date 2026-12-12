@@ -42,7 +42,7 @@ const shown = computed(() => {
 
 const muted = computed(() => props.mode === 'solution')
 
-// Drone trust boundary adapts to mode so Slides 3 and 4 have no empty lower half.
+// Drone trust boundary adapts to mode so slides 4 and 5 have no empty lower half.
 const droneBoundHeight = computed(() => {
   if (props.mode === 'solution') return 342
   if (props.mode === 'threats') return 208
@@ -60,7 +60,7 @@ function cyl(x: number, y: number, w: number, h: number): string {
 // LINDDUN (circle) and STRIDE (square) badges matching the starred rows of analysis/linddun.md and stride.md.
 type Status = 'addressed' | 'partly' | 'not'
 const linddun: { id: string, x: number, y: number, s: Status }[] = [
-  { id: 'U', x: 24, y: 144, s: 'addressed' }, // U1: bystander unaware, cannot object
+  { id: 'U', x: 12, y: 132, s: 'addressed' }, // U1: bystander unaware, cannot object
   { id: 'I', x: 184, y: 118, s: 'partly' }, // I1: faces identify bystanders
   { id: 'DD', x: 518, y: 196, s: 'partly' }, // DD1: raw video stored or uploaded
   { id: 'NC', x: 632, y: 348, s: 'partly' }, // NC1: operator breaks promises
@@ -116,7 +116,7 @@ const stride: { id: string, x: number, s: Status }[] = [
       <text class="lbl" x="746" y="371">Delivery company</text>
       <polyline class="flow" points="442,169 605,169 605,286 650,286" />
       <line class="flow" x1="726" y1="314" x2="726" y2="346" />
-      <text class="flbl" x="738" y="339">video</text>
+      <text class="flbl" x="742" y="343">video</text>
     </g>
     <text v-if="shown.has('base1') && !shown.has('ros')" class="flbl" x="518" y="159" text-anchor="middle">raw video</text>
     <text v-if="shown.has('ros')" class="flbl add-text" x="518" y="159" text-anchor="middle">blurred video</text>
@@ -125,14 +125,14 @@ const stride: { id: string, x: number, s: Status }[] = [
     <g v-if="shown.has('base2')" class="base">
       <rect class="el" x="262" y="80" width="180" height="50" rx="18" />
       <text class="lbl" x="352" y="105">Location report</text>
-      <rect class="el" x="644" y="80" width="164" height="50" rx="18" />
-      <text class="lbl" x="726" y="105">Regulator</text>
-      <path class="el" :d="cyl(634, 152, 184, 56)" />
-      <text class="lbl" x="726" y="186">Drone locations</text>
+      <rect class="el" x="644" y="80" width="164" height="46" rx="18" />
+      <text class="lbl" x="726" y="103">Regulator</text>
+      <path class="el" :d="cyl(634, 158, 184, 54)" />
+      <text class="lbl" x="726" y="191">Drone locations</text>
       <line class="flow" x1="442" y1="105" x2="642" y2="105" />
       <text class="flbl" x="518" y="95" text-anchor="middle">ID, position</text>
-      <line class="flow" x1="726" y1="130" x2="726" y2="150" />
-      <text class="flbl" x="738" y="146">log</text>
+      <line class="flow" x1="726" y1="126" x2="726" y2="156" />
+      <text class="flbl" x="742" y="148">log</text>
     </g>
 
     <!-- Privadome: PD-MPC on the citizen's phone -->
@@ -153,22 +153,22 @@ const stride: { id: string, x: number, s: Status }[] = [
       <text class="tag" x="578" y="236" text-anchor="end">PD-ROS</text>
       <rect class="bound" x="262" y="244" width="316" height="136" />
       <text class="blabel" x="568" y="265" text-anchor="end">Secure world</text>
-      <rect class="el" x="276" y="274" width="134" height="54" rx="18" />
-      <text class="lbl" x="343" y="290">Sanitizer</text>
-      <text class="lbl" x="343" y="312">+ logger</text>
-      <path class="el" :d="cyl(440, 274, 126, 56)" />
-      <text class="lbl" x="503" y="308">Audit trail</text>
+      <rect class="el" x="272" y="274" width="128" height="54" rx="18" />
+      <text class="lbl" x="336" y="290">Sanitizer</text>
+      <text class="lbl" x="336" y="312">+ logger</text>
+      <path class="el" :d="cyl(456, 274, 114, 56)" />
+      <text class="lbl" x="513" y="308">Audit trail</text>
       <line class="flow" x1="330" y1="194" x2="330" y2="272" />
       <text class="flbl" x="322" y="226" text-anchor="end">frames</text>
       <line class="flow" x1="378" y1="274" x2="378" y2="196" />
       <text class="flbl" x="392" y="226">blurred</text>
-      <line class="flow" x1="410" y1="302" x2="438" y2="302" />
+      <line :class="['flow', { both: shown.has('audit') }]" x1="402" y1="302" x2="454" y2="302" />
     </g>
 
-    <!-- Privadome: audit request and signed trail directly to Audit trail -->
+    <!-- Privadome: audit request to the logger, which signs and sends the trail (Figure 5, p. 38; flow F8) -->
     <g v-if="shown.has('audit')" class="add">
-      <polyline class="flow both" points="188,358 503,358 503,332" />
-      <text class="flbl" x="344" y="349" text-anchor="middle">audit</text>
+      <polyline class="flow both" points="190,358 336,358 336,330" />
+      <text class="flbl" x="350" y="358">signed trail</text>
     </g>
 
     <!-- Threats: a naive query would send the citizen's location to the regulator -->
@@ -235,7 +235,7 @@ const stride: { id: string, x: number, s: Status }[] = [
   marker-end: url(#pdA-k);
 }
 .flbl {
-  font-size: 20px;
+  font-size: 20.5px;
   fill: #000000;
 }
 .bound {
@@ -245,7 +245,7 @@ const stride: { id: string, x: number, s: Status }[] = [
   stroke-dasharray: 8 6;
 }
 .blabel {
-  font-size: 20px;
+  font-size: 20.5px;
   font-style: italic;
   fill: #000000;
 }
@@ -310,7 +310,7 @@ const stride: { id: string, x: number, s: Status }[] = [
   stroke-width: 3;
 }
 .badge text {
-  font-size: 19px;
+  font-size: 20.5px;
   font-weight: 600;
   text-anchor: middle;
   dominant-baseline: central;
@@ -340,7 +340,7 @@ const stride: { id: string, x: number, s: Status }[] = [
   fill: #000000;
 }
 .legend text {
-  font-size: 20px;
+  font-size: 20.5px;
   fill: #000000;
 }
 </style>
