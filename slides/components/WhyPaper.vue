@@ -2,26 +2,28 @@
 /*
  * Three reasons for choosing Privadome (slide 2), keywords only.
  * The details are in the presenter notes; scripts/lint_slides.py counts these words.
- * step 0: MPC + TEE; 1: Law + PETs; 2: Bystanders.
+ * step 0: MPC + TEE; 1: Law; 2: Bystanders.
  */
 withDefaults(defineProps<{ step?: number }>(), { step: 0 })
 </script>
 
 <template>
-  <svg viewBox="0 0 880 390" class="deck-why" role="img" aria-label="Three reasons for choosing Privadome: MPC and TEE, Law and PETs, Bystanders">
+  <svg viewBox="0 0 880 390" class="deck-why" role="img" aria-label="Three reasons for choosing Privadome: MPC and TEE, Law, Bystanders">
     <!-- Pillar 1: MPC + TEE -->
     <g>
       <rect class="card" x="0" y="84" width="276" height="200" />
       <rect class="head" x="0" y="84" width="276" height="88" />
       <text class="ch" x="138" y="128">MPC + TEE</text>
-      <text class="sub" x="138" y="228">two course tools</text>
+      <text class="sub" x="138" y="195">multi-party</text>
+      <text class="sub" x="138" y="228">computation,</text>
+      <text class="sub" x="138" y="261">trusted hardware</text>
     </g>
 
-    <!-- Pillar 2: Law + PETs -->
+    <!-- Pillar 2: Law -->
     <g v-if="step >= 1">
       <rect class="card" x="302" y="84" width="276" height="200" />
       <rect class="head" x="302" y="84" width="276" height="88" />
-      <text class="ch" x="440" y="128">Law + PETs</text>
+      <text class="ch" x="440" y="128">Law</text>
       <text class="sub" x="440" y="228">provable compliance</text>
     </g>
 

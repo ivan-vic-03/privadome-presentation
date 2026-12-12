@@ -2,11 +2,11 @@
 /*
  * Our data flow diagram of the scenario (analysis/dfd.md), in the course notation:
  * rectangle = external entity, rounded box = process, cylinder = data store,
- * arrow = data flow, dashed box = trust boundary (lesson 11 slide 5, lesson 12 slide 8).
+ * arrow = data flow, dashed box = trust boundary ("Threat Modeling and Secure Design" slide 5, "Drones" slide 8).
  *
- * mode 'build'    : slide 4, the scenario assembled step by step
- * mode 'threats'  : slide 5, LINDDUN (circles) and STRIDE (squares) badges, analysis/linddun.md and stride.md
- * mode 'solution' : slides 9 and 17, what Privadome adds, in Rosso Sapienza
+ * mode 'build'    : slide 3, the scenario assembled step by step
+ * mode 'threats'  : slide 4, LINDDUN (circles) and STRIDE (squares) badges, analysis/linddun.md and stride.md
+ * mode 'solution' : slide 8, what Privadome adds, in Rosso Sapienza
  * step            : pass $clicks from the slide
  */
 import { computed, useId } from 'vue'
@@ -46,7 +46,7 @@ const shown = computed(() => {
 
 const muted = computed(() => props.mode === 'solution')
 
-// Drone trust boundary adapts to mode so slides 4 and 5 have no empty lower half.
+// Drone trust boundary adapts to mode so slides 3 and 4 have no empty lower half.
 const droneBoundHeight = computed(() => {
   if (props.mode === 'solution') return 342
   if (props.mode === 'threats') return 208
@@ -226,6 +226,7 @@ const stride: { id: string, x: number, s: Status }[] = [
 .deck-dfd {
   width: 100%;
   height: auto;
+  margin-top: 10px;
   overflow: visible;
 }
 .el {

@@ -5,7 +5,7 @@ Rules (Lafferty's guide; course instructions):
 - every slide has a "# " title of at most 12 words;
 - content slides (not cover or end) show at most 12 words of body text, text cards
   (TEXT_CARDS) included; slides marked "table: true" at most 80, in keywords; labels of
-  diagrams and charts, the pseudocode of slide 10, the <Cite> source line and the notes
+  diagrams and charts, the pseudocode of slide 9, the <Cite> source line and the notes
   are not counted;
 - every slide has presenter notes: a final HTML comment made of "- " keyword lines,
   each at most 10 words, without full stops (no sentences to read aloud);

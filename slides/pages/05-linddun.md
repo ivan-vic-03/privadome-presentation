@@ -17,7 +17,7 @@ section: Threats
 | <span class="deck-badge addressed">U</span> | filmed without knowing | bystander | addressed: shortlist, audit |
 | <span class="deck-badge partly">NC</span> | operator breaks promises | company | partly: signed audit trail |
 
-<Cite>Categories: lesson 11, slide 16. Privadome: pp. 31–32, 34–35, 38–39, 48. New leak: own analysis of Algorithm 2 (p. 35). Full table, with N: analysis/linddun.md.</Cite>
+<Cite>Privadome: pp. 31–32, 34–35, 38–39, 48. New leak: own analysis of Algorithm 2 (p. 35). Full table, with N: analysis/linddun.md.<br>Categories: <em>Threat Modeling and Secure Design</em>, slide 16.</Cite>
 
 <!--
 - same letters as on the DFD
@@ -25,5 +25,5 @@ section: Threats
 - L: Tor named, never evaluated (p. 39)
 - I: blur gives no formal guarantee (Yang 2022)
 - NC: rogue drones out of scope (p. 33)
-- gold row: caused by Privadome itself, slide 15
+- gold row: caused by Privadome itself, slide 14
 -->

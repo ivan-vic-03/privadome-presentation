@@ -2,7 +2,7 @@
 /*
  * Minimal bar chart: one series, value printed on each bar, optional error bars (top and bottom caps).
  * Axis title above the plot, category axis title below (Lafferty: label axes, show the data).
- * Category labels may contain '\n' for two lines.
+ * Category labels may contain '\n' for two or three lines.
  */
 import { computed } from 'vue'
 
@@ -20,7 +20,7 @@ const props = withDefaults(defineProps<{
 const X0 = 10
 const X1 = 276
 const Y0 = 60
-const Y1 = 232
+const Y1 = 262
 
 const bars = computed(() => {
   const n = props.values.length
@@ -46,7 +46,7 @@ const bars = computed(() => {
 </script>
 
 <template>
-  <svg viewBox="0 0 280 310" class="deck-bar" role="img" :aria-label="title">
+  <svg viewBox="0 0 280 362" class="deck-bar" role="img" :aria-label="title">
     <text class="title" x="0" y="24">{{ title }}</text>
     <line class="axis" :x1="X0" :y1="Y1" :x2="X1" :y2="Y1" />
     <g v-for="(b, i) in bars" :key="i">
@@ -59,7 +59,7 @@ const bars = computed(() => {
       <text :class="['val', { hi: b.hi }]" :x="b.cx" :y="Math.min(b.y, b.eTop) - 8">{{ b.label }}</text>
       <text v-for="(line, j) in b.cat" :key="j" class="cat" :x="b.cx" :y="Y1 + 24 + j * 21">{{ line }}</text>
     </g>
-    <text class="xlabel" :x="(X0 + X1) / 2" y="304">{{ xlabel }}</text>
+    <text class="xlabel" :x="(X0 + X1) / 2" y="356">{{ xlabel }}</text>
   </svg>
 </template>
 

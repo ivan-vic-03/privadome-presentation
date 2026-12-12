@@ -7,7 +7,7 @@ section: Solution
 
 <MpcFlow :step="$clicks" />
 
-<Cite>Algorithm 2 (p. 35); §3.2–3.3 (pp. 34–36). Arithmetic secret sharing in MOTION (Braun et al. 2022). Course: lesson 4.</Cite>
+<Cite>Algorithm 2 (p. 35); §3.2–3.3 (pp. 34–36). Arithmetic secret sharing in MOTION (Braun et al. 2022).<br>Course: <em>Privacy-Preserving Computation</em>, slides 87–90 and 147.</Cite>
 
 <!--
 - inputs stay private

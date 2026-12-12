@@ -3,9 +3,9 @@
  * PD-MPC (paper §3, pp. 34-36; Algorithm 2, p. 35).
  * step 0: private inputs; 1: secret shares into the two-party computation;
  * 2: the same work for all n drones (oblivious, pp. 34-35);
- * 3: per-drone values to the phone, angle test on the phone ("early termination",
- *    21.5 MB -> 45.1 KB for one loop iteration; arithmetic-only avoids Boolean
- *    switch, 104.7 -> 6.59 MB at n = 1000, p. 36).
+ * 3: per-drone values to the phone, which finishes the two tests in the clear (pp. 35-36):
+ *    angle ("early termination"), 21.5 MB -> 45.1 KB for one loop iteration, i.e. one drone;
+ *    nearness, 104.7 -> 6.59 MB per query at n = 1000, as MPC needs no Boolean switch.
  */
 import { useId } from 'vue'
 
@@ -42,7 +42,7 @@ const arrows = { '--arrow-k': `url(#${uid}-k)`, '--arrow-r': `url(#${uid}-r)` }
     <!-- Two-party computation -->
     <g v-if="step >= 1">
       <rect class="mpc" x="312" y="36" width="256" height="196" rx="14" />
-      <text class="h accent" x="440" y="68">2PC (MOTION)</text>
+      <text class="h accent" x="440" y="68">Two-party MPC</text>
       <line class="flow" x1="226" y1="134" x2="310" y2="134" />
       <line class="flow" x1="654" y1="134" x2="570" y2="134" />
       <text class="s" x="269" y="122">shares</text>
@@ -63,10 +63,11 @@ const arrows = { '--arrow-k': `url(#${uid}-k)`, '--arrow-r': `url(#${uid}-r)` }
     <g v-if="step >= 3">
       <polyline class="flow out" points="312,210 278,210 278,334 242,334" />
       <rect class="party accent-box" x="10" y="292" width="230" height="84" />
-      <text class="t accent" x="125" y="326">φ ≤ θ ? on phone</text>
+      <text class="t accent" x="125" y="326">near? φ ≤ θ?</text>
       <text class="t accent" x="125" y="358">→ shortlist</text>
-      <text class="t opt" x="312" y="324">1-drone loop: 21.5 MB → 45 KB</text>
-      <text class="t opt" x="312" y="358">arithmetic only (n = 1k): 105 → 6.6 MB</text>
+      <text class="t opt strong" x="312" y="308">Tests finished on the phone cost less data:</text>
+      <text class="t opt" x="312" y="342">φ: 21.5 MB → 45 KB per drone</text>
+      <text class="t opt" x="312" y="374">near: 105 → 6.6 MB per query, 1000 drones</text>
     </g>
   </svg>
 </template>
@@ -108,6 +109,9 @@ const arrows = { '--arrow-k': `url(#${uid}-k)`, '--arrow-r': `url(#${uid}-r)` }
 }
 .opt {
   text-anchor: start;
+}
+.strong {
+  font-weight: 600;
 }
 .s {
   font-size: 20.5px;

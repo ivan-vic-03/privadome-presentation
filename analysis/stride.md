@@ -1,7 +1,7 @@
 # Short STRIDE on PD-ROS
 
-Security threats to the drone side (trust boundaries T3 and T4 of [`dfd.md`](dfd.md)), using STRIDE per element (lesson 11, slides 9–10; drone example: lesson 12, slide 9).
-Slide 5 ([`slides/pages/05-threats.md`](../slides/pages/05-threats.md)) marks the starred rows on the DFD; slide 7 ([`slides/pages/07-stride.md`](../slides/pages/07-stride.md)) lists all six.
+Security threats to the drone side (trust boundaries T3 and T4 of [`dfd.md`](dfd.md)), using STRIDE per element (*Threat Modeling and Secure Design*, slides 9–10; drone example: *Drones*, slide 9).
+Slide 4 ([`slides/pages/04-threats.md`](../slides/pages/04-threats.md)) marks the starred rows on the DFD; slide 6 ([`slides/pages/06-stride.md`](../slides/pages/06-stride.md)) lists all six.
 
 | ID | STRIDE | Element | Threat | Status | Evidence |
 |---|---|---|---|---|---|

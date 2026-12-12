@@ -8,8 +8,8 @@ The three marked ★ are the most likely; each has its answer location in the pa
 - The regulator is honest-but-curious (p. 32).
 - Even anonymous queries can be de-identified from their history (p. 31, citing [76]). Peddinti and Saxena (2011) attack decoy queries (SybilQuery): with query history, they identify 93.67% of the real trips (k = 5; abstract).
 - MPC computes the field-of-view test without the regulator seeing the location (p. 31). As a side effect, drone locations are not handed to every querying citizen (pp. 31–32).
-- Course link: lesson 4 (secure computation); lesson 11, slide 18, strategy *Hide* ("Encryption, homomorphic encryption, MPC").
-- Caveat (own analysis): the citizen still learns more about drones than the shortlist. Slide 15, [`hypotheses.md`](hypotheses.md) H1.
+- Course link: *Privacy-Preserving Computation*, slides 14 and 147; *Threat Modeling and Secure Design*, slide 18, strategy *Hide* ("Encryption, homomorphic encryption, MPC").
+- Caveat (own analysis): the citizen still learns more about drones than the shortlist. Slide 14, [`hypotheses.md`](hypotheses.md) H1.
 
 ## ★ Q2. What stops a dishonest operator from simply not using PD-ROS?
 
@@ -26,7 +26,7 @@ The three marked ★ are the most likely; each has its answer location in the pa
 - Caveat: the phone was emulated by an NVIDIA Xavier NX board, because no public MPC framework exists for Android (p. 36). The energy figure is per MB, measured with Android's Battery Historian on an unnamed device ([`hypotheses.md`](hypotheses.md) H5).
 - On the drone (PD-ROS, Xavier NX): the system 5V rail rises +20.34% (4.14 → 4.98 W), while the CPU+GPU sub-rail doubles (+101.8% printed, +101.9% recomputed) and `cam2image` launch grows from 4.78 s to 10.66 s (+123%, pp. 39–40).
 
-Measured values behind slide 13 (Figs. 3–4, pp. 36–37; Fig. 6c, p. 39; launch time p. 40):
+Measured values behind slide 12 (Figs. 3–4, pp. 36–37; Fig. 6c, p. 39; launch time p. 40):
 
 | Drones in city | 100 | 200 | 500 | 1000 | 2000 | 10,000 |
 |---|---|---|---|---|---|---|
@@ -45,7 +45,7 @@ Measured values behind slide 13 (Figs. 3–4, pp. 36–37; Fig. 6c, p. 39; launc
 
 ## Other questions
 
-**Q4. Why secret sharing and not garbled circuits?** (slide 15)
+**Q4. Why secret sharing and not garbled circuits?** (slide 14)
 - Algorithm 2 as a garbled circuit takes 685 MB for n = 1000 against about 6.5 MB, and a fresh one is needed per query (p. 35).
 - The GC variant (Algorithm 3) uses a non-oblivious `if`, so the regulator learns how many drones are near the citizen (p. 44). It still needs 12.1 MB per query with 10 drones nearby, about double the 6.59 MB of secret sharing (Fig. 8, p. 45).
 - Fig. 7, p. 45: 51.9 ± 6.2 s over WAN for n = 1000 with 10 drones nearby, on a different WAN (Azure US West-Central, RTT 282 ms).
@@ -73,13 +73,13 @@ Measured values behind slide 13 (Figs. 3–4, pp. 36–37; Fig. 6c, p. 39; launc
 - Blurring gives no formal guarantee (Yang et al. 2022), and neural networks recognise blurred faces (McPherson et al. 2016).
 - Better sanitizers fit the same framework (p. 39); with TZPC, face detection could run in the secure world (p. 48).
 
-**Q10. Does regulation already make drones report their position?** (slide 16)
+**Q10. Does regulation already make drones report their position?** (slide 15)
 - The paper cites the FAA rule for drones updating the FAA (p. 31).
 - The final rule (86 FR 4390) dropped network reporting: drones broadcast (86 FR 4393, 4507). A regulator with live positions needs a network or traffic-management service. See [`paper-errata.md`](paper-errata.md) E5.
 - In the EU, yes but only in U-space airspace designated by a Member State: the network identification service processes each drone's remote identification throughout the flight and passes it to "the relevant competent authorities" (Reg. 2021/664, Arts. 1(2), 3(2), 8; applies from 26 Jan 2023). Elsewhere, EU drones of class C1–C3 only broadcast locally (Reg. 2019/945, Annex, Parts 2–4). See [`background/01`](../background/01-delivery-drones-and-regulation.md).
-- Course link: lesson 12, slide 27, "Remote ID helps accountability but makes drones trackable".
+- Course link: *Drones*, slide 27, "Remote ID helps accountability but makes drones trackable".
 
-**Q11. What is wrong in the published code?** (slide 16; own analysis, [`artifact-review.md`](artifact-review.md))
+**Q11. What is wrong in the published code?** (slide 15; own analysis, [`artifact-review.md`](artifact-review.md))
 - We ran the MPC programs with MOTION as of April 2022. The ROS nodes, Trusty and the kernel patch need the board: those parts were read, not run.
 - The regulator recovers the citizen's coordinates: outputs go to both parties by default, and phase 1 adds only the regulator's mask (R4–R5). Algorithm 4 adds a mask from each party before revealing X and Y to both (p. 46).
 - The citizen recovers every drone's position: one mask is 65,536 times too small and both masks are used twice (R16).
@@ -88,7 +88,7 @@ Measured values behind slide 13 (Figs. 3–4, pp. 36–37; Fig. 6c, p. 39; launc
 - These are faults of the published prototype. They do not show that the design is wrong, and the authors may have used other code for their measurements.
 
 **Q12. How is this related to the course?**
-- Lesson 11: bystanders (slide 17), privacy design strategies Hide, Enforce, Demonstrate (slide 18).
-- Lesson 12: drone DFD and STRIDE (slides 8–9), Remote ID trackability (slide 27).
-- Lesson 4: MPC.
-- Lesson 2: attestation and TOCTOU (slides 18, 26–32).
+- *Threat Modeling and Secure Design*: bystanders (slide 17), privacy design strategies Hide, Enforce, Demonstrate (slide 18).
+- *Drones*: drone DFD and STRIDE (slides 8–9), Remote ID trackability (slide 27).
+- *Privacy-Preserving Computation*: MPC (slide 14), garbled circuits (slides 61–84), secret sharing (slides 87–90), MPC from secret sharing (slide 147 onwards).
+- *Internet of Things Security*: attestation and TOCTOU (slides 4, 18, 26–32).

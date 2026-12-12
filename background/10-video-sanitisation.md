@@ -1,6 +1,6 @@
 # Video sanitisation and its limits
 
-Slides: [12 PD-ROS](../slides/pages/12-pdros.md), [14 limitations](../slides/pages/14-limitations.md).
+Slides: [11 PD-ROS](../slides/pages/11-pdros.md), [13 limitations](../slides/pages/13-limitations.md).
 
 ## 1. What it is
 

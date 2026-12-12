@@ -1,6 +1,6 @@
 # MPC frameworks: ABY, ABY2.0, MOTION, EMP
 
-Slides: [11 PD-MPC](../slides/pages/11-pdmpc-mpc.md), [15 leaks](../slides/pages/15-leaks.md).
+Slides: [10 PD-MPC](../slides/pages/10-pdmpc-mpc.md), [14 leaks](../slides/pages/14-leaks.md).
 
 ## 1. What it is
 

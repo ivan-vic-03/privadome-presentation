@@ -13,6 +13,7 @@ Read [CONTRIBUTING.md](CONTRIBUTING.md) first; this file adds what an automated 
 
 - Every factual claim must be traceable to the paper (cite **printed** page numbers 29–48), to a work in its bibliography, to the course slides, or to a primary source checked live.
 - Never invent references, DOIs, URLs, quotes or numbers. Check that a source exists and says what you attribute to it.
+- Cite the course slides by the title of the slide set and the printed slide numbers (list in `docs/sources.md`), never by lesson number.
 - Record every new source in `docs/sources.md` (key, what was checked, access date) and in `background/references.bib` with the same key.
 - If a claim cannot be checked, drop it or mark it `[TO VERIFY]` and say so in the pull request.
 - Label reasoning or computation that is not in the paper as "own analysis", and add a script under `scripts/` for every number you compute.
@@ -21,7 +22,7 @@ Read [CONTRIBUTING.md](CONTRIBUTING.md) first; this file adds what an automated 
 
 ## Slides
 
-- One idea per slide; a sentence-case assertion as title (at most 12 words); at most 12 words of body text, text cards (`WhyPaper`, `ProblemScope`) included; at most 80, in keywords, on table slides (`table: true`); diagram labels and the pseudocode of slide 10 are not counted.
+- One idea per slide; a sentence-case assertion as title (at most 12 words); at most 12 words of body text, text cards (`WhyPaper`, `ProblemScope`) included; at most 80, in keywords, on table slides (`table: true`); diagram labels and the pseudocode of slide 9 are not counted.
 - Sapienza institutional style (`slides/styles/index.css`): Open Sans; black on white; Rosso Sapienza `#822433` for what Privadome adds; gold `#d7a900` and warm grey `#aaa38e`, `#d7d3c7` only as fills under black (threats and gaps; existing system and bars).
 - Text at least 20 px, source lines and footer 14 px. Scope every style to `.slidev-layout` or a `deck-*` class, so nothing leaks into the presenter UI.
 - `python3 scripts/check_contrast.py` must pass for any new colour.

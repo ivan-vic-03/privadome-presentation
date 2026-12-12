@@ -4,13 +4,13 @@ section: 'Results & Limits'
 
 # Privadome shields the querying citizen, with three gaps
 
-<div class="deck-three deck-gaps" style="margin-top: 60px">
+<div class="deck-three deck-gaps" style="margin-top: 110px">
   <div v-click><div class="deck-key"><span class="deck-gap">Leakage</span></div><div class="deck-sub">drone positions exposed</div></div>
   <div v-click><div class="deck-key">Trust</div><div class="deck-sub">semi-honest regulator, TEEs</div></div>
   <div v-click><div class="deck-key">Untested</div><div class="deck-sub">Tor, blur, TOCTOU</div></div>
 </div>
 
-<Cite>Leakage: own analysis of Algorithm 2 (p. 35), scripts/check_leakage.py. Trust model: pp. 32–33. Tor: p. 39. F1–F3: pp. 47–48.</Cite>
+<Cite>Leakage: own analysis of Algorithm 2 (p. 35), scripts/check_leakage.py. Trust model: pp. 32–33. Tor: p. 39. F1–F3: pp. 47–48.<br>TOCTOU: code changed between time of check and time of use.</Cite>
 
 <!--
 - click: citizen receives values for every drone → next slide

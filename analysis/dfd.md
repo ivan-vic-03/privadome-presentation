@@ -1,9 +1,9 @@
 # Data flow diagram of the scenario
 
-Own DFD of the scenario, in the notation of the course (lesson 11, slide 5; lesson 12, slide 8):
+Own DFD of the scenario, in the notation of the course (*Threat Modeling and Secure Design*, slide 5; *Drones*, slide 8):
 rectangle = external entity, rounded box = process, cylinder = data store, arrow = data flow, dashed box = trust boundary.
 It is drawn from the paper's text (§2, §4), not from Figure 1.
-Slides: [4 DFD](../slides/pages/04-dfd.md), [9 solution](../slides/pages/09-solution.md), [17 clincher](../slides/pages/17-clincher.md).
+Slides: [3 DFD](../slides/pages/03-dfd.md), [8 solution](../slides/pages/08-solution.md).
 
 ## Elements
 
@@ -35,7 +35,7 @@ Slides: [4 DFD](../slides/pages/04-dfd.md), [9 solution](../slides/pages/09-solu
 | F9 | P1 → P6: raw frames on `VideoFeed`; only without Privadome (Fig. 5 crosses this arrow out) | inside the drone normal world |
 
 The camera and the applications are separate processes because their privileges differ: on a well-intentioned drone with PD-ROS, the applications no longer receive raw frames, except vetted cases (p. 38).
-Sanitizer-FE, a normal-world application that relays the frames to P5, is left out at this level of detail; slide 12 shows it.
+Sanitizer-FE, a normal-world application that relays the frames to P5, is left out at this level of detail; slide 11 shows it.
 
 ## Trust boundaries
 

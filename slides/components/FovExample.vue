@@ -1,7 +1,7 @@
 <script setup lang="ts">
 /*
- * Worked example (slide 10) of Algorithms 1 and 2 (paper pp. 33-35): top view on the left, pseudocode on
- * the right, with the citizens that reach each line. Circled letter = citizen (filled: stops
+ * Worked example (slide 9) of Algorithms 1 and 2 (paper pp. 33-35): top view on the left, pseudocode on
+ * the right, one box per algorithm, with the citizens that reach each line. Circled letter = citizen (filled: stops
  * at that line; red: flagged); bold D, C = the paper's vectors.
  * Every number comes from scripts/check_geometry.py (illustrative camera d = 6 mm, f = 4 mm):
  *   theta = arctan(6 / 8) = 36.87 deg (half angle)
@@ -20,8 +20,8 @@ const props = withDefaults(defineProps<{ step?: number }>(), { step: 0 })
 const uid = useId()
 const arrows = { '--arrow': `url(#${uid}-k)` }
 
-const K = 0.95 // pixels per metre
-const O = { x: 110, y: 196 } // drone
+const K = 0.9 // pixels per metre
+const O = { x: 104, y: 196 } // drone
 const at = (east: number, north: number) => ({ x: O.x + K * east, y: O.y - K * north })
 const A = at(33.1, 100.1)
 const B = at(0, -89.0)
@@ -51,12 +51,22 @@ const mpc: Line[] = [
   { n: 'M15', code: 'if φ ≤ θ shortlist the drone', reach: 'AB', stop: 'AB' },
 ]
 const PITCH = 29
+// One box per algorithm: black outline for the plain test, red for the one Privadome runs.
+const X = 372
+const W = 506
+const HEAD = 32
+const boxH = (lines: Line[]) => HEAD + lines.length * PITCH + 8
+const TOP1 = 8
+const TOP2 = TOP1 + boxH(plain) + 14
+const rowY = (top: number, i: number) => top + HEAD + 4 + (i + 0.5) * PITCH
 const rows = computed(() => [
-  ...plain.map((l, i) => ({ ...l, y: 52 + i * PITCH, traced: props.step >= (i < 2 ? 2 : 3), now: props.step === (i < 2 ? 2 : 3) })),
-  ...(props.step >= 4 ? mpc.map((l, i) => ({ ...l, y: 278 + i * PITCH, traced: true, now: i === 0 })) : []),
+  // Lines 1-2 appear at step 2, lines 3-6 at step 3, when they are explained.
+  ...plain.map((l, i) => ({ ...l, y: rowY(TOP1, i), at: i < 2 ? 2 : 3 }))
+    .filter(l => props.step >= l.at).map(l => ({ ...l, now: props.step === l.at })),
+  ...(props.step >= 4 ? mpc.map((l, i) => ({ ...l, y: rowY(TOP2, i), now: i === 0 })) : []),
 ])
 const parts = (code: string) => code.split('*').map((text, i) => ({ text, vec: i % 2 === 1 }))
-const traceX = { A: 802, B: 832, C: 862 } as const
+const traceX = { A: 800, B: 830, C: 860 } as const
 </script>
 
 <template>
@@ -115,18 +125,26 @@ const traceX = { A: 802, B: 832, C: 862 } as const
     </g>
 
     <!-- Pseudocode with the citizens that reach each line -->
-    <text class="t strong" x="392" y="22">Algorithm 1: in the clear</text>
-    <text v-if="step >= 4" class="t yes-text" x="392" y="248">Algorithm 2: with MPC</text>
+    <g v-if="step >= 2" class="algo">
+      <rect class="head" :x="X" :y="TOP1" :width="W" :height="HEAD" />
+      <rect class="frame" :x="X" :y="TOP1" :width="W" :height="boxH(plain)" />
+      <text class="t mid strong" :x="X + 12" :y="TOP1 + HEAD / 2">Algorithm 1: in the clear</text>
+      <text class="t mid" :x="X + W - 6" :y="TOP1 + HEAD / 2" text-anchor="end">reached by</text>
+    </g>
+    <g v-if="step >= 4" class="algo mpc">
+      <rect class="head" :x="X" :y="TOP2" :width="W" :height="HEAD" />
+      <rect class="frame" :x="X" :y="TOP2" :width="W" :height="boxH(mpc)" />
+      <text class="t mid strong" :x="X + 12" :y="TOP2 + HEAD / 2">Algorithm 2: with MPC</text>
+      <text class="t mid" :x="X + W - 6" :y="TOP2 + HEAD / 2" text-anchor="end">reached by</text>
+    </g>
     <g v-for="r in rows" :key="r.n">
-      <rect v-if="r.now" class="band" x="386" :y="r.y - PITCH / 2" width="494" :height="PITCH + 0.5" />
-      <text class="t mid" x="392" :y="r.y">{{ r.n }}</text>
-      <text class="t mid" :x="r.n.length > 3 ? 472 : r.n.length > 1 ? 442 : 418" :y="r.y"><tspan v-for="(p, i) in parts(r.code)" :key="i" :class="{ vec: p.vec }">{{ p.text }}</tspan></text>
-      <template v-if="r.traced">
-        <g v-for="c in r.reach" :key="c" :class="['person small', { yes: r.stop?.includes(c) && c === 'A', no: r.stop?.includes(c) && c !== 'A' }]">
-          <circle :cx="traceX[c as 'A' | 'B' | 'C']" :cy="r.y" r="12.5" />
-          <text :x="traceX[c as 'A' | 'B' | 'C']" :y="r.y + 1">{{ c }}</text>
-        </g>
-      </template>
+      <rect v-if="r.now" class="band" :x="X + 4" :y="r.y - PITCH / 2" :width="W - 8" :height="PITCH + 0.5" />
+      <text class="t mid" :x="X + 12" :y="r.y">{{ r.n }}</text>
+      <text class="t mid" :x="X + (r.n.length > 3 ? 92 : r.n.length > 1 ? 62 : 36)" :y="r.y"><tspan v-for="(p, i) in parts(r.code)" :key="i" :class="{ vec: p.vec }">{{ p.text }}</tspan></text>
+      <g v-for="c in r.reach" :key="c" :class="['person small', { yes: r.stop?.includes(c) && c === 'A', no: r.stop?.includes(c) && c !== 'A' }]">
+        <circle :cx="traceX[c as 'A' | 'B' | 'C']" :cy="r.y" r="12.5" />
+        <text :x="traceX[c as 'A' | 'B' | 'C']" :y="r.y + 1">{{ c }}</text>
+      </g>
     </g>
   </svg>
 </template>
@@ -186,6 +204,24 @@ const traceX = { A: 802, B: 832, C: 862 } as const
 }
 .band {
   fill: #d7d3c7;
+}
+.algo .frame {
+  fill: none;
+  stroke: #000000;
+  stroke-width: 2;
+}
+.algo .head {
+  fill: #aaa38e;
+}
+.algo.mpc .frame {
+  stroke: #822433;
+  stroke-width: 3;
+}
+.algo.mpc .head {
+  fill: #822433;
+}
+.algo.mpc .t {
+  fill: #ffffff;
 }
 .person circle {
   fill: #ffffff;
