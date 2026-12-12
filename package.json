@@ -18,7 +18,7 @@
     "check": "python3 scripts/run_checks.py"
   },
   "devDependencies": {
-    "@fontsource/open-sans": "5.3.0",
+    "@fontsource/open-sans": "5.3.1",
     "@slidev/cli": "53.2.1",
     "@slidev/theme-default": "0.25.0",
     "playwright-chromium": "1.65.2"
