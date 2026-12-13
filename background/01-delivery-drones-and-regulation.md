@@ -7,7 +7,7 @@ Slides: [3 scenario and DFD](../slides/pages/03-dfd.md), [7 problem](../slides/p
 - Delivery drones carry cameras for navigation and obstacle avoidance. Their footage can capture people on the ground and private spaces (paper, p. 29).
 - Course view: drones *sense, decide, act, communicate*. They are cyber-physical, mobile and constrained, and "data collector[s]" of "cameras and sensors on people and places" (*Drones*, slides 2 and 6).
 - In the EU, operations are *open*, *specific* or *certified*, by risk (Reg. 2019/947, Art. 3). Traffic management is called U-space (*Drones*, slide 35).
-- EU operators register, also in the open category if the drone has "a sensor able to capture personal data" (Art. 14(5)(a)(ii)). The drone displays the registration number (Art. 14(8)).
+- EU operators register, also in the open category if the drone has "a sensor able to capture personal data", toy drones excepted (Art. 14(5)(a)(ii)). The drone displays the registration number (Art. 14(8)).
 
 **Who learns where a drone is?** Remote identification comes in two forms, and the difference matters for Privadome.
 

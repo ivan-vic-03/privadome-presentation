@@ -7,7 +7,7 @@ Slides: [13 limitations](../slides/pages/13-limitations.md).
 - Tor is a "circuit-based low-latency anonymous communication service" (Dingledine et al. 2004). The client builds a circuit of onion routers "incrementally", negotiating session keys "with each successive hop" (§1).
 - Threat model (§3.1): an adversary who observes *some* fraction of traffic, controls some relays and can delay or modify traffic.
   - "Tor does not protect against" a global passive adversary.
-  - It "does not claim to completely solve end-to-end timing or intersection attacks".
+  - It "does not claim to completely solve end-to-end timing or intersection attacks" (§3, non-goals).
 - Hiding a real query among decoys is weak too: with query history, 93.67% of real trips were identified (SybilQuery, k = 5; Peddinti and Saxena 2011, abstract).
 
 ## 2. How Privadome uses it
@@ -26,7 +26,7 @@ Slides: [13 limitations](../slides/pages/13-limitations.md).
 | Question | Where to find the answer |
 |---|---|
 | Why must queries be anonymous if MPC already hides the location? | p. 39 |
-| What does Tor not protect against? | Dingledine et al. 2004, §3.1 |
+| What does Tor not protect against? | Dingledine et al. 2004, §3 (non-goals) and §3.1 |
 
 ## 5. References
 

@@ -21,7 +21,7 @@ Slides: [10 PD-MPC](../slides/pages/10-pdmpc-mpc.md), [14 leaks](../slides/pages
 - A protocol is secure if whatever an adversary can do in the real execution, it could also do in an ideal world where a trusted party computes the function.
 - Proof: a simulator, given only the corrupt party's input and output, produces a view indistinguishable from the real one.
 
-**Adversaries** (Evans et al., §§2.3.2–2.3.3; *Privacy-Preserving Computation*, slide 23).
+**Adversaries** (Evans et al., §§2.3.2–2.3.3, 7.3; *Privacy-Preserving Computation*, slide 23).
 - *Semi-honest* (honest-but-curious): follows the protocol and tries to learn from what it sees.
 - *Malicious*: may deviate. Even a perfect protocol cannot stop a party from lying about its own input.
 - *Covert*: cheating is caught with some probability.

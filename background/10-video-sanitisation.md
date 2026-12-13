@@ -19,7 +19,7 @@ What counts as sanitised depends on the region, and the paper leaves it open on 
 | | Whole frame (prototype) | Faces only (proposed with TZPC) |
 |---|---|---|
 | Misses | Nothing: no detector is needed | Every face the detector does not find |
-| Cost for the drone | Vision models trained on sharp images lose accuracy on blurred ones, up to 69 points (Dimiccoli et al. 2017, Table 4) | Object recognition accuracy "drops only slightly (≤ 1.0%)" (Yang et al. 2022) |
+| Cost for the drone | Vision models trained on sharp images lose accuracy on strongly blurred ones, for example from 85% to 16% with a Gaussian blur (Dimiccoli et al. 2017, Table 4) | Object recognition accuracy "drops only slightly (≤ 1.0%)" (Yang et al. 2022) |
 
 In both cases the privacy is not guaranteed:
 - face obfuscation "does not provide any formal guarantee of privacy": identity may still be inferred, presumably from "cues outside faces such as height and clothing" (Yang et al. 2022);

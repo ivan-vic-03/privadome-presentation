@@ -24,7 +24,7 @@ Paper pages are the printed pages of PoPETs 2024(2). The last column points to t
 | Honest-but-curious | Semi-honest: follows the protocol, tries to learn from what it sees | [04](04-mpc-foundations.md) |
 | LatVicinity, LongVicinity | Citizen's thresholds on latitude and longitude differences, replacing the vicinity radius in MPC (p. 35) | [Haversine](topics/03-haversine-formula.md) |
 | LINDDUN | Privacy threat categories: Linking, Identifying, Non-repudiation, Detecting, Data disclosure, Unawareness and unintervenability, Non-compliance | [03](03-threat-modelling.md) |
-| Manifest | List of the topics an application publishes and subscribes to; in SROS2, the signed `permissions.xml` | [09](09-ros2-and-sros.md) |
+| Manifest | List of the topics an application publishes and subscribes to; in SROS2, `permissions.xml` and its signed copy `permissions.p7s` | [09](09-ros2-and-sros.md) |
 | MOTION | Mixed-protocol MPC framework (N parties, passive security) used by PD-MPC | [MOTION](topics/01-motion.md) |
 | Normal / secure world | The two TrustZone execution worlds; the secure world is isolated from the normal one | [08](08-trustzone-and-attestation.md) |
 | Oblivious `if` statement | A conditional that does the same work whether it is true or false, with dummy statements, so that timing and traffic do not reveal the condition. Too costly with garbled circuits: about 685 MB for n = 1000 (p. 44) | [Garbled circuits](topics/02-emp-toolkit.md) |

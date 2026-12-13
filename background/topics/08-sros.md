@@ -13,7 +13,7 @@ There are two generations, and the paper does not distinguish them: it says "SRO
 | | SROS (ROS 1) | SROS 2 (ROS 2) |
 |---|---|---|
 | Encryption | TLS between nodes | DDS Security |
-| Where the rules are | In the node's X.509 certificate | In a signed file, `permissions.xml` |
+| Where the rules are | In the node's X.509 certificate | In a file, `permissions.xml`, and its signed copy `permissions.p7s` |
 | Control by the operating system | AppArmor profiles | None |
 
 ## 2. How it works

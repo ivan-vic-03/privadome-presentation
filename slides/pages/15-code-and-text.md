@@ -32,7 +32,7 @@ section: 'Results & Limits'
 - MPC programs run; drone code mostly read
 - outputs go to both parties, citizen's mask missing
 - also: citizen can locate every drone
-- drone 50 m away: "far"; 5 km away: "near"
+- drone 70 m away: "far"; 5 km away: "near"
 - manifest echoed back: not stored, not signed
 - text; FAA: regulator needs network Remote ID or UTM
 - paper calls the missed person a false positive (p. 37)

@@ -22,7 +22,7 @@ The last column of each table says how the item was established:
 | # | Where | What the code does | Why it matters | How |
 |---|---|---|---|---|
 | R1 | `privadome/common/privadome.cpp` l. 29, 37–59 | Every input (coordinates, thresholds, identities, masks, cosines) is encoded with 16 fractional bits into `uint32` (MOTION2NX `fixed_point::encode`). | Products double the scale and there is no truncation (`truncate_shared` exists in MOTION2NX but is unused). | read |
-| R2 | same, l. 72–73 | `NearbyLat = (latDiff − latVicinity) × clientMask × regMask`: three encodings multiplied, so scale 2^48 reduced mod 2^32. | The sign is lost: a drone 50 m away counted as far, one 5 km away as near. Right for half of random drones; always 0 with whole-number masks. | run |
+| R2 | same, l. 72–73 | `NearbyLat = (latDiff − latVicinity) × clientMask × regMask`: three encodings multiplied, so scale 2^48 reduced mod 2^32. | The sign is lost: a drone 70 m away counted as far, one 5 km away as near. Right for half of random drones; always 0 with whole-number masks. | run |
 | R3 | same, l. 63–66 | `latDiff = X_r − X_c`: signed, no absolute value. | The vicinity test is one-sided: it accepts any drone to the south-west (see [`paper-errata.md`](paper-errata.md) A2). | run |
 | R4 | same, l. 82–83 | `x_2 = (Y_c − Y_r)·cos + regMaskX`; `y_2 = (X_c − X_r) + regMaskY`. Only the regulatory authority's mask is added. | Algorithm 4 adds one mask from each party (line MFP7, p. 46). | read |
 | R5 | same, l. 89–93 | Outputs use `Out()` with no argument. In MOTION the default owner is `kAll`, so all parties receive every output. | With R4, the authority removes its own mask and gets the citizen's latitude and longitude. Algorithm 2 reveals results "only to citizen" (p. 35); Algorithm 4 reveals X and Y to both, but masked by both (line MFP11). | run |
@@ -42,7 +42,7 @@ The last column of each table says how the item was established:
 | R9 | l. 95, 102–103 | `count = 100` drones; citizen coordinates parsed with `atoi`: whole degrees only (about 111 km). | read |
 | R10 | l. 75–76 | `num = sum(x1+x2, y1+y2)` and `den_2 = sum(x2+x2, y2+y2)`: sums where Algorithm 3 needs products. For n = 1000 the circuit takes 371 MB; with the products, 702 MB, near the paper's 685 MB (p. 35). | run |
 | R11 | l. 78–81 | `nearby`, `num`, `den_1`, `den_2` are revealed to ALICE (the citizen) for every drone; there is no conditional, so the version of Algorithm 3 measured in Figs. 7–8 is not published. | read |
-| R12 | l. 63, 68, 88 | π as 3.14 and radians-to-degrees as 57.324 (180/π = 57.296). | read |
+| R12 | l. 63, 68, 70, 88 | π as 3.14 and radians-to-degrees as 57.324 (180/π = 57.296). | read |
 | R21 | l. 40, 79–88 | One variable each for `numerator`, `denominator_1` and `denominator_2`, overwritten at every drone: the final loop uses the last drone's values for all. The angle is neither printed nor compared with θ. | run |
 
 ## PD-ROS (`PD-ROS/`)

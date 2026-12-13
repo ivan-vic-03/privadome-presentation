@@ -30,7 +30,7 @@ Slides: [7 problem](../../slides/pages/07-problem.md), [11 PD-ROS](../../slides/
 ## 3. Limitations
 
 - **Signatures in TrustZone are slow.** In PROTC a fully authenticated command takes 143 ms instead of 0.34 ms; AliDrone could not sign 5 positions per second with a 2048-bit RSA key. An audit trail should therefore sign many entries at once, or use faster signatures such as ECDSA or Ed25519 (own analysis).
-- Ding et al. need flights with orders from several vendors. With one order per flight nothing is hidden.
+- Ding et al. need flights that visit several vendors, for several orders or as decoy stops. With one order per flight and no decoy stop nothing is hidden (§I, Example 4).
 
 ## 4. Self-check
 
