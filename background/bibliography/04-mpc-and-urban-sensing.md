@@ -39,7 +39,7 @@ Slides: [10 PD-MPC](../../slides/pages/10-pdmpc-mpc.md), [12 results](../../slid
 | **Online dot product ($n$)** | `4nℓ` bits | **`2ℓ` bits (independent of $n$)** | `4nℓ` bits |
 | **Conversions ($N=2$)** | `Y2B` free; `B2Y`/`A2Y`/`A2B`/`B2A`/`Y2A` cost `2` online msgs (online OTs) | **No online OTs; `1` online round** for `B2Y`/`A2Y`/`Y2A`/`B2A` + special `PQ`/`PV`/`PQV`; `Y2B` costs `ℓ` bits / `1` round | Shared Bits / Extended Shared Bits; `Y2B` free, `Y2A` `0` online comm, **`A2Y`/`A2B` heavy BMR/ESB setup** |
 | **Comparison / `LT`** | Boolean/Yao circuit after conversion | **3 online rounds** (`BitExt` via AND2/3/4 depth-3 PPA) | `A2B` + Boolean circuit |
-| **2PC performance** | Biometric A+Y (`n=512, d=4`): `0.19 s` LAN / `3.42 s` WAN, `5.0 MB` (`>20×` less than Y-only, Table VI) | Biometric A+Y: `1.6×` fewer rounds & `2.2×` less online comm than ABY (Table 8); PPML NN inference `716×` LAN / `710.7×` WAN throughput vs. SecureML (Table 3) | **Slower than ABY for $N=2$**: CryptoNets `7×` slower LAN / `2×` WAN (§8.2.3); BMR `25×` slower than Yao GC on SHA-256 WAN (§8.2.2) |
+| **2PC performance** | Biometric A+Y (`n=512, d=4`): `0.19 s` LAN / `3.42 s` WAN, `5.0 MB` (`>20×` less than Y-only, Table VI) | Biometric A+Y: `1.6×` fewer rounds & `2.2×` less online comm than ABY (Table 8); PPML NN inference `716×` LAN / `710.7×` WAN throughput vs. SecureML (Table 3) | **Slower than ABY on two-party CryptoNets**: `7×` LAN / `2×` WAN (§8.2.3), but mixed on biometric matching (Table 7); BMR `25×` slower than Yao GC on SHA-256 WAN (§8.2.2) |
 
 ## 2. How Privadome uses and connects to them
 

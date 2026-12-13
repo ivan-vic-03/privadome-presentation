@@ -86,7 +86,7 @@ MOTION2NX provides a `truncate_shared` routine to perform this shift on secret s
 ### Performance profile in the original paper
 
 For $N = 3$ parties in a full-threshold LAN setting, MOTION achieves `10.4×–17.6×` faster biometric matching than passively secure MP-SPDZ and `190×–586×` faster performance than actively secure SCALE-MAMBA, and sustains 16 AES-128 evaluations per second in WAN using OT-based BMR (`braun2022motion`, §1, §8.2).
-Crucially for Privadome, however, Braun et al. also show that **for $N = 2$ parties**, MOTION's $N$-party generality carries overhead relative to specialized 2PC frameworks: on two-party CryptoNets inference, MOTION is `7×` slower on LAN and `2×` slower on WAN than ABY (`[35]`), and its 2-party BMR is `25×` slower than Yao's garbled circuits on SHA-256 over WAN (`braun2022motion`, §§8.2.2–8.2.3).
+Crucially for Privadome, however, Braun et al. also show that **for $N = 2$ parties**, MOTION's $N$-party generality carries overhead relative to specialized 2PC frameworks: on two-party CryptoNets inference, MOTION is `7×` slower on LAN and `2×` slower on WAN than ABY (`[35]`), and its 2-party BMR is `25×` slower than Yao's garbled circuits on SHA-256 over WAN (`braun2022motion`, §§8.2.2–8.2.3). The gap depends on the workload: for biometric matching (Table 7, MOTION with three parties against ABY with two), ABY is from slightly slower to `1.8×` faster on LAN, and MOTION from `2.0×` faster to `1.4×` slower on WAN (§8.2.1).
 
 ## 3. Role in Privadome
 
