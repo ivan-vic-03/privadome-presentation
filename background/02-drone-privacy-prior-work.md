@@ -8,7 +8,7 @@ This note is the map: one line per work, and why it does not solve the problem. 
 | Work | What it does | Why it is not enough for a bystander and a delivery drone | Read more |
 |---|---|---|---|
 | **Wi-Fly?** (Birnbach et al. 2017) | Detects a drone that approaches a window, from its Wi-Fi signal strength | Sees that a drone is close, not what it films; needs a Wi-Fi link and a sensor in the window | [guide](topics/11-wifly.md) |
-| **Nassi et al.** (2019, 2021) | Flickers a light on the target and looks for the trace in the encrypted video link | Needs a live video link to a pilot, over Wi-Fi | [bibliography 1](bibliography/01-fpv-detection-and-drone-sok.md) |
+| **Nassi et al.** (2019, 2021) | Flickers a light on the target and looks for the trace in the encrypted video link | Needs a live video link to a pilot, over Wi-Fi | [guide](topics/13-nassi-flicker-and-survey.md) |
 | **Privaros** (Beck et al. 2020) | The place a drone enters imposes a policy on its software | Protects places that register a policy, not a person walking by | [guide](topics/09-privaros.md) |
 | **AliDrone** (Liu et al. 2018) | The drone proves that it stayed out of no-fly zones | Says where the drone was not, nothing about the camera | [guide](topics/10-alidrone.md) |
 | **PROTC** (Liu and Srivastava 2017) | Protects the drone's sensors and motors from malicious software | Protects the drone, not the people below it | [bibliography 2](bibliography/02-airspace-tee-and-routing.md) |

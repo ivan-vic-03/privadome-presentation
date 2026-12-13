@@ -18,3 +18,4 @@ A guide is the only full description of its subject in this repository; the othe
 | 10 | [AliDrone](10-alidrone.md) | `[61]` | 41 | Proves where a drone was not |
 | 11 | [Wi-Fly?](11-wifly.md) | `[18]` | 30–31, 41 | Detects a drone near a window |
 | 12 | [GMW](12-gmw-protocol.md) | `[51]` | 34 | The secret-sharing protocol behind PD-MPC |
+| 13 | [Nassi et al.: flicker method and survey](13-nassi-flicker-and-survey.md) | `[67, 69]` | 29–32, 41 | Tells whether a drone films you; why people are not yet protected |

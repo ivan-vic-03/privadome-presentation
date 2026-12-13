@@ -30,7 +30,7 @@ Steps as in Figure 1 (pp. 31–32). Step 3 may run directly or through the regul
 | # | Note | Read it before | Then |
 |---|---|---|---|
 | 1 | [Delivery drones and regulation](01-delivery-drones-and-regulation.md) | scenario slide | |
-| 2 | [Prior work on drone privacy](02-drone-privacy-prior-work.md) | problem slide | [Privaros](topics/09-privaros.md), [AliDrone](topics/10-alidrone.md), [Wi-Fly?](topics/11-wifly.md) |
+| 2 | [Prior work on drone privacy](02-drone-privacy-prior-work.md) | problem slide | [Privaros](topics/09-privaros.md), [AliDrone](topics/10-alidrone.md), [Wi-Fly?](topics/11-wifly.md), [Nassi et al.](topics/13-nassi-flicker-and-survey.md) |
 | 3 | [Threat modelling](03-threat-modelling.md) | DFD, LINDDUN and STRIDE slides | |
 | 4 | [MPC foundations](04-mpc-foundations.md) | PD-MPC slides | [GMW](topics/12-gmw-protocol.md), [garbled circuits](topics/02-emp-toolkit.md) |
 | 5 | [MPC frameworks](05-mpc-frameworks.md) | PD-MPC slides | [MOTION](topics/01-motion.md) |

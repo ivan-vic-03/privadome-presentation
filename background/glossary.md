@@ -18,7 +18,7 @@ Paper pages are the printed pages of PoPETs 2024(2). The last column points to t
 | Enclave (SROS2) | Directory of six security files that gives ROS 2 nodes an identity and permissions | [SROS](topics/08-sros.md) |
 | Equirectangular projection | x = R(λ − λ0) cos φ1, y = Rφ: maps nearby coordinates to a plane | [07](07-field-of-view-geometry.md) |
 | Fixed point, #b | Real x stored as the integer x·2^#b; #b fractional bits | [06](06-fixed-point-in-mpc.md) |
-| FPV | First-person view: the live video link from a drone to its operator | [Bibliography 1](bibliography/01-fpv-detection-and-drone-sok.md) |
+| FPV | First-person view: the live video link from a drone to its operator | [Nassi et al.](topics/13-nassi-flicker-and-survey.md) |
 | Garbled circuit (GC) | Yao's constant-round 2PC: encrypted gate tables, keys by OT | [Garbled circuits](topics/02-emp-toolkit.md) |
 | GMW | Secret-sharing MPC that evaluates gates on shares; rounds grow with depth | [GMW](topics/12-gmw-protocol.md) |
 | Honest-but-curious | Semi-honest: follows the protocol, tries to learn from what it sees | [04](04-mpc-foundations.md) |
