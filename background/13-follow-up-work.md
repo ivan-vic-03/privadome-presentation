@@ -18,7 +18,7 @@ Seven of the nine were read in full. **None extends, implements or measures PD-M
 | **Tariq et al.** (Frontiers in AI 2026) | Review of deep learning for drone security | Says it proposes "to control UAV cameras"; it does not disable cameras |
 | **Ahmad et al.** (Artificial Intelligence Review 2026) | Review of AI for drones | Credits it with differential privacy, which it does not use |
 | **Zadorozhnyi et al.** (Marketing and Management of Innovations 2024) | Cost accounting for autonomous delivery | One sentence of literature review (p. 113) |
-| **Madan et al.** (ITEGAM-JETIA 2026) | Overview of AI flight-path planning | Cites it for AI autonomy, which is not its topic (p. 1012) |
+| **Madan et al.** (ITEGAM-JETIA 2026) | Overview of AI flight-path planning | Cites it for AI capabilities that challenge aviation rules, which is not its topic (p. 1012) |
 | **Dong et al.** (ACM Computing Surveys 2025, `10.1145/3763788`) | What trusted execution can offer to drones | **[TO VERIFY]**: not obtained. The most likely to discuss PD-ROS |
 | **IGI Global chapter** (2026, `10.4018/979-8-3373-5756-0.ch007`) | Drones in manufacturing | **[TO VERIFY]**: not obtained |
 
