@@ -12,6 +12,7 @@ The script exits with 1 only if a result changes from its expected status.
 
 from __future__ import annotations
 
+import math
 import sys
 
 unexpected = 0
@@ -62,6 +63,15 @@ info("Fig. 3 as fixed + per-drone traffic", f"{fixed:.0f} KB + {slope:.2f} KB pe
      f"so {fixed + slope:.0f} KB for one drone (paper: 45.1 KB for one iteration)")
 info("Boolean comparison 104.7 MB / Algorithm 2 6.59 MB", f"{104.7 / 6.59:.1f}x")
 info("Haversine 179.9 KB / coordinate difference 0.239 KB", f"{179.9 / 0.239:.0f}x")
+# Why the law of cosines fails for near points (background/topics/03-haversine-formula.md).
+info("cos(100 m / Earth radius)", f"{math.cos(100 / 6_371_000):.12f}")
+
+# Worked multiplication triple modulo 16 (background/topics/12-gmw-protocol.md).
+x, y, a, b = 3, 5, 7, 2
+c, d, e = a * b, (x - a) % 16, (y - b) % 16
+product = (c + e * x + d * y - d * e) % 16
+info("multiplication triple, 3 * 5 mod 16", f"opened d = {d}, e = {e}; result {product}, expected {x * y % 16}")
+unexpected += product != x * y % 16
 
 # Fig. 6c (p. 39): PD-ROS overheads as printed percentages.
 for label, base, new, stated, diff in (

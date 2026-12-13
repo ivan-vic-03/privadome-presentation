@@ -1,115 +1,57 @@
 # MOTION (`[20]`)
 
-Standalone guide to **MOTION** (*A Framework for Mixed-Protocol Multi-Party Computation*; Braun, Demmler, Schneider, and Tkachenko, ACM TOPS 25(2), Article 8, February 2022; cited by Privadome as `[20]` on pp. 35–36 and 44–47).
-Related repo notes: [`../04-mpc-foundations.md`](../04-mpc-foundations.md), [`../05-mpc-frameworks.md`](../05-mpc-frameworks.md), [`../06-fixed-point-in-mpc.md`](../06-fixed-point-in-mpc.md), [`../bibliography/04-mpc-and-urban-sensing.md`](../bibliography/04-mpc-and-urban-sensing.md).
+Braun, Demmler, Schneider, Tkachenko, *MOTION – A Framework for Mixed-Protocol Multi-Party Computation*, ACM TOPS 25(2), Article 8, 2022.
+Cited by Privadome on pp. 35–36 and 44–47.
+Read first: [MPC foundations](../04-mpc-foundations.md), [GMW](12-gmw-protocol.md).
 Slides: [10 PD-MPC](../../slides/pages/10-pdmpc-mpc.md), [12 results](../../slides/pages/12-results.md), [14 leaks](../../slides/pages/14-leaks.md), [15 code and text](../../slides/pages/15-code-and-text.md).
 
-## 1. Overview and motivation
+## 1. Overview
 
-Secure Multi-Party Computation (MPC) lets $N \ge 2$ mutually distrustful parties evaluate a public function $f(x_1, \dots, x_N)$ on their private inputs so that each party learns only its designated output and nothing else about the other parties' inputs.
-In practice, however, no single MPC protocol is best for every part of a real program.
-Arithmetic secret sharing evaluates integer additions and multiplications cheaply, Boolean secret sharing suits bitwise operations and shallow logical circuits, and garbled circuits (or their multi-party generalization, BMR) evaluate deep non-linear logic such as integer division or comparisons in a constant number of communication rounds.
+MOTION is an open-source C++ framework for secure computation among N ≥ 2 parties.
+It is secure against semi-honest parties, even if all but one collude (§3.4).
 
-Early mixed-protocol frameworks such as ABY (`[35]`) showed that combining protocols inside a single computation yields orders-of-magnitude speedups, but ABY was restricted to two parties ($N = 2$).
-Subsequent frameworks such as ABY3, BLAZE, and ASTRA targeted three- or four-party honest-majority settings, while general $N$-party suites like SCALE-MAMBA or MP-SPDZ incurred heavy overhead in the full-threshold setting or lacked efficient multi-party garbled-circuit conversions.
-MOTION was designed by the ENCRYPTO group (TU Darmstadt, with collaborators at Aarhus University and University of Hamburg) to provide an open-source, modular C++20 framework for **mixed-protocol MPC with an arbitrary number of parties $N \ge 2$** and **full-threshold passive (semi-honest) security**, meaning security holds even when up to $N - 1$ parties collude, provided they follow the protocol specification (`braun2022motion`, §§1, 3.4, 4).
+No single technique is best for a whole program.
+Adding and multiplying is cheap on arithmetic shares; comparing needs the single bits.
+A *mixed-protocol* framework lets one program use several representations and convert between them.
 
 ## 2. How it works
 
-### Security model and split setup/online execution
+**Two phases.** The *setup* phase does not need the inputs: it prepares correlated randomness with oblivious transfer, such as multiplication triples.
+The *online* phase uses it on the real inputs, and is therefore faster.
 
-MOTION operates in the **passive (honest-but-curious)** adversary model with a dishonest majority of up to $t = N - 1$ statically corrupted parties (`braun2022motion`, §3.4).
-Parties execute the prescribed protocol steps honestly, but a colluding subset tries to infer the honest party's private inputs from the protocol transcript.
-To minimize latency once real inputs become available, MOTION splits computation into two phases: an **input-independent setup phase** that precomputes correlated randomness (oblivious transfers, multiplication triples, square pairs, and shared conversion masks) and an **input-dependent online phase** that consumes that randomness to evaluate the circuit on actual inputs.
-MOTION also supports **pipelining**, overlapping setup and online work across independent gates, and uses asynchronous C++ futures/fibers so gates evaluate as soon as their input wires are ready (`braun2022motion`, §4.1).
+**Three representations of a secret value** (§6):
 
-### Engineering architecture and communication serialization
+| Representation | How the value is hidden | Cheap | Expensive |
+|---|---|---|---|
+| Arithmetic GMW | shares that add up to the value modulo 2^ℓ | additions are free; a multiplication takes one round | comparisons are not possible directly |
+| Boolean GMW | XOR shares of every bit | XOR and NOT are free | AND gates: rounds grow with the depth |
+| BMR | a garbled circuit built by all parties together | constant number of online rounds | heavy setup |
 
-A distinguishing engineering choice in MOTION is **full communication serialization** (`braun2022motion`, §4.1.1).
-Earlier MPC libraries assumed exclusive ownership of raw TCP sockets and depended on strict in-order delivery across synchronous rounds.
-In MOTION, every outgoing protocol message is serialized into self-describing packets carrying explicit gate and wire metadata.
-This decouples the cryptographic engine from the network transport: MOTION can run over TCP, QUIC, UDP-based reliable transports, RPC layers, or web services without owning raw sockets, and its `OTProvider` exposes a non-blocking, portable C++ API (avoiding x86-only assembly so that the code compiles cleanly on ARM platforms such as smartphones and embedded boards; `braun2022motion`, §8.1.1).
+**Conversions** (§7). Going from BMR to Boolean shares is free, and entering arithmetic is cheap.
+*Leaving* arithmetic is the expensive direction: each party shares its own share again, bit by bit, and Boolean adder circuits sum them (§§7.5–7.6).
 
-Developers interact with MOTION through layered abstractions (`braun2022motion`, §4.1.3).
-At the high level, `ShareWrapper` and typed secure integer wrappers overload standard C++ operators (`+`, `-`, `*`, `&`, `^`) so ordinary C++ code constructs a circuit graph rather than requiring a bespoke domain-specific language.
-Single Instruction Multiple Data (SIMD) batching packs vectors of independent values into a single gate node, dramatically reducing memory and per-gate scheduling overhead for parallel workloads such as vector math or batched queries.
-At the low level, researchers can directly call oblivious-transfer primitives, insert custom gates, or import hybrid circuits compiled with HyCC.
-
-### The three sharing schemes
-
-MOTION implements three secret-sharing representations and allows a single circuit to mix all three (`braun2022motion`, §6):
-
-```mermaid
-flowchart LR
-  A["Arithmetic GMW (A)\nAdditive shares mod 2^l\nCheap +, -, *, x^2"]
-  B["Boolean GMW (B)\nXOR bit shares\nDepth-dependent AND"]
-  Y["OT-based BMR (Y)\nMulti-party garbled circuits\nConstant online rounds"]
-  Y -- "Y2B: free (local)" --> B
-  Y -- "Y2A: 0 online comm (ESB)" --> A
-  B -- "B2A: 1 online round" --> A
-  B -- "B2Y: optimized wire mask" --> Y
-  A -- "A2Y: 2 online rounds + BMR add" --> Y
-  A -- "A2B: via A2Y + Y2B (or log l rounds)" --> B
-```
-
-1. **Arithmetic GMW ($\langle x \rangle^A$, §6.1).** An $\ell$-bit value $x \in \mathbb{Z}_{2^\ell}$ (for $\ell \in \{8, 16, 32, 64\}$) is split additively across the $N$ parties so that $x \equiv \sum_{i=1}^N \langle x \rangle_i^A \pmod{2^\ell}$.
-   Additions, subtractions, and multiplications by public constants require zero communication.
-   Multiplying two shared values $\langle x \rangle^A$ and $\langle y \rangle^A$ uses a precomputed **Arithmetic Multiplication Triple** (Beaver triple) $(\langle a \rangle^A, \langle b \rangle^A, \langle c \rangle^A)$ with $c = a \cdot b \pmod{2^\ell}$: parties open $d = x - a$ and $e = y - b$ in one online round and locally compute $\langle z \rangle^A = \langle c \rangle^A + e \langle x \rangle^A + d \langle y \rangle^A - d \cdot e$.
-   For squaring ($\langle x \rangle^A \cdot \langle x \rangle^A$), MOTION introduces **Square Pairs** $(\langle a \rangle^A, \langle c \rangle^A)$ with $c = a^2$, cutting both setup OT cost and online communication in half compared to a general multiplication triple (`braun2022motion`, §§5.3, 6.1).
-2. **Boolean GMW ($\langle x \rangle^B$, §6.2).** Each bit is XOR-shared across the $N$ parties ($x = \bigoplus_{i=1}^N \langle x \rangle_i^B$).
-   XOR and NOT gates are free; AND gates consume Boolean multiplication triples generated via correlated OT ($\text{C}^\oplus\text{-OT}$) or precomputed correlated OTs directly (which Braun et al. optimize to require one setup round instead of two; §5.1).
-   Online round complexity grows linearly with the multiplicative (AND) depth of the Boolean circuit.
-3. **OT-based BMR ($\langle x \rangle^Y$, §6.3).** The Beaver–Micali–Rogaway protocol generalizes Yao's garbled circuits to $N$ parties.
-   In the setup phase, all parties jointly garble each Boolean gate using symmetric-key primitives and OT extension so that no coalition of $N - 1$ parties can inspect wire values.
-   In the online phase, once inputs are shared, every party evaluates the garbled circuit **locally with no further interaction**, yielding constant online round complexity at the price of much larger setup communication than GMW.
-
-### Oblivious transfer and conversions between worlds
-
-All correlated randomness in MOTION's setup phase is built on **Oblivious Transfer (OT) extension** (IKNP with ALSZ optimizations for General OT, Random OT, and additive/XOR Correlated OT; §5.1).
-Braun et al. deliberately leave Silent OT (such as Silver `[29]`) as future work (§5.1.4).
-
-Conversions between the three sharing types are central to mixed-protocol performance (`braun2022motion`, §7):
-
-- **Y2B (BMR to Boolean)** is completely free (local) because each BMR wire already carries a public masked bit $\alpha = x \oplus \lambda$ and XOR shares of the mask $\lambda$.
-- **Y2A (BMR to Arithmetic)** achieves **zero online communication** using precomputed *Extended Shared Bits* (ESBs): random pairs $(\langle r \rangle^A, \langle r \rangle^Y)$ allow parties to mask $x$ with $r$ in BMR, reconstruct $t = x - r$ locally, and add $\langle r \rangle^A$ back arithmetically (§7.7).
-- **B2A (Boolean to Arithmetic)** requires one online round via additive masking with ESBs (§7.4).
-- **A2Y and A2B (Arithmetic to BMR/Boolean)** are the heaviest conversions: each party must share its additive share $\langle x \rangle_i^A$ into BMR (or Boolean GMW) and sum all $N$ shares using $N - 1$ Boolean addition circuits (`braun2022motion`, §§7.5–7.6).
-  Converting `A2B` either incurs $O(\log \ell)$ online rounds in a depth-optimized Boolean adder or pays the full BMR setup cost of `A2Y` followed by free `Y2B`.
-
-### Fixed-point arithmetic and MOTION2NX
-
-Core MOTION operates strictly over unsigned integers in $\mathbb{Z}_{2^\ell}$ and has no native IEEE-754 floating-point circuits (`pillai2024privadome`, p. 45).
-To support real-valued numbers, downstream extensions such as **MOTION2NX** add fixed-point helpers (`fixed_point.h`, `motion2nx-src`): a real number $x$ with $b$ fractional bits is encoded as the integer $E_b(x) = \text{lround}(x \cdot 2^b) \pmod{2^\ell}$.
-Multiplying two encoded values yields scale $2^{2b}$, so a truncation (right shift by $b$ bits) is needed to keep the scale invariant and prevent wrap-around overflow in $\mathbb{Z}_{2^\ell}$.
-MOTION2NX provides a `truncate_shared` routine to perform this shift on secret shares inside MPC, though programmers must still balance fractional precision ($b$) against integer headroom ($\ell - b$).
-
-### Performance profile in the original paper
-
-For $N = 3$ parties in a full-threshold LAN setting, MOTION achieves `10.4×–17.6×` faster biometric matching than passively secure MP-SPDZ and `190×–586×` faster performance than actively secure SCALE-MAMBA, and sustains 16 AES-128 evaluations per second in WAN using OT-based BMR (`braun2022motion`, §1, §8.2).
-Crucially for Privadome, however, Braun et al. also show that **for $N = 2$ parties**, MOTION's $N$-party generality carries overhead relative to specialized 2PC frameworks: on two-party CryptoNets inference, MOTION is `7×` slower on LAN and `2×` slower on WAN than ABY (`[35]`), and its 2-party BMR is `25×` slower than Yao's garbled circuits on SHA-256 over WAN (`braun2022motion`, §§8.2.2–8.2.3). The gap depends on the workload: for biometric matching (Table 7, MOTION with three parties against ABY with two), ABY is from slightly slower to `1.8×` faster on LAN, and MOTION from `2.0×` faster to `1.4×` slower on WAN (§8.2.1).
+**Real numbers.** MOTION works on integers only (paper, p. 45). See [fixed point in MPC](../06-fixed-point-in-mpc.md).
 
 ## 3. Role in Privadome
 
-Privadome implements its core two-party protocol **PD-MPC** (Algorithm 2 and its overflow-mitigated split, Algorithm 4) atop **MOTION** using **MOTION2NX's fixed-point encoding** over 32-bit unsigned integers (`pillai2024privadome`, pp. 35–36, 45–47; `privadome2022code`).
-The two parties are the citizen's mobile device (emulated on an NVIDIA Xavier NX because, the authors say, no public MPC framework for Android was available, p. 36; but see `analysis/paper-errata.md`, E9) and the regulatory authority (an Azure cloud server).
+PD-MPC runs on MOTION with 32-bit integers (pp. 35–36, 46). The whole computation stays in arithmetic shares, and this choice explains its shape:
 
-Privadome's choice of MOTION shapes almost every design compromise in PD-MPC:
+1. **No comparison inside MPC.** Testing whether a drone is near would need Boolean shares. With n = 1000 drones, the traffic grows from 6.59 MB to 104.7 MB, 15.9 times as much (p. 36).
+   Algorithm 2 instead multiplies the difference by positive random masks and lets the phone read the sign (p. 35).
+2. **Early termination.** Division, square root and arccos are expensive in MPC. Algorithm 2 stops at the dot product and the squared norms; the phone computes the angle in the clear. One iteration drops from 21.5 MB to 45.1 KB (p. 36).
+3. **No Haversine distance** (p. 35): see [Haversine's formula](03-haversine-formula.md).
+4. **Two phases against overflow** (Appendix A2): see [fixed point in MPC](../06-fixed-point-in-mpc.md).
 
-1. **Pure Arithmetic GMW, no Boolean comparisons.** Because MOTION's `A2B` conversion is expensive, evaluating the vicinity check `LatitudeDiff <= LatVicinity` inside Boolean GMW inflated total mobile data for $n = 1{,}000$ drones from **`6.59 MB` to `104.7 MB`** (a `15.9×` increase; p. 36).
-   To stay entirely inside Arithmetic GMW, Algorithm 2 replaces the Boolean inequality with a masked arithmetic subtraction `(LatDiff - LatVicinity) * c_mask * r_mask`, reveals the masked result to the citizen, and delegates the sign check (`<= 0`) to the phone in the clear (p. 35).
-2. **Early termination for trigonometry.** Because MOTION lacks cheap division, square root, and $\arccos$ circuits, Algorithm 2 terminates early after computing `DotP` and `NormSquare` in Arithmetic GMW and reveals them to the citizen to evaluate $\phi_i = \arccos(\text{DotP}_i / \sqrt{\text{NormSquare}_i})$ locally (pp. 35–36).
-3. **Avoiding Haversine.** Computing a single pair's Haversine distance in MOTION required `284` gates and `179.9 KB`, whereas the equirectangular coordinate-difference check uses `6` gates and `0.239 KB` (p. 35).
-4. **Two-phase re-encoding for 32-bit overflow.** Because Privadome uses 32-bit MOTION integers ($\ell = 32$) to keep traffic down, chaining multiplications overflows fixed-point headroom (Fig. 9, p. 46).
-   Appendix A2 (Algorithm 4, pp. 46–47) splits PD-MPC into two runs: Phase 1 computes masked equirectangular coordinates `X_i + x_alpha_i + x_beta_i` and reveals them to **both** parties so they can decode and re-encode with a smaller `#b` before Phase 2 computes `DotP` and `NormSquare`.
-5. **Published artifact (`PD-MPC/GMW-MOTION/`, own analysis).** Three MOTION details break the prototype: `Out()` without an owner sends every output to both parties (R5); no call to `truncate_shared` after the fixed-point products (R1, R2); masks with the wrong scale (R16). So each party can compute the other's positions. Measured traffic: R20. Details in [`analysis/artifact-review.md`](../../analysis/artifact-review.md).
+Points 1 and 2 save traffic, but reveal intermediate values to the citizen: this is the leak of slide 14 ([hypotheses](../../analysis/hypotheses.md) H1, H2).
 
-## 4. Limitations and nuances
+In the published code, outputs go to both parties and the masks have the wrong scale, so each party can compute the other's position ([artifact review](../../analysis/artifact-review.md) R4, R5, R16).
 
-- **Semi-honest security only.** MOTION defends solely against passive adversaries (`braun2022motion`, §3.4). A malicious regulatory authority or malicious citizen can deviate arbitrarily from PD-MPC or feed false coordinates without being detected.
-- **A generic framework for a two-party problem (own analysis).** PD-MPC has two parties, MOTION any number. Comparison with ABY and ABY2.0, written also by two Privadome co-authors: [bibliography note 4](../bibliography/04-mpc-and-urban-sensing.md), §1C and §2.
-- **OT setup and Silver (`[29]`).** MOTION uses IKNP-style OT extension, not silent OT (`braun2022motion`, §5.1.4). The `1300×` saving hoped for on p. 40 concerns the OT step only ([bibliography note 4](../bibliography/04-mpc-and-urban-sensing.md), §2).
-- **Bibliographic erratum (B1).** Privadome's reference `[20]` (p. 42) cites MOTION as `ACM Transactions on Privacy and Security, 8:8:1–8:35, May 2022`. The actual citation is **Volume 25, Issue 2, Article 8, pp. 8:1–8:35, February 2022**, DOI `10.1145/3490390` (`analysis/paper-errata.md`, B1).
+## 4. Limitations
+
+- A malicious party can deviate, or feed false coordinates, without being detected.
+- MOTION is generic for N parties, while PD-MPC has two: see the [comparison of frameworks](../05-mpc-frameworks.md).
+- Its oblivious transfer is of the older, interactive kind; silent OT is discussed but not used (§5.1.4). What it would save: [Silver](../bibliography/04-mpc-and-urban-sensing.md), §1.
 
 ## 5. References
 
-`braun2022motion`, `motion-src`, `motion2nx-src`, `demmler2015aby`, `patra2021aby2`, `couteau2021silver`, `evans2018pragmatic`, `pillai2024privadome`, `privadome2022code`.
+`braun2022motion`, `motion-src`, `pillai2024privadome`, `privadome2022code`.

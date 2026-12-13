@@ -27,8 +27,7 @@ Slides: [3 scenario and DFD](../slides/pages/03-dfd.md), [15 code and text](../s
 
 ## 3. Limitations and open points
 
-- The paper claims that GDPR obliges data gatherers to protect only "registered end-users" (p. 30). Art. 4(1) covers any identifiable person, including bystanders on video (EDPB §2.3).
-- The CCPA is misnamed, and the DPDP Bill had become an Act ([`analysis/paper-errata.md`](../analysis/paper-errata.md) E2–E4).
+- The paper says that GDPR protects only "registered end-users" (p. 30). It does not: a bystander on video is covered too ([errata](../analysis/paper-errata.md) E2; names of the other two laws: E3, E4).
 - Privadome gives *evidence* for accountability (Art. 5(2)). It does not replace a DPIA (Art. 35) or a legal basis for filming.
 - The regulator's live location log is itself personal data when drones can be linked to delivery customers (Ding et al. 2022). The paper does not discuss this.
 

@@ -1,26 +1,20 @@
-# Standalone topic guides
+# Topic guides
 
-Complete, narrative guides explaining twelve core technologies, protocols, algorithms, standards, and prior systems referenced in *Privadome: Delivery Drones and Citizen Privacy* (Pillai et al., PoPETs 2024(2), pp. 29–48).
-Each file treats one topic from first principles, says how Privadome uses it, and records its limits. It is the only full description of that topic in the repository: the [short notes](../README.md) summarise it, the [bibliography notes](../bibliography/README.md) compare it with other papers, and faults of the published code are in [`analysis/artifact-review.md`](../../analysis/artifact-review.md).
+One guide for each technology or system that the paper builds on.
+Each has the same five parts: overview, how it works, role in Privadome, limitations, references.
+A guide is the only full description of its subject in this repository; the other notes link to it.
 
-## Index
-
-| # | Topic | Privadome ref(s) | Paper pages | Primary focus |
+| # | Topic | Privadome ref | Paper pages | In one line |
 |---|---|---|---|---|
-| 1 | [MOTION](01-motion.md) | `[20]` | pp. 35–36, 44–47 | Full-threshold mixed-protocol MPC framework (`A`/`B`/`Y` sharings, serialization, MOTION2NX fixed point, why PD-MPC stays in Arithmetic GMW) |
-| 2 | [EMP-toolkit](02-emp-toolkit.md) | `[95]` | pp. 35, 44–45 | Yao garbled-circuit 2PC backend (`emp-sh2pc`, Half-Gates, streaming, lack of oblivious `if`, Algorithm 3 baseline & traffic side channel) |
-| 3 | [Haversine's formula](03-haversine-formula.md) | `[87]` *(not `[51]`)* | p. 35 | Great-circle spherical distance avoiding short-distance cancellation, comparison with Vincenty `[94]` & equirectangular `Vectorize`, why PD-MPC drops it |
-| 4 | [Trusty TEE](04-trusty-tee.md) | `[52]` (with `[58]`) | pp. 38–39 | AOSP Little-Kernel TrustZone OS on NVIDIA Jetson Xavier NX (EL3 ATF, TIPC, `hwkey-agent`, PD-ROS sanitizer/logger design vs. artifact) |
-| 5 | [ARM TrustZone Protection Controller (TZPC)](05-arm-tzpc.md) | `[11]` (with `[10, 59]`) | p. 48 | PrimeCell BP147 (`TZPCDECPROT`, `TZPCR0SIZE`), AMBA AXI/APB `NS` enforcement, how hardware camera isolation eliminates factors F1 and F2 |
-| 6 | [Data Distribution Service (DDS)](06-data-distribution-service.md) | `[33, 56]` | p. 38 | OMG DDS 1.4 DCPS model, RTPS decentralized discovery, RxO QoS policies, and DDS Security 1.1 SPI plugins underlying ROS 2 |
-| 7 | [ROS 2](07-ros2.md) | `[83]` | pp. 30, 38–40 | Layered robotics middleware (`rclcpp`/`rcl`/`rmw`/DDS), computation graph, composable shared-library nodes (`libimagetools.so`), PD-ROS pipeline |
-| 8 | [SROS and SROS2](08-sros.md) | `[9, 97, 98, 99]` | pp. 38–39, 47–48 | Evolution from SROS1 (TLS/AppArmor) and ComArmor/Keymint to SROS2 DDS-Security enclaves, erratum E6 (no code binding), and factor F2 |
-| 9 | [Privaros](09-privaros.md) | `[16]` | pp. 39, 41, 48 | IISc predecessor enforcing host-airspace privacy policies via a `1,651`-SLOC AppArmor LSM, binary hashes, and Normal-world `BlurFilter` |
-| 10 | [AliDrone](10-alidrone.md) | `[61]` | p. 41 | OP-TEE Proof-of-Alibi for circular No-Fly Zones via $100\text{ mph}$ reachability ellipses, adaptive sampling, Auditor model, and p. 41 misstatements |
-| 11 | [Wi-Fly?](11-wifly.md) | `[18]` | pp. 30–31, 41 | Window-mounted Raspberry Pi Wi-Fi RSS dual-window detector (Approach/Surveillance/Escape, `< 5 m` proximity) and p. 30/41 citation imprecisions |
-| 12 | [GMW protocol](12-gmw-protocol.md) | `[51]` | p. 34 | Foundational secret-sharing MPC protocol (STOC 1987 completeness theorem, passive-to-malicious GMW compiler, modern Boolean/Arithmetic GMW with Beaver triples) |
-
-## Citation notes
-
-- Haversine's formula is `[87]`, not `[51]`, which is GMW. ARM's name for TZPC is *Protection* Controller ([errata](../../analysis/paper-errata.md) B6).
-- **Source register.** Every bibliography key in `## 5. References` is registered in [`../../docs/sources.md`](../../docs/sources.md) and [`../references.bib`](../references.bib) and verified by [`../../scripts/check_refs.py`](../../scripts/check_refs.py).
+| 1 | [MOTION](01-motion.md) | `[20]` | 35–36, 44–47 | The framework that runs PD-MPC |
+| 2 | [Garbled circuits and EMP](02-emp-toolkit.md) | `[95]` | 35, 44–45 | The alternative to secret sharing, and why it leaks or costs too much |
+| 3 | [Haversine's formula](03-haversine-formula.md) | `[87]` | 35 | The exact distance that PD-MPC avoids |
+| 4 | [Trusty](04-trusty-tee.md) | `[52]` | 38–39 | The operating system of the secure world |
+| 5 | [TZPC](05-arm-tzpc.md) | `[11]` | 48 | Hardware that can give the camera to the secure world |
+| 6 | [DDS](06-data-distribution-service.md) | `[33, 56]` | 38 | The standard that carries ROS 2 messages |
+| 7 | [ROS 2](07-ros2.md) | `[83]` | 30, 38–40 | The software platform of the drone |
+| 8 | [SROS and SROS 2](08-sros.md) | `[97–99]` | 38–39, 47–48 | Who may use which topic |
+| 9 | [Privaros](09-privaros.md) | `[16]` | 39, 41, 47–48 | Protects a place; the closest earlier work |
+| 10 | [AliDrone](10-alidrone.md) | `[61]` | 41 | Proves where a drone was not |
+| 11 | [Wi-Fly?](11-wifly.md) | `[18]` | 30–31, 41 | Detects a drone near a window |
+| 12 | [GMW](12-gmw-protocol.md) | `[51]` | 34 | The secret-sharing protocol behind PD-MPC |
