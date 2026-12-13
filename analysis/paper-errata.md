@@ -30,7 +30,7 @@ Recomputed by [`scripts/check_numbers.py`](../scripts/check_numbers.py) and [`sc
 |---|---|---|
 | N1 | "The lone false positive" (p. 37): a person inside the field of view classified as outside | A false negative. |
 | N2 | 76 mAh per hour is "1.2% … of a standard 6000mAh … battery" (p. 37) | 1.27%. |
-| N3 | CPU+GPU rail power +101.8% (Fig. 6c, p. 39) | (1502.87 − 744.22)/744.22 = +101.9%. The other four percentages match. |
+| N3 | CPU+GPU rail power +101.8% (Fig. 6c, p. 39) | (1502.87 − 744.22)/744.22 = +101.9%. The other four match within 0.01 points. |
 | N4 | GC circuits "10-100× larger" (pp. 35, 44); example 685 MB vs 6.5 MB | 105×, above the stated range. |
 | N5 | Secret-shared circuit for n = 1000 "about 6.5MB" (p. 35) and "about 7MB" (p. 44) | Same quantity, two values. |
 | N6 | "under two drone flights per hour over a fixed 100m2 area" (p. 34), from 16,667 flights per hour over ~100 km² | 1.67 per hour over (100 m)²; 0.017 over 100 m². The statement holds either way, but it is tight only for (100 m)². |

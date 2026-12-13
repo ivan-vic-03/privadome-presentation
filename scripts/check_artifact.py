@@ -52,7 +52,7 @@ ONE, RING = 1 << 16, 1 << 32                       # fixed-point unit, ring size
 METRES = 111_000                                   # per degree of latitude (paper p. 35)
 MAX_MASK = 32
 
-# Inputs of the recorded run (scripts/artifact/motion.sh): invented coordinates, drones 1.5 km, 50 m and 5 km away.
+# Inputs of the recorded run (scripts/artifact/motion.sh): invented coordinates, drones 2.2 km, 70 m and 5 km away.
 CITIZEN, VICINITY = (12.9716, 77.5946), 0.001
 DRONES = [(12.9850, 77.6100), (12.9711, 77.5942), (12.9266, 77.5946)]
 CITIZEN_MASKS = [2.5, 1.5, 3.25]                   # used for both coordinates
@@ -146,7 +146,9 @@ def check_phase1() -> None:
 
     print("Vicinity test (R2, R3)")
     near = [signed(o[0]) <= 0 and signed(o[1]) <= 0 for o in outs]
-    report(near == [False, False, True], "recorded run: the drone 50 m away counts as far, the one 5 km away as near")
+    away = [METRES * math.hypot(d[0] - CITIZEN[0], (d[1] - CITIZEN[1]) * math.cos(math.radians(CITIZEN[0]))) for d in DRONES]
+    print("  distances in the recorded run: " + ", ".join(f"{a:.0f} m" for a in away))
+    report(near == [False, False, True], "recorded run: the drone 70 m away counts as far, the one 5 km away as near")
     right = total = 0
     zeros = set()
     for _ in range(20000):

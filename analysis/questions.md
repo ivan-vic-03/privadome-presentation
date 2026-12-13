@@ -85,7 +85,7 @@ Measured values behind slide 12 (Figs. 3–4, pp. 36–37; Fig. 6c, p. 39; launc
 - We ran the MPC programs with MOTION as of April 2022. The ROS nodes, Trusty and the kernel patch need the board: those parts were read, not run.
 - The regulator recovers the citizen's coordinates: outputs go to both parties by default, and phase 1 adds only the regulator's mask (R4–R5). Algorithm 4 adds a mask from each party before revealing X and Y to both (p. 46).
 - The citizen recovers every drone's position: one mask is 65,536 times too small and both masks are used twice (R16).
-- The nearness test loses its sign in 32 bits: a drone 50 m away counted as far, one 5 km away as near (R2).
+- The nearness test loses its sign in 32 bits: a drone 70 m away counted as far, one 5 km away as near (R2).
 - No audit trail is stored, time-stamped or signed (R23). The "blur" does not average (R24).
 - These are faults of the published prototype. They do not show that the design is wrong, and the authors may have used other code for their measurements.
 
