@@ -72,7 +72,7 @@ Because Privadome and Privaros share the same IISc research group, **Privadome i
 Paradoxically, however, in its non-TZPC prototype (Xavier NX), PD-ROS **left behind Privaros's strongest Normal-world defense**—the OS-level AppArmor LSM and binary-hash enforcement—relying instead on SROS2 manifests alone.
 Privadome itself acknowledges this on p. 39 and Appendix A3 p. 48, explicitly citing Privaros `[16]` both to illustrate factor **F2** (ROS apps bypassing SROS via raw system calls) and as the prior OS-level mechanism required to close that gap whenever hardware TZPC is absent.
 
-## 4. Limitations, nuances, and exam takeaways
+## 4. Limitations and nuances
 
 - **Cannot protect pedestrians or passers-by.** Privaros requires a host property to own a defined airspace polygon and register policies with a regulatory portal. An individual walking along a public street has no host airspace to register and cannot learn whether a passing delivery drone filmed them (`pillai2024privadome`, p. 41).
 - **Normal-world kernel and declassifier remain in the TCB.** Because `BlurFilter` runs in Normal-world Linux and Privaros only performs boot-time attestation, a runtime Linux kernel zero-day can disable the LSM and bypass blurring entirely (`beck2020privaros`, §3.4).

@@ -66,7 +66,7 @@ To secure distributed publish–subscribe without breaking peer-to-peer multicas
 
 ## 3. Role in Privadome
 
-Privadome cites OMG DDS `[33, 56]` in **§4.1 (p. 38)** when introducing **ROS 2** as the software middleware running on commercial delivery drones: *"ROS2 uses the Data Distribution Service (DDS) [33, 56] for inter-process communication."*
+Privadome cites OMG DDS `[33, 56]` in **§4.1 (p. 38)** when introducing **ROS 2** as the software middleware running on commercial delivery drones: *"ROS2 uses the Data Distribution Service [33, 56] to match pairs of applications that have such a publish/subscribe relationship."*
 
 DDS sits immediately underneath Privadome's **PD-ROS** architecture in three crucial ways:
 
@@ -74,7 +74,7 @@ DDS sits immediately underneath Privadome's **PD-ROS** architecture in three cru
 2. **Enforcement engine behind SROS2 manifests.** When Privadome states that PD-ROS relies on SROS application manifests to prevent any application other than `Sanitizer-FE` from subscribing to `VideoFeed` (pp. 37–38), the component that actually checks certificates, validates signed `permissions.xml` / `governance.xml` files, encrypts payloads, and rejects unauthorized subscriptions is the **DDS Security 1.1 Access Control, Authentication, and Cryptographic plugins** inside the ROS 2 DDS vendor layer!
 3. **Shared-memory and socket reality.** Because DDS implementations run inside each ROS 2 application's userspace process and communicate over OS sockets or shared memory, DDS Security enforces *topic-level cryptographic access control*, **not** OS-level process sandboxing.
 
-## 4. Limitations, nuances, and exam takeaways
+## 4. Limitations and nuances
 
 - **Middleware boundary vs. OS boundary (Privadome factor F2).** DDS Security only governs traffic that passes through the DDS layer. A malicious drone application can ignore DDS entirely and communicate with a colluding process via raw Linux sockets, UNIX domain sockets, pipes, files, or shared memory—precisely Privadome's residual risk **F2** (p. 39, Appendix A3 p. 48) and the central critique of Privaros `[16]`.
 - **Identity is bound to a DDS Participant / enclave certificate, not an executable binary.** DDS Security's Authentication and Access Control plugins verify the X.509 certificate (`subject_name`) presented by a `DomainParticipant` (e.g., `CN=/image_tools/dummy` in `privadome2022code`), not a cryptographic hash of the running binary. This explains Privadome erratum **E6** (`analysis/paper-errata.md`): SROS/DDS cannot by itself verify that an application's executable code was not modified; code integrity must come from OS/TEE attestation.

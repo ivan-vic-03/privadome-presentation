@@ -82,7 +82,7 @@ If a drone SoC *does* provide TZPC (and matching Secure-world memory/DMA isolati
 | **F2: SROS bypass** (raw sockets, shared memory, files) | **Applies** — needs OS-level MAC such as Privaros `[16]` / AppArmor `[9]` | **Eliminated** — Normal-world apps have no raw feed to siphon via OS bypasses |
 | **F3: Sanitizer effectiveness & covert channels** | **Applies** — sanitizer is in the TCB and must catch all sensitive objects / header covert bits | **Still applies** — even with TZPC, a buggy sanitizer or a covert-channel bit in sanitized output breaks privacy |
 
-## 4. Limitations, nuances, and exam takeaways
+## 4. Limitations and nuances
 
 - **Naming nuance in Privadome p. 48 (own analysis).** Privadome refers to `[11]` as the *"TrustZone **Peripheral** Controller (TZPC)"*, whereas ARM's BP147 specification `[11]` and whitepaper `[10]` consistently call it the *"TrustZone **Protection** Controller (TZPC)"*. Understanding the official name clarifies why it controls both APB peripherals (`TZPCDECPROT`) and SRAM partitioning (`TZPCR0SIZE`).
 - **TCB expansion risk when moving cameras and navigators into the Secure world (own analysis).** Assigning the camera exclusively to the Secure world forces full camera/CSI/ISP drivers—and, as p. 48 suggests, even sharp-video navigation modules—inside the TEE. Complex multimedia drivers and vision stacks are large, bug-prone C/C++ codebases that significantly bloat the Secure-world TCB (directly contradicting Trusty's minimal-TCB principle and exposing the Secure world to memory-corruption exploits; `cerdeira2020sok`).

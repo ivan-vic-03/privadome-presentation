@@ -58,7 +58,7 @@ Because Trusty runs concurrently with Linux on the same CPU cores and isolates T
 
 ### Comparison with OP-TEE
 
-Both **Trusty** (used in Privadome's main prototype) and **OP-TEE** (used in AliDrone `[61]`, PROTC `[60]`, and Privadome's unpublished `optee/` folder) are open-source TrustZone TEE OSes.
+Both **Trusty** (used in Privadome's main prototype) and **OP-TEE** (used in AliDrone `[61]`, PROTC `[60]`, and the `optee/` folder of Privadome's published code, which the paper does not mention) are open-source TrustZone TEE OSes.
 Trusty uses a Little Kernel core with socket-like TIPC ports and is NVIDIA's default TEE in L4T for Jetson Xavier NX (L4T 32.x), whereas OP-TEE follows the GlobalPlatform TEE Client/Internal Core APIs and is common on Raspberry Pi and NXP i.MX boards (later NVIDIA JetPack releases also transitioned toward OP-TEE).
 
 ## 3. Role in Privadome
@@ -83,10 +83,10 @@ Own reading and partial execution of `PrivaDome-master/PD-ROS/Trusty/` and `dumm
 - **Broken kernel-side binary hashing (R26–R27) and fail-open behavior (R29).** The companion Linux kernel patch (`0001-binary-file-attestation-implemneted.patch`) advances the file read pointer twice per 512-byte chunk (skipping every other block; R26) and never wires up its `start_attestation` syscall (R27). If `tipc_connect` fails, `dummy_node.cpp` publishes the **raw unsanitized frame** unchanged (R29).
 - **Frame rate nuance (R30).** `250` frames in `16.643 s` corresponds to `15 fps` rather than the `30 fps` stated in the paper, so the `+0.26%` wall-clock figure reflects camera pacing rather than raw per-frame TEE latency.
 
-## 4. Limitations, nuances, and exam takeaways
+## 4. Limitations and nuances
 
 - **TCB bloat inside the Secure world.** Putting image-processing code (and potentially neural-network face detectors) inside Trusty directly expands the Trusted Computing Base (`android-trusty`). Privadome's own buffer-overflow bug in `rng_srv.c` (R25) illustrates the concrete danger: a single unchecked bounds bug in a Trusty TA compromises the Secure-world sanitizer itself.
-- **Known TrustZone vulnerabilities.** Privadome explicitly acknowledges (p. 37, footnote 1, citing Cerdeira et al. `[23]`) that ARM TrustZone implementations suffer from known architectural and implementation vulnerabilities (and cites voltage-fault attacks such as VoltJockey `[78]`), stating that its use of TrustZone/Trusty is *"merely illustrative"* and portable to any TEE offering similar guarantees.
+- **Known TrustZone vulnerabilities.** Privadome explicitly acknowledges (p. 37, footnote 3, citing Cerdeira et al. `[23]`) that ARM TrustZone implementations suffer from known architectural and implementation vulnerabilities (and cites voltage-fault attacks such as VoltJockey `[78]`), stating that its use of TrustZone/Trusty is *"merely illustrative"* and portable to any TEE offering similar guarantees.
 - **TIPC chunking overhead.** Because TIPC IPC messages are bounded in size (2 KB in the repurposed `rng_srv.c` struct), streaming full video frames across world switches incurs heavy CPU and power overhead (`+70.34%` CPU, `+101.9%` CPU+GPU rail power) compared to DMA-backed shared memory or hardware peripheral isolation via TZPC.
 - **No Normal-world kernel hardening.** Trusty isolates the Secure world, but without TZPC the Normal-world Linux kernel still handles raw camera frames and enforces SROS. Preventing zero-day kernel exploits requires separate mechanisms such as TZ-RKP (`[14]`) or SPROBES (`[50]`), which Privadome leaves out of scope (p. 39; see `background/bibliography/05-trustzone-kernel-hardening.md`).
 - **Q&A takeaway.** If asked *what Trusty TEE does in Privadome*, explain that Trusty is AOSP's Little-Kernel-based TrustZone OS running on the drone's Jetson Xavier NX (under ARM Trusted Firmware EL3), communicating with Normal-world ROS 2 over TIPC to run the trusted sanitizer and (in the paper's design) store/sign the compliance audit trail—while noting transparently that the published artifact implements the TIPC redirection path but lacks the stored/signed audit trail and exposes TCB-bloat risks.

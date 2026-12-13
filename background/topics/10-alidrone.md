@@ -76,7 +76,7 @@ Direct verification against `liu2018alidrone` (`docs/local/paper-references/61-a
 1. **NFZs to a trusted Auditor, not "drone lanes" to host airspaces.** AliDrone proves **non-entrance into circular No-Fly Zones (NFZs)** and submits encrypted PoAs to a **trusted third-party Auditor (e.g., FAA)** (`liu2018alidrone`, §§III–IV)—it does *not* enforce "drone lanes" (that is Privaros's `UseDroneLanes` policy `[16]`) and does *not* hand flight-path proofs directly to host airspaces (doing so would reveal operator routes to property owners).
 2. **Normal-world storage, not TEE secure storage.** AliDrone's TEE only **reads and signs** GPS tuples. The untrusted Normal-world `Adapter` encrypts each PoA and stores it in **normal local storage** (`liu2018alidrone`, §IV-C2, Fig. 4). Caching traces in secure memory is mentioned strictly as unimplemented future work in §VII-A1b (p. 849).
 
-## 4. Limitations, nuances, and exam takeaways
+## 4. Limitations and nuances
 
 - **Physical GPS spoofing and UART tampering.** AliDrone explicitly excludes RF GPS spoofing (§III-B, §VII) and acknowledges (p. 847) that a dishonest drone owner with physical access could unplug the external GPIO GPS module and attach a fake UART signal generator feeding forged `$GPRMC` strings straight into the Secure world.
 - **No camera or sensor privacy inside permitted airspace.** AliDrone only proves *where the drone was not*. It provides zero visibility into whether a drone legally flying outside an NFZ (or delivering next door) recorded bystanders with its camera or sanitized the video.

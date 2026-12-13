@@ -46,7 +46,7 @@ In ROS 2, SROS2 delegates cryptographic enforcement to the underlying **OMG DDS 
 
 **Critical operational default (`ros2-security-docs`).** Security in ROS 2 is **off by default**.
 Activating it requires setting `ROS_SECURITY_KEYSTORE`, `ROS_SECURITY_ENABLE=true`, and—crucially—**`ROS_SECURITY_STRATEGY=Enforce`**.
-If `ROS_SECURITY_STRATEGY` is left at `Permissive` (the default), a node that fails to find valid enclave artifacts silently falls back to running **without security**!
+If `ROS_SECURITY_STRATEGY` is left at `Permissive` (the default), a node that fails to find valid enclave artifacts silently falls back to running **without security**.
 
 ## 3. Role in Privadome
 
@@ -60,10 +60,10 @@ In **PD-ROS** (§4.1–§4.2, `pillai2024privadome`, pp. 37–39), SROS2 is the 
 
 Own verification against `white2016sros`, `white2018ppac`, `ros2-security-docs`, and `privadome2022code` highlights two major points:
 
-- **Paper erratum E6 (code binding claim, p. 38).** Privadome writes that SROS binds *"the application's code and this manifest … via an X.509 certificate"* and can *"detect the launch of any applications whose code or manifest have been modified."* Neither SROS1 (`white2016sros`), ComArmor/Keymint (`white2018ppac`), nor SROS2 (`ros2-security-docs`) binds an X.509 certificate to an application's **binary executable code**! SROS2 certificates bind `<subject_name>` to a **node/enclave namespace URI** (such as `CN=/image_tools/dummy`), and the patched `ros2 run` only sends `permissions.xml` without any binary hash (R13). Consequently, **code integrity in PD-ROS cannot come from SROS**—it must rely entirely on OS load-time integrity measurement (e.g., IMA `[85]`) and TEE attestation (p. 39, step 2; `analysis/paper-errata.md` E6).
+- **Paper erratum E6 (code binding claim, p. 38).** Privadome writes that SROS binds *"the application's code and this manifest … via an X.509 certificate"* and can *"detect and prevent the launch of any applications whose code or manifest have been modified."* Neither SROS1 (`white2016sros`), ComArmor/Keymint (`white2018ppac`), nor SROS2 (`ros2-security-docs`) binds an X.509 certificate to an application's **binary executable code**. SROS2 certificates bind `<subject_name>` to a **node/enclave namespace URI** (such as `CN=/image_tools/dummy`), and the patched `ros2 run` only sends `permissions.xml` without any binary hash (R13). Consequently, **code integrity in PD-ROS cannot come from SROS**—it must rely entirely on OS load-time integrity measurement (e.g., IMA `[85]`) and TEE attestation (p. 39, step 2; `analysis/paper-errata.md` E6).
 - **Over-permissive demo keystore in the artifact (R14).** In `PrivaDome-master/PD-ROS/sros2_demo/demo_keystore/enclaves/image_tools/{cam2image,dummy,showimage}/permissions.xml`, all three enclaves contain wildcard rules allowing publish and subscribe on **`rt/*`** (every ROS 2 topic in domain 0) rather than locking `VideoFeed` exclusively to `dummy` (`Sanitizer-FE`). While `governance.xml` correctly enforces encryption and authentication (`allow_unauthenticated_participants=false`), the demo `permissions.xml` files do not actually enforce Privadome's topic isolation property.
 
-## 4. Limitations, nuances, and exam takeaways
+## 4. Limitations and nuances
 
 Four structural limitations of SROS/SROS2—documented directly by Privadome's own research group in **Privaros (`[16]`, §3.2, pp. 5–6)**—govern how much security SROS2 can offer on a drone:
 

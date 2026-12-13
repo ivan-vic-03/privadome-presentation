@@ -12,7 +12,7 @@ Prior work falls into three groups.
   - The SoK of Nassi et al. (2021) notes that the flicker method "is currently only effective for Wi-Fi FPV drones". Fully autonomous drones need methods "not based on utilizing the FPV channel" (PDF pp. 13, 15).
 - **Enforcing policy on drones**:
   - Privaros applies mandatory access control on ROS to enforce host airspaces' privacy policies on delivery drones (Beck et al. 2020; same group as Privadome).
-  - AliDrone stores signed GPS readings in a secure enclave as a proof of alibi for no-fly zones (Liu et al. 2018).
+  - AliDrone signs GPS readings in the secure world, as a proof of alibi that the drone stayed out of no-fly zones (Liu et al. 2018). The proofs are encrypted for an auditor and kept in normal local storage, not in the enclave as the paper says ([errata](../analysis/paper-errata.md) E8).
 - **Privacy of the delivery service itself**: Remote ID broadcasts let observers "link customers with their purchases", and privacy-aware routing reduces this (Ding et al. 2022).
 
 ## 2. How Privadome uses it
@@ -27,7 +27,7 @@ Prior work falls into three groups.
 ## 3. Limitations and open points
 
 - Detection-based methods "flag (as suspicious) drones that may otherwise be well-intentioned", because drones "routinely capture video footage" for navigation (p. 32). Privadome instead lets well-intentioned drones *prove* sanitisation.
-- Privaros and AliDrone protect host airspaces, not individual citizens (p. 41).
+- Privaros protects host airspaces and AliDrone owners of no-fly zones, not individual citizens (p. 41; `liu2018alidrone`).
 
 ## 4. Self-check
 

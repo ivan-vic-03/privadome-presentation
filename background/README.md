@@ -1,7 +1,7 @@
 # Background
 
 Short notes on what you need to understand the paper and answer questions on it.
-Each note follows the same template:
+Notes 1 to 13 follow the same template:
 1. what it is;
 2. how Privadome uses it, with paper pages;
 3. limitations;

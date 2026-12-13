@@ -1,6 +1,6 @@
 # Host-airspace policy, drone TEEs and delivery-routing privacy
 
-Privadome references: `[16]`, `[41]`, `[60]`, `[61]` (cited on pp. 30, 39, 41, 48).
+Privadome references: `[16]`, `[41]`, `[60]`, `[61]` (cited on pp. 29, 30, 39, 41, 48).
 Existing overviews: [`../02-drone-privacy-prior-work.md`](../02-drone-privacy-prior-work.md), [`../08-trustzone-and-attestation.md`](../08-trustzone-and-attestation.md), [`../09-ros2-and-sros.md`](../09-ros2-and-sros.md).
 Slides: [7 problem](../../slides/pages/07-problem.md), [11 PD-ROS](../../slides/pages/11-pdros.md), [13 limitations](../../slides/pages/13-limitations.md).
 
@@ -30,10 +30,10 @@ Slides: [7 problem](../../slides/pages/07-problem.md), [11 PD-ROS](../../slides/
 
 ## 2. How Privadome uses and connects to them
 
-- **Where cited**: `[16]` on pp. 39, 41, 48; `[41]` on pp. 30, 41; `[60]` and `[61]` on p. 41.
+- **Where cited**: `[16]` on pp. 39, 41, 48; `[41]` on pp. 29, 30, 41; `[60]` and `[61]` on p. 41.
 - **Architectural progression from Privaros (`[16]`) to Privadome**:
   - Privadome advances beyond Privaros in two ways: it protects **individual mobile citizens** anywhere in a city (adding `Pd-Mpc`) rather than static pre-registered host airspaces, and it moves the **trusted sanitizer into ARM TrustZone (Trusty TEE)** (`Pd-Ros`).
-  - **Critical trade-off (own analysis)**: In its normal-world prototype (without TZPC), `Pd-Ros` actually **drops Privaros's OS-level LSM/AppArmor MAC enforcement**, relying solely on SROS manifests — and then cites Privaros `[16]` (p. 39, Appendix A3 p. 48) both for the SROS-bypass attack (factor F2: raw sockets / shared memory) and as the defense that would be needed to close it!
+  - **Critical trade-off (own analysis)**: In its normal-world prototype (without TZPC), `Pd-Ros` actually **drops Privaros's OS-level LSM/AppArmor MAC enforcement**, relying solely on SROS manifests — and then cites Privaros `[16]` (p. 39, Appendix A3 p. 48) both for the SROS-bypass attack (factor F2: raw sockets / shared memory) and as the defense that would be needed to close it.
 - **Two factual inaccuracies in Privadome's description of AliDrone (`[61]`, p. 41) (own analysis)**:
   - Privadome writes: *"AliDrone [61] is tailored to ensure that drones remain on drone lanes during their delivery runes [sic]. It uses trusted hardware to securely store proofs-of-alibi (GPS coordinates of the flight path) that can be used to prove to host airspaces that the drone was in compliance."*
   - **Correction 1**: AliDrone enforces **No-Fly-Zone (NFZ) non-entrance** (circular exclusion zones) and submits proofs to a **trusted third-party Auditor (e.g., FAA)** — *not* "drone lanes" (that is Privaros's `UseDroneLanes` policy) and *not* directly to host airspaces (`[61]` §III–IV).

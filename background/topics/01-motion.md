@@ -91,7 +91,7 @@ Crucially for Privadome, however, Braun et al. also show that **for $N = 2$ part
 ## 3. Role in Privadome
 
 Privadome implements its core two-party protocol **PD-MPC** (Algorithm 2 and its overflow-mitigated split, Algorithm 4) atop **MOTION** using **MOTION2NX's fixed-point encoding** over 32-bit unsigned integers (`pillai2024privadome`, pp. 35–36, 45–47; `privadome2022code`).
-The two parties are the citizen's mobile device (emulated on an NVIDIA Xavier NX because no Android build of an MPC framework was available; p. 36) and the regulatory authority (an Azure cloud server).
+The two parties are the citizen's mobile device (emulated on an NVIDIA Xavier NX because, the authors say, no public MPC framework for Android was available, p. 36; but see `analysis/paper-errata.md`, E9) and the regulatory authority (an Azure cloud server).
 
 Privadome's choice of MOTION shapes almost every design compromise in PD-MPC:
 
@@ -106,7 +106,7 @@ Privadome's choice of MOTION shapes almost every design compromise in PD-MPC:
    - The prototype encodes all inputs with `16` fractional bits and never calls MOTION2NX's `truncate_shared` (R1), so multiplying three 16-bit-scaled values wraps at $2^{48} \bmod 2^{32}$, destroying the vicinity sign (R2), while the mismatched scale of additive masks lets the citizen recover every drone's exact coordinates (R16).
    - Running the published two-phase binaries for $n = 1{,}000$ produces `7.14 MB` regulator-to-citizen traffic and `15.06 MB` bidirectional traffic (`scripts/check_artifact.py`, R20), close to the paper's `6.59 MB` (Fig. 3, p. 36) if Fig. 3 counts one direction.
 
-## 4. Limitations, nuances, and exam takeaways
+## 4. Limitations and nuances
 
 - **Semi-honest security only.** MOTION defends solely against passive adversaries (`braun2022motion`, §3.4). A malicious regulatory authority or malicious citizen can deviate arbitrarily from PD-MPC or feed false coordinates without being detected.
 - **2PC overhead of an $N$-party framework (own analysis).** PD-MPC is strictly a two-party protocol, yet Privadome chose $N$-party MOTION over specialized 2PC frameworks like ABY (`[35]`) or **ABY2.0 (`[75]`)**—even though two Privadome co-authors (Patra and Suresh) co-authored ABY2.0, which supports `2ℓ`-bit dot products independent of vector length and 3-round `LT` comparisons without MOTION's `15.9×` `A2B` blowup. Privadome mentions `[35, 75]` only as future work (p. 36).

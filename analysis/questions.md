@@ -23,7 +23,7 @@ The three marked ★ are the most likely; each has its answer location in the pa
 - For n = 1000 drones: 6.59 MB per query (Fig. 3, p. 36), 16.33 ± 4.09 s over 4G to Azure US East (Fig. 4, p. 37), about 76 mAh per hour at one query every 5 minutes (p. 37).
 - Why 6.59 MB for 1000 drones (~6.59 KB/drone) when p. 36 quotes 45.1 KB for one loop iteration? The paper does not explain it. Own analysis (`scripts/check_numbers.py`): Fig. 3 fits a fixed cost of about 31 KB per query plus 6.56 KB per drone, so one drone alone would cost about 37 KB. A fixed set-up cost, spread over all drones, therefore explains most of the gap, not all of it.
 - Own measurement (`scripts/check_artifact.py`): the published programs exchange 7.1 MB from regulator to citizen for n = 1000 and 15.1 MB in both directions. The paper does not say which it counts ([`artifact-review.md`](artifact-review.md) R20).
-- Caveat: the phone was emulated by an NVIDIA Xavier NX board, because no public MPC framework exists for Android (p. 36). The energy figure is per MB, measured with Android's Battery Historian on an unnamed device ([`hypotheses.md`](hypotheses.md) H5).
+- Caveat: the phone was emulated by an NVIDIA Xavier NX board, because, the authors say, no public MPC framework exists for Android (p. 36). Yet Abidi et al. (2022), cited by the paper as [3], ported a client built on EMP to an Android phone (Samsung Galaxy M21), so a test on a real phone was possible ([`paper-errata.md`](paper-errata.md) E9). The energy figure is per MB, measured with Android's Battery Historian on an unnamed device ([`hypotheses.md`](hypotheses.md) H5).
 - On the drone (PD-ROS, Xavier NX): the system 5V rail rises +20.34% (4.14 → 4.98 W), while the CPU+GPU sub-rail doubles (+101.8% printed, +101.9% recomputed) and `cam2image` launch grows from 4.78 s to 10.66 s (+123%, pp. 39–40).
 
 Measured values behind slide 12 (Figs. 3–4, pp. 36–37; Fig. 6c, p. 39; launch time p. 40):
@@ -52,6 +52,7 @@ Measured values behind slide 12 (Figs. 3–4, pp. 36–37; Fig. 6c, p. 39; launc
 
 **Q5. How accurate is the field-of-view test?**
 - 19 of 20 field trials with a Samsung M31's GPS; 100% with Google Maps markers (p. 37).
+- A fixed camera stood in for the drone, at a known position and orientation (p. 37): the geometry was tested, not a drone in flight.
 - The single error was a person inside the view classified outside: a false negative, although the paper calls it a false positive.
 
 **Q6. Why approximate the distance by coordinate differences?**

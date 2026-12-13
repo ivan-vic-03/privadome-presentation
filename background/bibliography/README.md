@@ -8,8 +8,8 @@ Follow-up and citing works are tracked separately in [`../13-follow-up-work.md`]
 
 | # | Note | Privadome refs | Paper locations |
 |---|---|---|---|
-| 1 | [FPV spying-drone detection and drone SoK](01-fpv-detection-and-drone-sok.md) | `[17]`, `[18]`, `[67]`, `[68]`, `[69]` | pp. 30, 32, 41 |
-| 2 | [Host-airspace policy, drone TEEs and routing privacy](02-airspace-tee-and-routing.md) | `[16]`, `[41]`, `[60]`, `[61]` | pp. 30, 39, 41, 48 |
+| 1 | [FPV spying-drone detection and drone SoK](01-fpv-detection-and-drone-sok.md) | `[17]`, `[18]`, `[67]`, `[68]`, `[69]` | pp. 29–32, 41 |
+| 2 | [Host-airspace policy, drone TEEs and routing privacy](02-airspace-tee-and-routing.md) | `[16]`, `[41]`, `[60]`, `[61]` | pp. 29, 30, 39, 41, 48 |
 | 3 | [Counter-drone detection and delivery security](03-counter-drone-and-delivery-security.md) | `[21]`, `[22]`, `[26]`, `[49]`, `[70]`, `[79]`, `[84]` | p. 41 |
 | 4 | [MPC optimizations and urban-sensing dual privacy](04-mpc-and-urban-sensing.md) | `[3]`, `[29]`, `[35]`, `[75]` (with `[20]`) | pp. 36, 40, 41, 44 |
 | 5 | [TrustZone kernel hardening](05-trustzone-kernel-hardening.md) | `[14]`, `[50]` | pp. 38, 39 |

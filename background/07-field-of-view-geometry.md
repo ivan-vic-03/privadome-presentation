@@ -31,7 +31,7 @@ Slides: [9 worked example](../slides/pages/09-pdmpc-example.md). Script: [`scrip
   - the test needs a division and an arctan, which are expensive in MPC.
 - Absolute or signed coordinate differences are not specified. With signed differences, as in the artifact, the vicinity test is one-sided (script: the "to the side" citizen, 249 m away, passes it).
 - `Vectorize` leaves the differences in degrees. X and Y share the factor, so φ is unchanged.
-- Accuracy depends on GPS: 19 of 20 field trials correct with a Samsung M31 (p. 37).
+- Accuracy depends on GPS: 19 of 20 field trials correct with a Samsung M31 and a fixed camera in place of the drone (p. 37).
 
 ## 4. Self-check
 

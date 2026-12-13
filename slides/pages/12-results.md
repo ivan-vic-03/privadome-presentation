@@ -35,8 +35,8 @@ section: 'Results & Limits'
 - click: linear in n; n = 1000 → 6.59 MB
 - ≈ 76 mAh/h at 1 query / 5 min
 - click: 4G 16.33 ± 4.09 s; LAN 78.66 ms
-- phone emulated on Xavier NX, no Android MPC
-- field test: 19/20 correct (p. 37)
+- Xavier NX emulates phone: no Android MPC, authors say
+- field test: 19/20, fixed camera, no flight (p. 37)
 - click: PD-ROS time +0.26%, system 5V rail +20.3%
 - CPU 18.7 → 31.8% (+70%); CPU+GPU +101.9%
 - cam2image launch: 4.78 s → 10.66 s (+123%, p. 40)

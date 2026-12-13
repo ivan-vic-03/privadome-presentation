@@ -1,7 +1,7 @@
 # Standalone topic guides
 
 Complete, narrative guides explaining twelve core technologies, protocols, algorithms, standards, and prior systems referenced in *Privadome: Delivery Drones and Citizen Privacy* (Pillai et al., PoPETs 2024(2), pp. 29–48).
-Unlike the concise bullet summaries in [`../README.md`](../README.md) or the multi-paper syntheses in [`../bibliography/README.md`](../bibliography/README.md), each file here treats a single topic from first principles, explains how Privadome uses or contrasts with it (including published-artifact findings where applicable), and highlights exam-ready nuances.
+Unlike the concise bullet summaries in [`../README.md`](../README.md) or the multi-paper syntheses in [`../bibliography/README.md`](../bibliography/README.md), each file here treats a single topic from first principles, explains how Privadome uses or contrasts with it (including published-artifact findings where applicable), and records its limitations and nuances.
 
 ## Index
 

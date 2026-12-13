@@ -1,6 +1,6 @@
 # FPV spying-drone detection and commercial drone SoK
 
-Privadome references: `[17]`, `[18]`, `[67]`, `[68]`, `[69]` (cited on pp. 30, 32, 41).
+Privadome references: `[17]`, `[18]`, `[67]`, `[68]`, `[69]` (cited on pp. 29–32, 41).
 Existing overview: [`../02-drone-privacy-prior-work.md`](../02-drone-privacy-prior-work.md).
 Slides: [7 problem](../../slides/pages/07-problem.md), [13 limitations](../../slides/pages/13-limitations.md).
 
@@ -32,7 +32,7 @@ Slides: [7 problem](../../slides/pages/07-problem.md), [13 limitations](../../sl
 
 ## 2. How Privadome uses and connects to them
 
-- **Where cited**: pp. 30 (`[17, 18, 67, 68]` and `[69]`), 32 (`[67]`), and Section 6 p. 41 (full comparison of `[17, 18, 67, 68, 69]`).
+- **Where cited**: pp. 29 (`[69]`), 30 (`[17, 18, 67, 68]` and `[69]`), 31 (`[18, 67]`), 32 (`[67]`), and Section 6 p. 41 (full comparison of `[17, 18, 67, 68, 69]`).
 - **What Privadome gets right**:
   - Correctly identifies the three structural gaps of FPV detection (p. 41): inapplicable to fully autonomous delivery drones without an FPV downlink; provides no compliance auditing or regulatory recourse; requires active citizen participation (window hardware or physical perturbation).
   - Correctly notes the complementarity (pp. 30, 41): FPV methods apply to unregulated consumer drones, and could serve as a front-end to `Pd-Ros` in place of `Pd-Mpc` when an FPV link exists.

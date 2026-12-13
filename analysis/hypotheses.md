@@ -18,7 +18,11 @@ Page numbers are the printed pages of PoPETs 2024(2).
 - DotP^i = D^i · C^i (line M7) and NormSquare^i = |D^i|² |C^i|² (line M8) carry no mask. Only NearbyLat and NearbyLong (lines M4, M5) are masked.
 - The φ test (lines M13–M15) runs on the phone, outside MPC: this is the "early termination" that cuts one iteration from 21.5 MB to 45.1 KB (p. 36).
 - The text says the citizen learns less: "The identities of drones that are in the citizen's vicinity are revealed to the citizen" (p. 32). PD-MPC also has "the pleasant side-effect" of keeping drone locations from querying citizens, "to an extent" (pp. 31–32).
-- The only leak the paper discusses is colluding citizens who publish the shortlisted identities with their own locations to build a drone map (p. 40).
+- The paper discusses three things the citizen learns beyond the shortlist:
+  - the identities of all drones in the vicinity, not only those filming, called "an acceptable tradeoff" (p. 36);
+  - the angle θ of each drone, called "not sensitive" (p. 36);
+  - with colluding citizens, a map of delivery drones, built by publishing the shortlisted identities with their own locations (p. 40).
+- Footnote 2 (p. 36) explains why NearbyLat and NearbyLong are masked: "the raw values would reveal the locations of the drones to the citizen". The paper does not say that DotP and NormSquare are raw values too, nor that they arrive for drones outside the vicinity.
 
 **Reference point.** The paper gives no ideal functionality or simulation proof.
 Taking Algorithm 1 as the intended function, the citizen should learn one bit per drone ("may film me"), or only the shortlisted identities.
@@ -89,7 +93,7 @@ Taking Algorithm 1 as the intended function, the citizen should learn one bit pe
 
 **Setup** (pp. 36–37).
 - Regulatory authority: Intel Core i7-7700 (3.60 GHz), 16 GB RAM, Linux 5.11.0-37 (Ubuntu 20.04).
-- Citizen's phone: modelled by an NVIDIA Xavier NX (ARMv8.2 64-bit 6-core, 8 GB RAM, Linux for Tegra). Reason given: no public MPC framework for Android; PAL [65] is not public and supports an older Android.
+- Citizen's phone: modelled by an NVIDIA Xavier NX (ARMv8.2 64-bit 6-core, 8 GB RAM, Linux for Tegra). Reason given: no public MPC framework for Android; PAL [65] is not public and supports an older Android. The reason is weaker than it sounds: see E9 in [`paper-errata.md`](paper-errata.md).
 - LAN: 1 Gbps, RTT 0.220 ms.
 - WAN: the citizen device on 4G ("a mobile provider based in India"), the authority on Azure US East; RTT 253.28 ms; upload 1.89–12.96 Mbps (average 6.78). 5 runs, mean ± standard deviation.
 - Inputs crafted to vary n (p. 37).
@@ -106,7 +110,7 @@ Taking Algorithm 1 as the intended function, the citizen should learn one bit pe
 | 10,000 | 65.60 | 1281.32 ± 126.20 | 65.89 ± 29.02 |
 
 - Energy: "∼0.96 mAh per MB", measured "with the Battery Historian tool" (p. 36). That tool analyses Android bug reports (ref. [48]; google/battery-historian, archived), so this figure comes from an Android device the paper does not name, not from the Xavier board. Battery use is extrapolated per MB (76 mAh per hour at one query every 5 minutes, p. 37).
-- Accuracy: 20 field trials, 19 correct, using a Samsung M31's GPS; 100% with Google Maps markers (p. 37).
+- Accuracy: 20 field trials, 19 correct, using a Samsung M31's GPS; 100% with Google Maps markers (p. 37). A fixed camera at a known position and orientation stood in for the drone: no drone flew, so motion, altitude and GPS lag of a real flight were not tested.
 - PD-ROS (Fig. 6c, p. 39), on the Xavier NX: 250 frames at 320×240 and 30 fps; time +0.26%, CPU utilisation +70.34%, power +20.34% (5V rail); cam2image launch 4.78 s → 10.66 s (p. 40).
 - GC variant (Fig. 7, p. 45): a different WAN (Azure US West-Central, RTT 282 ms, upload 74–328 KBps). Its latencies are not directly comparable with Fig. 4.
 

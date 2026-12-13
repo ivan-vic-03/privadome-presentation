@@ -23,7 +23,7 @@ Slides: [10 PD-MPC](../slides/pages/10-pdmpc-mpc.md), [14 leaks](../slides/pages
 - All three frameworks used or cited are semi-honest.
 - MOTION reveals an output to all parties unless an owner is given (`Out()` default `kAll`). In the artifact this lets each party compute the other's positions ([`analysis/artifact-review.md`](../analysis/artifact-review.md) R5, R16).
 - The paper cites MOTION's journal data wrongly ([`analysis/paper-errata.md`](../analysis/paper-errata.md) B1).
-- No public MPC framework for Android existed, so the phone was emulated (p. 36).
+- The phone was emulated because, the authors say, no public MPC framework for Android existed (p. 36). Abidi et al. (2022) had ported an EMP client to an Android phone ([errata](../analysis/paper-errata.md) E9).
 
 ## 4. Self-check
 
@@ -35,4 +35,4 @@ Slides: [10 PD-MPC](../slides/pages/10-pdmpc-mpc.md), [14 leaks](../slides/pages
 
 ## 5. References
 
-`demmler2015aby`, `patra2021aby2`, `braun2022motion`, `motion-src`, `motion2nx-src`, `pillai2024privadome`.
+`demmler2015aby`, `patra2021aby2`, `braun2022motion`, `motion-src`, `motion2nx-src`, `abidi2022urbansensing`, `pillai2024privadome`.
