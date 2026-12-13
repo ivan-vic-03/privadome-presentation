@@ -78,11 +78,9 @@ Yet Privadome discovers a fatal bandwidth–privacy dilemma:
 
 ### What the published EMP artifact actually does
 
-Own inspection and execution of `PD-MPC/GC-EMP/privadome.cpp` (`privadome2022code`; `analysis/artifact-review.md`, R9–R12, R21) shows that the published EMP code differs significantly from the paper's Algorithm 3:
-
-- It uses `emp::Integer` (32-bit) for the vicinity comparison and `emp::Float` for `Vectorize`, `DotP`, and `NormSquare`, with citizen coordinates parsed via `atoi` (truncating coordinates to whole degrees, ~111 km resolution; R9).
-- It computes **sums instead of products** (`x1 + x2` and `x2 + x2`) in `num` and `den_2` (R10). Running the published code for $n = 1{,}000$ transfers **`370.8 MB`**; restoring the missing multiplications raises traffic to **`701.6 MB`**, closely matching the paper's **`685 MB`** oblivious-circuit figure (`scripts/check_artifact.py`, R10).
-- It contains **no conditional branch** around lines GC5–GC8: every drone's `nearby`, `num`, `den_1`, and `den_2` are revealed to `ALICE` unconditionally (overwriting scalar variables on each iteration so the final loop uses the last drone's values for all drones; R11, R21). Thus, the non-oblivious conditional implementation measured in Figs. 7–8 was not published in the artifact.
+The published `PD-MPC/GC-EMP/privadome.cpp` differs from Algorithm 3 (own analysis, [`analysis/artifact-review.md`](../../analysis/artifact-review.md), R9–R12 and R21).
+It adds where the algorithm multiplies: `370.8 MB` as published for $n = 1{,}000$, `701.6 MB` with the products restored, near the paper's `685 MB` (R10).
+It has no conditional at all, so the variant measured in Figs. 7–8 was not published (R11).
 
 ## 4. Limitations and nuances
 
@@ -90,7 +88,6 @@ Own inspection and execution of `PD-MPC/GC-EMP/privadome.cpp` (`privadome2022cod
 - **Semi-honest threat model.** `emp-sh2pc` protects only against honest-but-curious parties. Moving to maliciously secure authenticated garbling (`emp-ag2pc`) adds substantial preprocessing cost (as seen in Abidi et al. `[3]`, where malicious EMP preprocessing required hundreds to ~2,000 seconds offline).
 - **Implicit-flow leakage when breaking obliviousness.** Revealing a branch condition in EMP immediately exposes loop-execution counts through streamed ciphertext size and timing—a classic implicit information flow (`[36]`, p. 44). Note also that Privadome's p. 44 citation of Abidi et al. `[3]` for a regulator localizing a citizen from drone-density maps does not match the density attack shown in `[3]`, which runs from client to fleet (own analysis; see `background/bibliography/04-mpc-and-urban-sensing.md`).
 - **EMP `Float` cost vs. fixed-point.** Using 32-bit IEEE-754 `emp::Float` inside a Boolean garbled circuit avoids fixed-point overflow bugs, but multiplies gate count heavily compared to 32-bit Arithmetic GMW in MOTION.
-- **Q&A takeaway.** If asked *why Privadome rejected garbled circuits and EMP*, give the two-pronged trade-off: an **oblivious** EMP circuit costs **`685 MB`** per query for $n = 1{,}000$ (`~105×` MOTION), while a **non-oblivious** EMP circuit still costs **`12.1 MB`** and **`51.9 s`** over 4G with 10 nearby drones *and* leaks the citizen's local drone density through traffic volume (pp. 35, 44–45).
 
 ## 5. References
 

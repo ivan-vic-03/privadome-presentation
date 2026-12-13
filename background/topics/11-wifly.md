@@ -61,7 +61,7 @@ In **§6 (p. 41)**, Privadome correctly identifies three structural reasons why 
 
 ### Citation imprecisions spotted in Privadome (own analysis)
 
-Direct comparison with `birnbach2017wifly` reveals two subtle inaccuracies in Privadome's framing (`background/bibliography/01-fpv-detection-and-drone-sok.md`):
+Direct comparison with `birnbach2017wifly` reveals two subtle inaccuracies in Privadome's framing:
 
 1. **Grouping Wi-Fly? as FPV footage-capture detection (p. 30).** Privadome writes that `[17, 18, 67, 68]` *"aim to detect if the drone has captured a citizen's footage in the first-person view"*. That accurately describes Nassi et al.'s flicker-watermarking attacks (`[17, 67]`), **not Wi-Fly? (`[18]`)**. Wi-Fly? has **zero knowledge of camera orientation, field of view, or whether the citizen was actually filmed**—it only infers RF movement and `<5 m` physical proximity to a window (and its main Phantom 3 trials did not even capture the FPV video stream).
 2. **"Apply to any FPV-based drones" (p. 41).** Neither Wi-Fly? (`[18]`) nor Nassi et al. (`[17, 67]`) works on *any* FPV drone; all three require **IEEE 802.11 Wi-Fi** frames and fail against proprietary RF FPV protocols (`[69]`, p. 1446).
@@ -71,7 +71,6 @@ Direct comparison with `birnbach2017wifly` reveals two subtle inaccuracies in Pr
 - **Useless against zoom lenses or outdoor bystanders.** Because Wi-Fly? triggers its proximity alert only when a drone flies within `~5 m` of a window-mounted Raspberry Pi, a spying drone hovering `20–30 m` away with an optical zoom lens—or a delivery drone filming a pedestrian in a park—completely evades proximity alerting.
 - **Urban Wi-Fi interference and non-LOS evasion.** Evaluated at an isolated farmhouse on a fixed single channel, Wi-Fly?'s noise calibration $\sigma$ and MAC-based packet-rate filtering face much harder false-positive and capture-loss challenges in dense apartments packed with 2.4/5 GHz routers, Bluetooth, and passing Wi-Fi smartphones. Similarly, approaching along a Non-Line-of-Sight (NLOS) path around a building corner sharply shrinks detection range (`birnbach2017wifly`, Fig. 6 & Fig. 20).
 - **Complementarity with Privadome (p. 41).** Wi-Fly? targets **unregulated hobbyist/rogue Wi-Fi drones** spying through home windows—an adversary class explicitly **out of scope** for Privadome, which relies on regulated delivery fleets participating in Remote ID and PD-ROS. The two approaches therefore address complementary halves of the drone-privacy landscape.
-- **Q&A takeaway.** If asked *why a citizen cannot just use Wi-Fly? instead of Privadome*, give three concrete facts: (1) Wi-Fly? only detects **Wi-Fi RF proximity (`< 5 m`) to a fixed home window** (not camera orientation, not outdoor bystanders, and not autonomous/non-Wi-Fi delivery drones); (2) it was tested on a fixed channel at an isolated farmhouse with zero cross-traffic (and accidentally logged only the Phantom 3's `40 pkt/s` control link); and (3) it cannot distinguish a benign delivery drone from a spy or provide verifiable sanitization proof.
 
 ## 5. References
 

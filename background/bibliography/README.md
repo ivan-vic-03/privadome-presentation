@@ -2,6 +2,7 @@
 
 Detailed reading notes on the key works cited across Privadome's main text (pp. 30–40) and all references discussed in Section 6 (*Related Work*, p. 41) of Pillai et al. (PoPETs 2024(2), pp. 29–48).
 Each thematic note records what the cited papers actually build and measure, how Privadome uses or contrasts with them, where Privadome's citations are accurate or imprecise, and key points for Q&A.
+Privaros, AliDrone, Wi-Fly? and MOTION have their own [topic guides](../topics/README.md): here they appear only in comparisons.
 Follow-up and citing works are tracked separately in [`../13-follow-up-work.md`](../13-follow-up-work.md).
 
 ## Thematic notes

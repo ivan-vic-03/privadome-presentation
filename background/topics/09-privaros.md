@@ -77,7 +77,6 @@ Privadome itself acknowledges this on p. 39 and Appendix A3 p. 48, explicitly ci
 - **Cannot protect pedestrians or passers-by.** Privaros requires a host property to own a defined airspace polygon and register policies with a regulatory portal. An individual walking along a public street has no host airspace to register and cannot learn whether a passing delivery drone filmed them (`pillai2024privadome`, p. 41).
 - **Normal-world kernel and declassifier remain in the TCB.** Because `BlurFilter` runs in Normal-world Linux and Privaros only performs boot-time attestation, a runtime Linux kernel zero-day can disable the LSM and bypass blurring entirely (`beck2020privaros`, §3.4).
 - **Static process-level MAC misses covert channels.** Like PD-ROS's factor F3, Privaros does not inspect *inside* a trusted declassifier and cannot prevent colluding processes from signaling private facts through covert timing or storage channels (`beck2020privaros`, §2, p. 4).
-- **Q&A takeaway.** If asked *how Privadome differs from Privaros (from the same authors' lab)*, give the crisp two-sentence comparison: Privaros protects **registered host airspaces** using an OS-level AppArmor LSM and Normal-world `BlurFilter`, whereas Privadome protects **individual mobile citizens** anywhere via `PD-MPC` and moves the sanitizer into **Trusty TEE**—while noting that on non-TZPC boards, a real deployment of `PD-ROS` should **combine** both systems by restoring Privaros's LSM to close factor F2.
 
 ## 5. References
 

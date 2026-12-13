@@ -38,7 +38,7 @@ Comparing `arXiv:2205.04961v1` (10 May 2022, 35p single-column, 91 refs, 6 secti
 
 ### C. Same lab & course lecturer's related work
 
-- **Same IISc lab before Privadome — Privaros** (`beck2020privaros`, ACM CCS 2020): enforces host-airspace policies on ROS2 drones via an AppArmor LSM; analyzed in full in [`bibliography/02-airspace-tee-and-routing.md`](bibliography/02-airspace-tee-and-routing.md).
+- **Same IISc lab before Privadome — Privaros** (`beck2020privaros`, ACM CCS 2020): enforces host-airspace policies on ROS2 drones via an AppArmor LSM; analyzed in full in [`topics/09-privaros.md`](topics/09-privaros.md).
 - **Course lecturer's related work — $t$-PSI drone coordination** (`cornacchia2026tpsi`, PoPETs 2026(4), pp. 290–304; does not cite Privadome, verified across full text and all 53 references):
   - **Problem**: Multi-stakeholder drone swarms collaboratively learn which grid zones (out of $\ell$ discrete zones) were corroborated by at least $t$ drones, hiding individual trajectories, identities, and sub-threshold visits without persistent IDs.
   - **Protocol**: Offline trusted Key-Holder ($\mathsf{KH}$) pre-distributes per-round permuted degree-$(t-1)$ Shamir shares; drones send one-shot anonymous YOSO KEM+AEAD+MAC packets (`113.1 KB`/round at $N=64, L=1000, R=10$; tenths of a second & `~165–195 mJ` on RPi 4/400); a ground Reconstructor ($\mathsf{R}$) searches $t$-subsets via Lagrange interpolation (`1.12 s`/zone at $N=64, t=5$, exploding to `14,959.3 s` at $N=128, t=7$). Semi-honest internal adversaries + active MITM channel security (Theorems 6.1–6.2).

@@ -26,7 +26,14 @@ Notes 1 to 13 follow the same template:
 | 12 | [Data protection law](12-data-protection-law.md) | scenario slide |
 | 13 | [Follow-up work](13-follow-up-work.md) | questions |
 
-Also: [glossary](glossary.md), [references.bib](references.bib), [bibliography deep dives](bibliography/README.md) (thematic notes on underlined citations and Section 6 *Related Work*), and [standalone topic guides](topics/README.md) (narrative first-principles guides on 12 core technologies, protocols, formulas, and prior systems).
+The same subject can appear in three places, each with its own job:
+
+- the **short notes** above are study cards: the minimum to know before a slide;
+- the [topic guides](topics/README.md) explain one technology or system in full;
+- the [bibliography notes](bibliography/README.md) compare several papers and check how Privadome cites them.
+
+Faults of the published code are in [`analysis/artifact-review.md`](../analysis/artifact-review.md), answers to likely questions in [`analysis/questions.md`](../analysis/questions.md).
+Also: [glossary](glossary.md), [references.bib](references.bib).
 Every source, with what was checked and when, is in [`docs/sources.md`](../docs/sources.md).
 
 ## How PD-MPC and PD-ROS fit together

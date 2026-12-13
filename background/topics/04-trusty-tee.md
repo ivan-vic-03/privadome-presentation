@@ -75,13 +75,13 @@ On the Jetson Xavier NX, Privadome measures that redirecting 250 frames through 
 
 ### What the published Trusty prototype actually implements
 
-Own reading and partial execution of `PrivaDome-master/PD-ROS/Trusty/` and `dummy_node.cpp` (`privadome2022code`; `analysis/artifact-review.md`, R15, R23–R29) reveal important implementation realities behind those measurements:
+The published prototype falls short of this design (own analysis, [`analysis/artifact-review.md`](../../analysis/artifact-review.md), R15 and R23–R30):
 
-- **Repurposed `hwkey-agent` TA over TIPC.** Rather than writing a standalone sanitizer TA from scratch, the authors modified NVIDIA's sample `hwkey-agent` RNG handler (`Trusty/hwkey-agent/rng_srv.c`). `Sanitizer-FE` (`dummy_node.cpp`, lines 193–261) connects via `tipc_connect`, slices every video frame into tiny **`20 × 96`-byte blocks** (constrained by the 2,000-byte `rng_data` buffer), and sends each block in a separate `write()`/`read()` TIPC round trip (R15).
-- **No stored or signed audit trail (R23).** When `ros2 run` sends a manifest (`rng_size == 0 && test_value == 1`), `rng_srv.c` (lines 41–44) merely copies 2,000 bytes back into the reply buffer and discards them—no persistent storage, timestamping, signing, or citizen query endpoint exists in the artifact.
-- **Security bugs inside the TA itself (R24–R25).** The "box blur" adds nine pixel bytes without dividing by 9 and skips every block border (R24). Worse, `rng_srv.c` trusts caller-supplied `height` and `width` without bounds checks (lines 34–35), allowing Normal-world code to trigger out-of-bounds reads and writes **inside Secure-world TA memory** (R25).
-- **Broken kernel-side binary hashing (R26–R27) and fail-open behavior (R29).** The companion Linux kernel patch (`0001-binary-file-attestation-implemneted.patch`) advances the file read pointer twice per 512-byte chunk (skipping every other block; R26) and never wires up its `start_attestation` syscall (R27). If `tipc_connect` fails, `dummy_node.cpp` publishes the **raw unsanitized frame** unchanged (R29).
-- **Frame rate nuance (R30).** `250` frames in `16.643 s` corresponds to `15 fps` rather than the `30 fps` stated in the paper, so the `+0.26%` wall-clock figure reflects camera pacing rather than raw per-frame TEE latency.
+- **Path.** It reuses NVIDIA's sample `hwkey-agent` application. `Sanitizer-FE` sends each frame over TIPC in blocks of `20 × 96` bytes (the buffer holds 2,000), one round trip per block (R15).
+- **Audit trail.** Nothing is stored, time-stamped or signed (R23).
+- **Sanitizer.** The "box blur" never divides by 9 (R24), and the block size given by the caller is not checked, so the normal world can make the secure world read and write out of bounds (R25).
+- **Attestation and failures.** The kernel patch that should hash binaries is incomplete (R26, R27). If Trusty cannot be reached, the raw frame is published (R29).
+- **Timing.** The `+0.26%` shows that the pipeline keeps up with the camera at `15 fps`, not the delay of each frame (R30).
 
 ## 4. Limitations and nuances
 
@@ -89,7 +89,6 @@ Own reading and partial execution of `PrivaDome-master/PD-ROS/Trusty/` and `dumm
 - **Known TrustZone vulnerabilities.** Privadome explicitly acknowledges (p. 37, footnote 3, citing Cerdeira et al. `[23]`) that ARM TrustZone implementations suffer from known architectural and implementation vulnerabilities (and cites voltage-fault attacks such as VoltJockey `[78]`), stating that its use of TrustZone/Trusty is *"merely illustrative"* and portable to any TEE offering similar guarantees.
 - **TIPC chunking overhead.** Because TIPC IPC messages are bounded in size (2 KB in the repurposed `rng_srv.c` struct), streaming full video frames across world switches incurs heavy CPU and power overhead (`+70.34%` CPU, `+101.9%` CPU+GPU rail power) compared to DMA-backed shared memory or hardware peripheral isolation via TZPC.
 - **No Normal-world kernel hardening.** Trusty isolates the Secure world, but without TZPC the Normal-world Linux kernel still handles raw camera frames and enforces SROS. Preventing zero-day kernel exploits requires separate mechanisms such as TZ-RKP (`[14]`) or SPROBES (`[50]`), which Privadome leaves out of scope (p. 39; see `background/bibliography/05-trustzone-kernel-hardening.md`).
-- **Q&A takeaway.** If asked *what Trusty TEE does in Privadome*, explain that Trusty is AOSP's Little-Kernel-based TrustZone OS running on the drone's Jetson Xavier NX (under ARM Trusted Firmware EL3), communicating with Normal-world ROS 2 over TIPC to run the trusted sanitizer and (in the paper's design) store/sign the compliance audit trail—while noting transparently that the published artifact implements the TIPC redirection path but lacks the stored/signed audit trail and exposes TCB-bloat risks.
 
 ## 5. References
 
