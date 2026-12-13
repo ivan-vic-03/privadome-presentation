@@ -1,6 +1,7 @@
 # Fixed-point arithmetic in MPC: precision, overflow, masking
 
 Slides: [15 code and text](../slides/pages/15-code-and-text.md) (overflow in the published code). Script: [`scripts/check_fixed_point.py`](../scripts/check_fixed_point.py).
+Why it matters: GPS coordinates are real numbers, but [MOTION](topics/01-motion.md) computes on integers only (p. 45).
 
 ## 1. What it is
 
@@ -31,9 +32,9 @@ Slides: [15 code and text](../slides/pages/15-code-and-text.md) (overflow in the
 
 ## 3. Limitations and open points
 
-- Because re-encoding is done in the clear, the masks cannot wrap around the ring. Hiding is therefore statistical and bounded by the 32-bit range, and every drone adds one observation ([`analysis/hypotheses.md`](../analysis/hypotheses.md) H3).
+- Because re-encoding is done in the clear, the masks cannot wrap around the ring. Hiding is therefore statistical and bounded by the 32-bit range, and every drone adds one observation ([hypotheses](../analysis/hypotheses.md) H3).
 - The mask distribution ("from ℝ+") is not specified.
-- MOTION2NX offers `truncate_shared` (truncation inside MPC), which would avoid revealing intermediates. The artifact does not use it ([`analysis/artifact-review.md`](../analysis/artifact-review.md) R1).
+- MOTION2NX offers `truncate_shared` (truncation inside MPC), which would avoid revealing intermediates. The published code does not use it, and its products overflow ([artifact review](../analysis/artifact-review.md) R1, R2).
 
 ## 4. Self-check
 

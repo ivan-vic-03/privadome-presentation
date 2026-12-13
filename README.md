@@ -16,7 +16,7 @@ for the course *Security and Privacy of Smart Environments* (MSc in Cybersecurit
 | Folder | What is in it |
 |---|---|
 | [`slides/`](slides/) | The Slidev deck: 16 slides (14 content slides, cover and closing slide), presenter notes |
-| [`background/`](background/) | Short notes on every concept the talk relies on, with a glossary and a BibTeX file |
+| [`background/`](background/) | What you need to understand the paper: short notes, topic guides, notes on the cited works, a glossary and a BibTeX file |
 | [`analysis/`](analysis/) | Our DFD, LINDDUN and STRIDE, hypotheses, errata, code review, likely questions |
 | [`scripts/`](scripts/) | Checks: slide lint, references, and re-computation of the paper's numbers |
 | [`docs/`](docs/) | The register of every source used, and how to get the paper |

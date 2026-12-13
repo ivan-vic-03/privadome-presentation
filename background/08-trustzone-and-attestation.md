@@ -1,57 +1,59 @@
-# ARM TrustZone, remote attestation and audit trails
+# PD-ROS: TrustZone, attestation and the audit trail
 
-Slides: [11 PD-ROS](../slides/pages/11-pdros.md), [6 STRIDE](../slides/pages/06-stride.md).
+Slides: [11 PD-ROS](../slides/pages/11-pdros.md), [6 STRIDE](../slides/pages/06-stride.md), [13 limitations](../slides/pages/13-limitations.md).
 
 ## 1. What it is
 
-**ARM TrustZone** (ARM 2009).
-- Each core runs two virtual processors, the *Normal world* and the *Secure world*. They switch through *monitor mode*, entered by the Secure Monitor Call (SMC) instruction or selected exceptions (§3.3.1, PDF p. 38).
-- An NS bit on the bus marks non-secure accesses. A TrustZone Protection Controller (TZPC) can switch peripherals between secure and non-secure at run time (PDF pp. 54, 59).
+**ARM TrustZone** (ARM 2009). Each core runs two virtual processors, the *normal world* and the *secure world*. The normal world cannot read the memory of the secure world (paper, p. 38). The switch goes through *monitor mode*, entered with the Secure Monitor Call (SMC) instruction or selected exceptions (§3.3.1, PDF p. 38).
+In PD-ROS the secure world runs [Trusty](topics/04-trusty-tee.md), a small trusted operating system.
 
-**Trusty** (Android Open Source Project).
-- A TEE operating system for Android on TrustZone, with a kernel derived from Little Kernel.
-- "Each new app increases the area of the trusted computing base".
+**Remote attestation** (*Internet of Things Security*, slide 4). A challenger verifies that a device is in an expected state. A compromised state must show in the answer. PD-ROS uses the hybrid kind, with a small trusted component such as TrustZone (*Internet of Things Security*, slide 32).
 
-**Remote attestation** (*Internet of Things Security*, slide 4). A challenger verifies that a prover is in an expected state; a compromised state must show in the token.
-- Roots of trust: secure boot and TPM measurements (*Internet of Things Security*, slides 26–29).
-- Hybrid attestation with a small trusted component, e.g. TrustZone (*Internet of Things Security*, slide 32).
+**Measurement at load time.** The operating system measures each application it launches and adds the measurements to the attestation report (Sailer et al. 2004).
 
-**TOCTOU** (*Internet of Things Security*, slide 18). Code can change between check and use, so "attestation cannot guarantee untampered code execution". Nunes et al. (2021) study this problem for remote attestation.
-
-**Integrity measurement at load time.** The OS measures each application it launches and includes the measurements in the attestation report (Sailer et al. 2004, a TCG-based integrity measurement architecture).
+**TOCTOU**, time of check to time of use (*Internet of Things Security*, slide 18). Code can change after the check, so "attestation cannot guarantee untampered code execution". Nunes et al. (2021) study the problem for remote attestation.
 
 ## 2. How Privadome uses it
 
-PD-ROS (§4, pp. 37–40):
-1. The extended ROS 2 launcher stores each launched application's manifest in the secure world (p. 38).
-2. Whenever an application is launched, the trusted audit logger attests the normal-world kernel, ROS 2 and SROS and stores the report in the audit trail (p. 38). As "is standard", the normal-world OS adds measurements of the applications it launches (p. 39, citing Sailer et al. 2004).
-3. Sanitizer-FE subscribes to the camera topic `VideoFeed` and redirects frames through a secure monitor call to the **trusted sanitizer** in the secure world (box blur).
-4. Sanitised frames are published on `PrivVideoFeed`, the only topic other applications subscribe to (pp. 38–39).
-5. Audit-trail entries are time-stamped; on a citizen's query the secure world signs and sends the trail or a snippet (p. 38).
+Two goals (p. 37): G1, "Use only sanitized data"; G2, "Offer compliance proof" to a citizen.
 
-Goals (p. 37): G1 "Use only sanitized data" (camera data is never used unsanitized); G2 "Offer compliance proof" (convince a citizen that G1 holds).
-Prototype: NVIDIA Xavier NX with Trusty (p. 39); artifact `PD-ROS/`, which lacks the stored and signed audit trail ([`analysis/artifact-review.md`](../analysis/artifact-review.md) R23).
+**G1: the video goes through the secure world** (pp. 38–39).
+1. The camera application publishes raw frames on the topic `VideoFeed`.
+2. Only one application subscribes to it: the Sanitizer Front-End (Sanitizer-FE).
+3. Sanitizer-FE passes each frame, through a secure monitor call, to the trusted sanitizer in the secure world.
+4. It publishes the sanitised frames on `PrivVideoFeed`, the topic every other application uses.
+
+**G2: the drone proves it** (pp. 38–39).
+1. At each launch, the launcher stores the application's *manifest*, the list of its topics, in the secure world.
+2. The trusted audit logger attests the normal-world kernel, ROS 2 and SROS, and stores the report in the audit trail. Entries are time-stamped.
+3. On a query, the secure world signs the trail, or a part of it, and sends it.
+4. The citizen checks three things: the integrity of kernel, ROS 2 and SROS; the integrity of Sanitizer-FE and the launcher; and that nobody but Sanitizer-FE subscribes to `VideoFeed`.
+
+The prototype runs on an NVIDIA Xavier NX board (p. 39). The published code lacks the stored and signed audit trail ([artifact review](../analysis/artifact-review.md) R23).
 
 ## 3. Limitations and open points
 
-The authors list three factors (Appendix A3, pp. 47–48):
-- F1: TOCTOU on attested components;
-- F2: applications bypassing SROS through raw system calls;
-- F3: a trusted sanitizer that must catch covert signals, e.g. a single bit in the stream header.
+The authors name three factors on which the security rests (Appendix A3, pp. 47–48). A chip with a TrustZone Protection Controller ([TZPC](topics/05-arm-tzpc.md)) could give the camera to the secure world alone, and two of the three would disappear (p. 48).
+
+| Factor | The risk | Countermeasures named by the paper | With TZPC |
+|---|---|---|---|
+| **F1** Attestation reports | TOCTOU: the normal world is changed after the check | TOCTOU-aware attestation, or attestation of the execution path (p. 47) | does not apply |
+| **F2** Manifests | An application bypasses ROS, with sockets or shared memory | Access control in the operating system, as in [Privaros](topics/09-privaros.md) or SROS with AppArmor; or static analysis of the binaries (pp. 47–48) | does not apply |
+| **F3** The sanitizer | It misses a face, or a hidden signal such as one bit in the stream header | None: hidden signals are out of scope (p. 48) | still applies |
 
 Further points:
-- Without TZPC, the camera is driven from the normal world, so raw frames pass through untrusted memory. The TZPC design confines them to the secure world (p. 48).
-- Every addition to the secure world (sanitizer, logger) enlarges the trusted computing base (Trusty page). The paper notes that ARM TrustZone "has several known vulnerabilities" (p. 37, footnote, citing Cerdeira et al. 2020), calls its use of TrustZone "merely illustrative", and says PD-ROS can be built on any TEE with similar features.
-- Zero-day exploits on SROS, ROS 2, the normal-world kernel or PD-ROS components are out of scope; SROS is assumed to mediate all application communication (p. 39).
+- Zero-day exploits on SROS, ROS 2, the kernel or PD-ROS itself are out of scope (p. 39). What kernel hardening can and cannot add: [bibliography note 5](bibliography/05-trustzone-kernel-hardening.md).
+- TrustZone "has several known vulnerabilities" (p. 37, footnote, citing Cerdeira et al. 2020). The paper calls its use "merely illustrative": any trusted environment with similar features would do.
+- Everything placed in the secure world enlarges the code that must be trusted.
 
 ## 4. Self-check
 
 | Question | Where to find the answer |
 |---|---|
-| What exactly is attested, and when? | pp. 38–39 |
-| Why is TZPC relevant? | Appendix A3, p. 48 |
-| What are factors F1–F3? | Appendix A3, pp. 47–48 |
+| What exactly is attested, and when? | pp. 38–39; Appendix A3, p. 47 |
+| What does the citizen check in the audit trail? | p. 39 |
+| What are factors F1–F3, and which ones does TZPC remove? | Appendix A3, pp. 47–48 |
 
 ## 5. References
 
-`arm2009trustzone`, `android-trusty`, `nunes2021toctou`, `sailer2004ima`, `cerdeira2020sok`, `pillai2024privadome`. Course: *Internet of Things Security*, slides 4, 18, 26–29, 32.
+`arm2009trustzone`, `nunes2021toctou`, `sailer2004ima`, `cerdeira2020sok`, `pillai2024privadome`. Course: *Internet of Things Security*, slides 4, 18, 32.

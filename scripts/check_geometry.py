@@ -13,6 +13,7 @@ The coordinates and camera values of the example are illustrative, not from the 
 from __future__ import annotations
 
 import math
+import random
 import sys
 
 R = 6_371_000.0  # mean Earth radius in metres (assumption of this script)
@@ -74,6 +75,20 @@ def main() -> int:
 
     # 0.001 degree of latitude in metres.
     print(f"0.001 deg of latitude = {R * math.radians(0.001):.1f} m (USNA table: 111 m)")
+
+    # Own analysis: the cone test without arccos, square root or division, for 0 < theta < 90 deg:
+    # phi <= theta  <=>  DotP >= 0 and DotP^2 >= cos^2(theta) * NormSquare.
+    # Only products and comparisons are left, so the final bit could be computed inside the MPC.
+    rng, differ = random.Random(20261213), 0
+    for _ in range(100_000):
+        d, c = [(rng.uniform(-500, 500), rng.uniform(-500, 500)) for _ in range(2)]
+        half = rng.uniform(5, 85)
+        dotp = d[0] * c[0] + d[1] * c[1]
+        norm2 = (d[0] ** 2 + d[1] ** 2) * (c[0] ** 2 + c[1] ** 2)
+        plain = dotp >= 0 and dotp ** 2 >= math.cos(math.radians(half)) ** 2 * norm2
+        differ += plain != (angle(d, c) <= half)
+    print(f"cone test with products and comparisons only: {differ} of 100000 random cases differ")
+    ok &= differ == 0
     print("all geometry checks passed" if ok else "a geometry check failed")
     return 0 if ok else 1
 
