@@ -34,6 +34,9 @@ Taking Algorithm 1 as the intended function, the citizen should learn one bit pe
 4. The location and the vicinity thresholds are unauthenticated citizen inputs, so the three locations can be fake. Queries are anonymous (via Tor, p. 39), so the regulator cannot link them.
    Even an ideal functionality would let a citizen probe with chosen inputs: in the malicious model the simulator extracts whatever input the party uses (Evans et al. 2018, §2.3.3).
    Algorithm 2 makes each probe return values for all n drones at once.
+5. Proxy identifiers, the safeguard of p. 40, do not stop the attack. Even with fresh identifiers at every query, the revealed values link the drones: three queries give six equations for four unknowns per drone (position and heading vector), and the two spare equations tell right triples from wrong ones.
+   In a simulation with 300 drones, values rounded to one unit and up to 5 s between queries, at least 299 drones are linked and located with a median error below 1 m. With values rounded to 100 units, 238 are linked, with a median error of about 60 m.
+   Assumptions: plane, straight flight at constant speed, 10 km square (`scripts/check_leakage.py`).
 
 **Verdict.** H1 is right that every drone's intermediates reach the citizen and that this exceeds the intended functionality. It is wrong that they are masked: DotP and NormSquare are revealed in the clear.
 

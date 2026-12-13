@@ -68,6 +68,76 @@ def h1_trilateration() -> bool:
     return ok
 
 
+def proxy_run(n, side, step, dt):
+    """Link n drones across three queries whose identifiers are fresh each time.
+
+    side: distance between the citizen's fake positions, metres; step: rounding of the
+    revealed values; dt: seconds between two queries, the drones moving meanwhile.
+    Returns (drones linked correctly, median position error in metres).
+    """
+    drones = []
+    for _ in range(n):
+        speed, ang = rng.uniform(5, 20), rng.uniform(0, 2 * math.pi)
+        drones.append(((rng.uniform(-5000, 5000), rng.uniform(-5000, 5000)),
+                       (speed * math.cos(ang), speed * math.sin(ang))))   # displacement in 1 s
+    seen = []
+    for k, q in enumerate([(0.0, 0.0), (side, 0.0), (0.0, side)]):
+        rows = []
+        for i, (pos, d) in enumerate(drones):
+            c = sub(q, (pos[0] + d[0] * dt * k, pos[1] + d[1] * dt * k))
+            rows.append((round(dot(d, c) / step) * step,
+                         round(dot(d, d) * dot(c, c) / step) * step, i))
+        rng.shuffle(rows)                                        # no usable identifier or order
+        seen.append(rows)
+
+    linked, errors = 0, []
+    reach = 20 * side + step + 2 * 400 * dt                      # |D . (q_k - q_1)| <= 20 m * side
+    for p0, n0, true in seen[0]:
+        best = None
+        near = [[r for r in seen[k] if abs(r[0] - p0) <= reach] for k in (1, 2)]
+        for p1, n1, i1 in near[0]:
+            for p2, n2, i2 in near[1]:
+                # D . q_k = DotP_k - DotP_1 + |D|^2 k dt: solve for |D|^2 by iteration
+                s = ((p1 - p0) ** 2 + (p2 - p0) ** 2) / side ** 2
+                for _ in range(30):
+                    d = ((p1 - p0 + s * dt) / side, (p2 - p0 + 2 * s * dt) / side)
+                    old, s = s, dot(d, d)
+                    if abs(s - old) < 1e-9 or s > 1e6:
+                        break
+                if not 24 <= s <= 410:                           # speeds of 5 to 20 m/s only
+                    continue
+                r0 = n0 / s
+                x = (r0 - n1 / s + side ** 2 - 2 * dt * p0 + s * dt ** 2
+                     - 2 * side * d[0] * dt) / (2 * side)
+                y = (r0 - n2 / s + side ** 2 - 4 * dt * p0 + 4 * s * dt ** 2
+                     - 4 * side * d[1] * dt) / (2 * side)
+                # two equations left over: |pos|^2 = r0 and D . pos = -DotP_1
+                miss = (abs(math.hypot(x, y) - math.sqrt(max(r0, 0.0)))
+                        + abs(dot(d, (x, y)) + p0) / math.sqrt(s))
+                if best is None or miss < best[0]:
+                    best = (miss, i1, i2, (x, y))
+        if best:
+            linked += best[1] == best[2] == true
+            errors.append(math.dist(best[3], drones[true][0]))
+    return linked, sorted(errors)[len(errors) // 2]
+
+
+def h1_proxy_ids() -> bool:
+    """Fresh proxy identifiers (p. 40) do not stop the three-query attack."""
+    print("\nH1, proxy identifiers (p. 40): fresh random identifiers at every query")
+    ok = True
+    for side, step, dt, least in ((300, 1, 0.0, 0.99), (300, 1, 1.0, 0.95), (1000, 1, 5.0, 0.95)):
+        linked, err = proxy_run(300, side, step, dt)
+        ok &= linked >= least * 300
+        print(f"  300 drones, fake positions {side} m apart, {dt:.0f} s between queries: "
+              f"{linked}/300 linked, median position error {err:.1f} m")
+    linked, err = proxy_run(300, 300, 100, 0.0)
+    print(f"  values rounded to 100 units instead of 1: {linked}/300 linked, median error {err:.0f} m")
+    print("  three queries give 6 equations for 4 unknowns: the 2 left over test each triple.")
+    print("  Assumptions: plane, straight flight at constant speed, 10 km square.")
+    return ok
+
+
 def h2_multiplicative() -> bool:
     """NearbyLat = (diff - LatVicinity) * c * r with c, r > 0."""
     print("\nH2: positive multiplicative masks keep the sign; the citizen chooses LatVicinity")
@@ -116,7 +186,7 @@ def h3_additive() -> bool:
 
 
 def main() -> int:
-    results = [h1_trilateration(), h2_multiplicative(), h3_additive()]
+    results = [h1_trilateration(), h1_proxy_ids(), h2_multiplicative(), h3_additive()]
     print(f"\n{'all demonstrations behaved as stated' if all(results) else 'a demonstration failed'}")
     return 0 if all(results) else 1
 

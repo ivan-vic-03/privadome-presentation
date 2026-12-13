@@ -48,6 +48,7 @@ Measured values behind slide 12 (Figs. 3–4, pp. 36–37; Fig. 6c, p. 39; launc
 **Q4. Why secret sharing and not garbled circuits?** (slide 14)
 - Algorithm 2 as a garbled circuit takes 685 MB for n = 1000 against about 6.5 MB, and a fresh one is needed per query (p. 35).
 - The GC variant (Algorithm 3) uses a non-oblivious `if`, so the regulator learns how many drones are near the citizen (p. 44). It still needs 12.1 MB per query with 10 drones nearby, about double the 6.59 MB of secret sharing (Fig. 8, p. 45).
+- Why MOTION? The paper gives no comparison between secret-sharing frameworks; it names ABY and ABY2.0 as options to explore (p. 36, [35, 75]). Own analysis: PD-MPC has two parties, and MOTION's authors report that it is slower than ABY for two parties (7× on LAN, 2× on WAN, for a neural network; Braun et al. 2022, p. 8:29). ABY2.0, co-written by two Privadome authors, makes the online traffic of a dot product "independent of the vector dimension" (Patra et al. 2021, §1).
 - Fig. 7, p. 45: 51.9 ± 6.2 s over WAN for n = 1000 with 10 drones nearby, on a different WAN (Azure US West-Central, RTT 282 ms).
 
 **Q5. How accurate is the field-of-view test?**
@@ -88,7 +89,39 @@ Measured values behind slide 12 (Figs. 3–4, pp. 36–37; Fig. 6c, p. 39; launc
 - No audit trail is stored, time-stamped or signed (R23). The "blur" does not average (R24).
 - These are faults of the published prototype. They do not show that the design is wrong, and the authors may have used other code for their measurements.
 
-**Q12. How is this related to the course?**
+**Q12. Would the proxy identifiers of p. 40 stop the leak?** (slide 14; own analysis)
+- They stop what the paper has in mind: colluding citizens who publish drone names to draw a map (p. 40).
+- They do not stop the three-query attack. DotP and NormSquare still arrive for every drone, and the values themselves link the drones between queries ([`hypotheses.md`](hypotheses.md) H1, point 5).
+- Simulation, 300 drones, fresh identifiers at every query: at least 299 linked, median position error below 1 m (`scripts/check_leakage.py`).
+- They also add a server "trusted both by citizens and drone delivery authorities" (p. 40): one more party to trust.
+
+**Q13. How would you close the leak?** (own analysis)
+- Reveal only the final bit: finish the test inside the MPC.
+- Neither arccos nor a square root is needed. For θ below 90°, φ ≤ θ is the same as DotP ≥ 0 and DotP² ≥ cos²θ · NormSquare: products and comparisons only (checked on 100,000 random cases, `scripts/check_geometry.py`).
+- The price is the switch to Boolean sharing. For the two nearness comparisons alone the paper measures 104.7 MB instead of 6.59 MB for n = 1000 (p. 36). The squares also need more than 32 bits. We did not implement it.
+- Even then a citizen can probe with fake positions, one bit per drone and query. Stopping that needs rate limits or proof of location, in tension with anonymous queries.
+
+**Q14. If the regulator could publish compliance reports, why is MPC needed?**
+- The paper asks this itself (p. 39): the regulator could check all audit trails and "publish a compliance report for all drones on a public forum". If the report also gave drone positions, citizens could look up the drones near them.
+- Its answer: such a report "does not provide any mechanism for the citizens to seek further accountability". With PD-MPC the citizen knows which drones to ask, and could request their own footage (p. 39).
+- Own analysis: a public report with positions would also expose every delivery route, the risk studied by Ding et al. (2022).
+
+**Q15. Does the audit request reveal what the query hid?** (slide 8; own analysis)
+- Partly, yes. The citizen asks the shortlisted drones for their trails, directly or through the regulator (p. 39). The regulator knows where those drones are, so it learns roughly where *somebody* is.
+- The paper relies on anonymity here, "e.g., Tor" (p. 39). But it argues that anonymity is not enough for the first step: anonymous location queries can be de-identified from their history (p. 31, citing [76]). The same objection applies to the second step.
+- Possible answers: direct radio contact with the drone, requests to extra random drones, or audit trails that every drone publishes regularly.
+
+**Q16. Who has built on Privadome?**
+- Nobody among the citing works we could read: seven of nine, all read in full; none extends, implements or measures PD-MPC or PD-ROS ([`background/13`](../background/13-follow-up-work.md)).
+- Two were not obtained: a survey on trusted execution for UAVs (Dong et al., ACM Computing Surveys, 2025) and a book chapter. The survey is the most likely to discuss PD-ROS.
+
+**Q17. How does it compare with threshold PSI for drones (Cornacchia, Lazzeretti, Rigoni, Ventura, PoPETs 2026)?**
+- Different parties are protected: Privadome protects citizens from drones, t-PSI protects cooperating *drones* from each other and from the ground station. The drones learn which zones at least t of them have visited, and nothing about who went where.
+- Same tool family, secret sharing, used differently: Privadome runs an interactive two-party computation (6.59 MB per query, n = 1000); t-PSI sends one anonymous message per drone and round (113.1 KB for 64 drones, 1000 zones; p. 301), prepared by an offline Key-Holder.
+- Opposite view of position reports: Privadome needs them; the t-PSI paper lists rules that make drones broadcast their position among the risks to address (§9, p. 302).
+- In both, the cryptographic protocol assumes semi-honest parties (t-PSI adds an active attacker on the network), and both assume an anonymous channel they do not evaluate (Privadome p. 39; t-PSI §3.1, p. 293).
+
+**Q18. How is this related to the course?**
 - *Threat Modeling and Secure Design*: bystanders (slide 17), privacy design strategies Hide, Enforce, Demonstrate (slide 18).
 - *Drones*: drone DFD and STRIDE (slides 8–9), Remote ID trackability (slide 27).
 - *Privacy-Preserving Computation*: MPC (slide 14), garbled circuits (slides 61–84), secret sharing (slides 87–90), MPC from secret sharing (slide 147 onwards).
