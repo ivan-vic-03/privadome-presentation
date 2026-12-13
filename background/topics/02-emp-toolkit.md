@@ -35,7 +35,7 @@ sequenceDiagram
   G->>E: Wire labels for ALICE's private inputs
   Note over G,E: Oblivious Transfer (emp-ot) for BOB's input wire labels
   loop Streaming gate by gate
-    G->>E: Half-Gate ciphertexts (2 x 128-bit per AND gate; 0 for XOR)
+    G->>E: Half-Gate ciphertexts (2 x 128-bit per AND gate, 0 for XOR)
     E->>E: Decrypt active wire label locally
   end
   E->>G: Output wire labels (or reveal<T>(ALICE))
