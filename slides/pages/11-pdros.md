@@ -1,5 +1,5 @@
 ---
-clicks: 3
+clicks: 2
 section: Solution
 ---
 
@@ -16,7 +16,7 @@ section: Solution
 - apps read PrivVideoFeed
 - click: launcher sends SROS manifests to secure world
 - secure-world logger attests kernel, ROS 2, SROS
-- click: logger signs, sends time-stamped trail
+- logger signs, sends time-stamped trail
 - this is the design: published code lacks the trail
 - checks: integrity, Sanitizer-FE, pub/sub (pp. 38–39)
 -->

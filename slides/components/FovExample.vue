@@ -10,7 +10,7 @@
  *   A in view     C = (33.1, 100.1) m  105.4 m  phi = 18.30 deg  near, shortlisted
  *   B behind      C = (0.0, -89.0) m    89.0 m  phi = 180 deg    near, not shortlisted
  *   C to the side C = (248.3, 22.2) m  249.3 m  phi = 84.88 deg  not near
- * step: pass $clicks (0 cone, 1 citizens, 2 lines 1-2, 3 lines 3-6, 4 Algorithm 2).
+ * step: pass $clicks (0 cone and citizens, 1 lines 1-2, 2 lines 3-6, 3 Algorithm 2).
  */
 import { computed, useId } from 'vue'
 
@@ -60,10 +60,10 @@ const TOP1 = 8
 const TOP2 = TOP1 + boxH(plain) + 14
 const rowY = (top: number, i: number) => top + HEAD + 4 + (i + 0.5) * PITCH
 const rows = computed(() => [
-  // Lines 1-2 appear at step 2, lines 3-6 at step 3, when they are explained.
-  ...plain.map((l, i) => ({ ...l, y: rowY(TOP1, i), at: i < 2 ? 2 : 3 }))
+  // Lines 1-2 appear at step 1, lines 3-6 at step 2, when they are explained.
+  ...plain.map((l, i) => ({ ...l, y: rowY(TOP1, i), at: i < 2 ? 1 : 2 }))
     .filter(l => props.step >= l.at).map(l => ({ ...l, now: props.step === l.at })),
-  ...(props.step >= 4 ? mpc.map((l, i) => ({ ...l, y: rowY(TOP2, i), now: i === 0 })) : []),
+  ...(props.step >= 3 ? mpc.map((l, i) => ({ ...l, y: rowY(TOP2, i), now: i === 0 })) : []),
 ])
 const parts = (code: string) => code.split('*').map((text, i) => ({ text, vec: i % 2 === 1 }))
 const traceX = { A: 800, B: 830, C: 860 } as const
@@ -91,15 +91,15 @@ const traceX = { A: 800, B: 830, C: 860 } as const
     <!-- Scale bar and parameters -->
     <line class="scale" x1="8" y1="382" :x2="8 + 100 * K" y2="382" />
     <text class="t" x="8" y="368">100 m</text>
-    <text class="t" x="124" y="386">θ = 36.9°, {{ step >= 4 ? '|Δ| ≤ 0.001°' : 'radius 111 m' }}</text>
+    <text class="t" x="124" y="386">θ = 36.9°, {{ step >= 3 ? '|Δ| ≤ 0.001°' : 'radius 111 m' }}</text>
 
     <!-- Vicinity: radius in Algorithm 1, latitude and longitude thresholds in Algorithm 2 -->
-    <circle v-if="step === 2 || step === 3" class="vic" :cx="O.x" :cy="O.y" :r="radius" />
-    <rect v-if="step >= 4" class="vic" :x="box.x" :y="box.y" :width="box.w" :height="box.h" />
-    <text v-if="step >= 2" class="t strong" :x="C.x" :y="C.y + 40" text-anchor="middle">too far</text>
+    <circle v-if="step === 1 || step === 2" class="vic" :cx="O.x" :cy="O.y" :r="radius" />
+    <rect v-if="step >= 3" class="vic" :x="box.x" :y="box.y" :width="box.w" :height="box.h" />
+    <text v-if="step >= 1" class="t strong" :x="C.x" :y="C.y + 40" text-anchor="middle">too far</text>
 
     <!-- Angle test: rays and phi -->
-    <g v-if="step >= 3">
+    <g v-if="step >= 2">
       <line class="ray yes-line" :x1="O.x" :y1="O.y" :x2="A.x" :y2="A.y" />
       <path class="arc yes-arc" :d="`M${O.x},${O.y - 50} A50,50 0 0,1 ${O.x + 50 * sinPhi},${O.y - 50 * cosPhi}`" />
       <text class="t yes-text" :x="O.x" y="46" text-anchor="middle">φ = 18°, in view</text>
@@ -112,26 +112,26 @@ const traceX = { A: 800, B: 830, C: 860 } as const
     <text class="t" :x="O.x + 11" :y="O.y + 25">drone</text>
 
     <!-- Citizens (painted on top of rays) -->
-    <g v-if="step >= 1">
-      <g :class="['person', { yes: step >= 3 }]">
+    <g>
+      <g :class="['person', { yes: step >= 2 }]">
         <circle :cx="A.x" :cy="A.y" r="13" /><text :x="A.x" :y="A.y + 1">A</text>
       </g>
-      <g :class="['person', { no: step >= 3 }]">
+      <g :class="['person', { no: step >= 2 }]">
         <circle :cx="B.x" :cy="B.y" r="13" /><text :x="B.x" :y="B.y + 1">B</text>
       </g>
-      <g :class="['person', { no: step >= 2 }]">
+      <g :class="['person', { no: step >= 1 }]">
         <circle :cx="C.x" :cy="C.y" r="13" /><text :x="C.x" :y="C.y + 1">C</text>
       </g>
     </g>
 
     <!-- Pseudocode with the citizens that reach each line -->
-    <g v-if="step >= 2" class="algo">
+    <g v-if="step >= 1" class="algo">
       <rect class="head" :x="X" :y="TOP1" :width="W" :height="HEAD" />
       <rect class="frame" :x="X" :y="TOP1" :width="W" :height="boxH(plain)" />
       <text class="t mid strong" :x="X + 12" :y="TOP1 + HEAD / 2">Algorithm 1: in the clear</text>
       <text class="t mid" :x="X + W - 6" :y="TOP1 + HEAD / 2" text-anchor="end">reached by</text>
     </g>
-    <g v-if="step >= 4" class="algo mpc">
+    <g v-if="step >= 3" class="algo mpc">
       <rect class="head" :x="X" :y="TOP2" :width="W" :height="HEAD" />
       <rect class="frame" :x="X" :y="TOP2" :width="W" :height="boxH(mpc)" />
       <text class="t mid strong" :x="X + 12" :y="TOP2 + HEAD / 2">Algorithm 2: with MPC</text>

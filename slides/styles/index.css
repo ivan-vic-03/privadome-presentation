@@ -263,12 +263,6 @@
   text-decoration: none;
 }
 
-.slidev-layout .deck-clincher {
-  font-size: 22px;
-  font-weight: 600;
-  color: var(--deck-paper);
-}
-
 .slidev-layout .deck-affil {
   margin-top: 8px;
   font-size: 18px;

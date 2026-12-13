@@ -8,8 +8,6 @@ title: 'Thank you for your attention!'
 
 # Thank you for your attention!
 
-<div class="deck-clincher">A privacy dome, for drones that play by the rules</div>
-
 <div class="deck-affil">
 Privadome: Delivery Drones and Citizen Privacy<br>
 Gokulnath M. Pillai, Ajith Suresh, Eikansh Gupta, Vinod Ganapathy, Arpita Patra<br>
@@ -30,8 +28,7 @@ doi.org/10.56553/popets-2024-0039
 </div>
 
 <!--
-- clincher: privacy dome, for drones that play by rules
-- pause, then "Thank you"
-- after applause: back to slide 8, solution diagram
+- pause after the 88%, then "Thank you"
+- after applause: slide 8, one click, solution diagram
 - listen carefully, repeat each question
 -->

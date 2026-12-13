@@ -1,5 +1,5 @@
 ---
-clicks: 3
+clicks: 1
 section: Solution
 ---
 
@@ -11,8 +11,8 @@ section: Solution
 
 <!--
 - inputs stay private
-- click: secret shares, two parties
-- click: all n drones, same work
+- secret shares, two parties
+- all n drones, same work
 - no count of nearby drones (GC leaks it, p. 44)
 - click: early termination on phone (arccos, sqrt, div)
 - 1-drone 21.5 MB → 45.1 KB; batched 6.6 KB/drone

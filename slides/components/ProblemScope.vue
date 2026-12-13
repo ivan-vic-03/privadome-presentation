@@ -3,10 +3,9 @@
  * The specific problem (slide 7), keywords only: assignment item 5 asks for the
  * privacy risk, why existing approaches are not enough, and the assumptions.
  * The details are in the presenter notes; scripts/lint_slides.py counts these words.
- * step 0: the two questions; 1: what existing work covers (gold: its gap, p. 41);
- * 2: trust assumptions (pp. 32-33).
+ * Top: the two questions and what existing work covers (gold: its gap, p. 41);
+ * bottom: trust assumptions (pp. 32-33).
  */
-withDefaults(defineProps<{ step?: number }>(), { step: 0 })
 </script>
 
 <template>
@@ -20,7 +19,7 @@ withDefaults(defineProps<{ step?: number }>(), { step: 0 })
     </g>
 
     <!-- Why existing work is not enough: FPV detectors; Privaros and AliDrone -->
-    <g v-if="step >= 1">
+    <g>
       <rect class="gap" x="112" y="158" width="200" height="50" />
       <text class="key" x="212" y="183">FPV-only</text>
       <rect class="gap" x="568" y="158" width="200" height="50" />
@@ -28,7 +27,7 @@ withDefaults(defineProps<{ step?: number }>(), { step: 0 })
     </g>
 
     <!-- Trust assumptions -->
-    <g v-if="step >= 2">
+    <g>
       <rect class="trust" x="0" y="280" width="880" height="62" />
       <text class="key" x="440" y="311">Assumed: TEE, semi-honest regulator</text>
     </g>

@@ -5,8 +5,8 @@
  * 1: Sanitizer-FE alone subscribes to VideoFeed, sends frames by a secure monitor call
  *    to the trusted blur, publishes PrivVideoFeed (p. 38);
  * 2: the launcher stores each app's SROS manifest, while the secure-world audit logger
- *    attests the normal world at each launch (p. 38);
- * 3: on a citizen's query the audit logger signs and sends the audit trail (p. 38, Figure 5).
+ *    attests the normal world at each launch (p. 38); on a citizen's query the logger
+ *    signs and sends the audit trail (p. 38, Figure 5).
  */
 import { useId } from 'vue'
 
@@ -82,11 +82,8 @@ function cyl(x: number, y: number, w: number, h: number): string {
       <text class="flbl" x="536" y="149" text-anchor="middle">attests</text>
       <polyline class="flow" points="101,302 101,346 533,346 533,186 602,186" />
       <text class="flbl" x="316" y="336" text-anchor="middle">SROS manifests</text>
-      <line :class="['flow', { both: step >= 3 }]" x1="712" y1="200" x2="712" y2="244" />
-    </g>
-
-    <!-- The citizen asks the logger, which signs and sends the trail -->
-    <g v-if="step >= 3" class="add">
+      <line class="flow both" x1="712" y1="200" x2="712" y2="244" />
+      <!-- The citizen asks the logger, which signs and sends the trail -->
       <rect class="el ext" x="606" y="342" width="212" height="48" />
       <text class="lbl" x="712" y="366">Citizen</text>
       <polyline class="flow both" points="822,172 848,172 848,366 820,366" />
