@@ -19,7 +19,7 @@ There are two generations, and the paper does not distinguish them: it says "SRO
 ## 2. How it works
 
 SROS 2 gives each node an **enclave**: a folder with its certificate and private key, the certificates of the two authorities that sign identities and permissions, and two signed files:
-- *governance*: rules for the whole domain, such as "encrypt and authenticate everything";
+- *governance*: rules for the whole domain, for example that all messages are encrypted and authenticated;
 - *permissions*: the topics this node may publish and subscribe to. Everything else is denied.
 
 When a node starts, DDS Security checks these files and refuses topics that are not listed.

@@ -48,7 +48,7 @@ The comparison with t-PSI, point by point, is in [questions](../analysis/questio
 
 ## 3. Limitations and open points
 
-- The two works marked [TO VERIFY] may change the sentence "nobody has built on it".
+- The two works marked [TO VERIFY] may change this conclusion: so far, nobody has built on Privadome.
 - dblp could not be queried by script.
 
 ## 4. Self-check
