@@ -1,5 +1,5 @@
 ---
-clicks: 4
+clicks: 3
 section: Solution
 ---
 
@@ -12,7 +12,7 @@ section: Solution
 <!--
 - drone heading north, D from two fixes
 - θ: half angle of view
-- click: three citizens A, B, C
+- three citizens A, B, C
 - click: lines 1–2, radius 111 m → C stops
 - click: lines 3–6, φ = angle between D and C
 - A 18° → True; B 180° → False

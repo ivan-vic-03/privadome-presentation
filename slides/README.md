@@ -32,3 +32,8 @@ Run from the repository root: `pnpm dev`, then open `/presenter` for notes and t
 | 15 | Code and text, then back to the 88% | Results & Limits | 0:45 | solution: limitations, closing |
 | 16 | Clincher, thank you & links | — | applause | then back to slide 8 for questions |
 | | **Total** | | **10:00** | then 2 minutes of questions |
+
+## Clicks
+
+Eleven in all: slides 3, 4, 8, 10, 12 and 14 have one, slide 11 two, slide 9 three; every other slide is complete when it opens.
+A click stays only where the next part would give away something not yet introduced, or would overload a drawing.

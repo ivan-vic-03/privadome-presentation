@@ -32,6 +32,6 @@ doi.org/10.56553/popets-2024-0039
 <!--
 - clincher: privacy dome, for drones that play by rules
 - pause, then "Thank you"
-- after applause: back to slide 8, solution diagram
+- after applause: slide 8, one click, solution diagram
 - listen carefully, repeat each question
 -->

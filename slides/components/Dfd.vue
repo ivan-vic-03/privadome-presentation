@@ -4,9 +4,10 @@
  * rectangle = external entity, rounded box = process, cylinder = data store,
  * arrow = data flow, dashed box = trust boundary ("Threat Modeling and Secure Design" slide 5, "Drones" slide 8).
  *
- * mode 'build'    : slide 3, the scenario assembled step by step
- * mode 'threats'  : slide 4, LINDDUN (circles) and STRIDE (squares) badges, analysis/linddun.md and stride.md
- * mode 'solution' : slide 8, what Privadome adds, in Rosso Sapienza
+ * mode 'build'    : slide 3; step 0: bystander, camera, apps; 1: the whole scenario
+ * mode 'threats'  : slide 4; step 0: LINDDUN (circles) and STRIDE (squares) badges, analysis/linddun.md and stride.md;
+ *                   1: the naive query and its threats
+ * mode 'solution' : slide 8, what Privadome adds, in Rosso Sapienza; step 0: PD-MPC; 1: PD-ROS and the audit
  * step            : pass $clicks from the slide
  */
 import { computed, useId } from 'vue'
@@ -22,24 +23,15 @@ const arrows = { '--arrow-k': `url(#${uid}-k)`, '--arrow-r': `url(#${uid}-r)` }
 
 const shown = computed(() => {
   const s = new Set<string>()
-  const st = props.step
-  if (props.mode === 'build') {
-    s.add('base0')
-    if (st >= 1) s.add('base1')
-    if (st >= 2) s.add('base2')
-    if (st >= 3) s.add('bounds')
-    return s
-  }
-  for (const g of ['base0', 'base1', 'base2', 'bounds']) s.add(g)
+  const next = props.step >= 1
+  if (props.mode !== 'build' || next) s.add('rest')
   if (props.mode === 'threats') {
-    if (st >= 1) s.add('linddun')
-    if (st >= 2) s.add('query')
-    if (st >= 3) s.add('stride')
+    s.add('badges')
+    if (next) s.add('query')
   }
-  else {
-    if (st >= 1) s.add('mpc')
-    if (st >= 2) s.add('ros')
-    if (st >= 3) s.add('audit')
+  else if (props.mode === 'solution') {
+    s.add('mpc')
+    if (next) s.add('ros')
   }
   return s
 })
@@ -93,7 +85,7 @@ const stride: { id: string, x: number, s: Status }[] = [
     </defs>
 
     <!-- Trust boundaries -->
-    <g v-if="shown.has('bounds')" class="base">
+    <g v-if="shown.has('rest')" class="base">
       <rect class="bound" x="244" y="52" width="350" :height="droneBoundHeight" />
       <text class="blabel" x="256" y="73">Drone (operator)</text>
       <rect class="bound" x="618" y="52" width="256" height="166" />
@@ -103,7 +95,7 @@ const stride: { id: string, x: number, s: Status }[] = [
     </g>
 
     <!-- Bystander filmed by the drone camera; the apps consume the video -->
-    <g v-if="shown.has('base0')" class="base">
+    <g class="base">
       <rect class="el" x="6" y="144" width="140" height="50" />
       <text class="lbl" x="76" y="169">Bystander</text>
       <rect class="el" x="250" y="144" width="84" height="50" rx="18" />
@@ -120,7 +112,7 @@ const stride: { id: string, x: number, s: Status }[] = [
     </g>
 
     <!-- Footage to the operator cloud, then external entity Delivery company -->
-    <g v-if="shown.has('base1')" class="base">
+    <g v-if="shown.has('rest')" class="base">
       <path class="el" :d="cyl(652, 258, 148, 56)" />
       <text class="lbl" x="726" y="292">Footage</text>
       <rect class="el" x="632" y="348" width="228" height="46" />
@@ -129,11 +121,11 @@ const stride: { id: string, x: number, s: Status }[] = [
       <line class="flow" x1="726" y1="314" x2="726" y2="346" />
       <text class="flbl" x="742" y="343">video</text>
     </g>
-    <text v-if="shown.has('base1') && !shown.has('ros')" class="flbl" x="530" y="159" text-anchor="middle">raw video</text>
+    <text v-if="shown.has('rest') && !shown.has('ros')" class="flbl" x="530" y="159" text-anchor="middle">raw video</text>
     <text v-if="shown.has('ros')" class="flbl add-text" x="530" y="159" text-anchor="middle">blurred</text>
 
     <!-- Location reporting to the regulator -->
-    <g v-if="shown.has('base2')" class="base">
+    <g v-if="shown.has('rest')" class="base">
       <rect class="el" x="250" y="80" width="180" height="50" rx="18" />
       <text class="lbl" x="340" y="105">Location report</text>
       <rect class="el" x="644" y="80" width="164" height="46" rx="18" />
@@ -159,7 +151,8 @@ const stride: { id: string, x: number, s: Status }[] = [
       <text class="flbl" x="246" y="18">secret shares only</text>
     </g>
 
-    <!-- Privadome: PD-ROS in the drone's secure world -->
+    <!-- Privadome: PD-ROS in the drone's secure world; on request the logger signs and sends the trail
+         (Figure 5, p. 38; flow F8) -->
     <g v-if="shown.has('ros')" class="add">
       <text class="tag" x="584" y="236" text-anchor="end">PD-ROS</text>
       <rect class="bound" x="254" y="244" width="332" height="136" />
@@ -173,11 +166,7 @@ const stride: { id: string, x: number, s: Status }[] = [
       <text class="flbl" x="302" y="226">raw</text>
       <line class="flow" x1="399" y1="274" x2="399" y2="196" />
       <text class="flbl" x="415" y="228">blurred</text>
-      <line :class="['flow', { both: shown.has('audit') }]" x1="418" y1="302" x2="464" y2="302" />
-    </g>
-
-    <!-- Privadome: audit request to the logger, which signs and sends the trail (Figure 5, p. 38; flow F8) -->
-    <g v-if="shown.has('audit')" class="add">
+      <line class="flow both" x1="418" y1="302" x2="464" y2="302" />
       <polyline class="flow both" points="190,358 340,358 340,330" />
       <text class="flbl" x="354" y="358">signed trail</text>
     </g>
@@ -191,7 +180,7 @@ const stride: { id: string, x: number, s: Status }[] = [
     </g>
 
     <!-- Threat badges -->
-    <g v-if="shown.has('linddun')">
+    <g v-if="shown.has('badges')">
       <g v-for="b in linddun" :key="`l-${b.id}-${b.x}`" :class="['badge', b.s]">
         <circle :cx="b.x" :cy="b.y" r="19" />
         <text :x="b.x" :y="b.y + 1">{{ b.id }}</text>
@@ -213,7 +202,7 @@ const stride: { id: string, x: number, s: Status }[] = [
         <text :x="b.x" :y="b.y + 1">{{ b.id }}</text>
       </g>
     </g>
-    <g v-if="shown.has('stride')">
+    <g v-if="shown.has('badges')">
       <g v-for="b in stride" :key="`s-${b.id}`" :class="['badge', b.s]">
         <rect :x="b.x" y="208" width="36" height="36" />
         <text :x="b.x + 18" y="227">{{ b.id }}</text>

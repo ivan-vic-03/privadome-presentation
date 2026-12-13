@@ -1,5 +1,5 @@
 ---
-clicks: 3
+clicks: 1
 section: 'Scenario & DFD'
 ---
 
@@ -21,7 +21,7 @@ section: 'Scenario & DFD'
 - bystander: filmed, never asked
 - paper merges 88% and 83% (erratum E1)
 - click: footage → operator cloud → company
-- click: ID, position → regulator (p. 31)
-- click: dashed = trust boundaries
+- ID, position → regulator (p. 31)
+- dashed = trust boundaries
 - three owners: operator, regulator, citizen
 -->

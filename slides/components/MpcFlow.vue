@@ -1,9 +1,9 @@
 <script setup lang="ts">
 /*
  * PD-MPC (paper §3, pp. 34-36; Algorithm 2, p. 35).
- * step 0: private inputs; 1: secret shares into the two-party computation;
- * 2: the same work for all n drones (oblivious, pp. 34-35);
- * 3: per-drone values to the phone, which finishes the two tests in the clear (pp. 35-36):
+ * step 0: private inputs, secret shares into the two-party computation,
+ *    the same work for all n drones (oblivious, pp. 34-35);
+ * 1: per-drone values to the phone, which finishes the two tests in the clear (pp. 35-36):
  *    angle ("early termination"), 21.5 MB -> 45.1 KB for one loop iteration, i.e. one drone;
  *    nearness, 104.7 -> 6.59 MB per query at n = 1000, as MPC needs no Boolean switch.
  */
@@ -40,16 +40,13 @@ const arrows = { '--arrow-k': `url(#${uid}-k)`, '--arrow-r': `url(#${uid}-r)` }
     <text class="t" x="762" y="186">heading</text>
 
     <!-- Two-party computation -->
-    <g v-if="step >= 1">
+    <g>
       <rect class="mpc" x="312" y="36" width="256" height="196" rx="14" />
       <text class="h accent" x="440" y="68">Two-party MPC</text>
       <line class="flow" x1="226" y1="134" x2="310" y2="134" />
       <line class="flow" x1="654" y1="134" x2="570" y2="134" />
       <text class="s" x="269" y="122">shares</text>
       <text class="s" x="611" y="122">shares</text>
-    </g>
-
-    <g v-if="step >= 2">
       <rect class="row" x="342" y="96" width="196" height="32" />
       <rect class="row" x="342" y="136" width="196" height="32" />
       <rect class="row" x="342" y="176" width="196" height="32" />
@@ -60,7 +57,7 @@ const arrows = { '--arrow-k': `url(#${uid}-k)`, '--arrow-r': `url(#${uid}-r)` }
     </g>
 
     <!-- Output to the citizen, angle test on the phone -->
-    <g v-if="step >= 3">
+    <g v-if="step >= 1">
       <polyline class="flow out" points="312,210 278,210 278,334 242,334" />
       <rect class="party accent-box" x="10" y="292" width="230" height="84" />
       <text class="t accent" x="125" y="326">near? φ ≤ θ?</text>

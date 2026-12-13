@@ -2,9 +2,7 @@
 /*
  * Three reasons for choosing Privadome (slide 2), keywords only.
  * The details are in the presenter notes; scripts/lint_slides.py counts these words.
- * step 0: MPC + TEE; 1: Law; 2: Bystanders.
  */
-withDefaults(defineProps<{ step?: number }>(), { step: 0 })
 </script>
 
 <template>
@@ -19,7 +17,7 @@ withDefaults(defineProps<{ step?: number }>(), { step: 0 })
     </g>
 
     <!-- Pillar 2: Law -->
-    <g v-if="step >= 1">
+    <g>
       <rect class="card" x="302" y="84" width="276" height="200" />
       <rect class="head" x="302" y="84" width="276" height="88" />
       <text class="ch" x="440" y="128">Law</text>
@@ -27,7 +25,7 @@ withDefaults(defineProps<{ step?: number }>(), { step: 0 })
     </g>
 
     <!-- Pillar 3: Bystanders -->
-    <g v-if="step >= 2">
+    <g>
       <rect class="card" x="604" y="84" width="276" height="200" />
       <rect class="head" x="604" y="84" width="276" height="88" />
       <text class="ch" x="742" y="128">Bystanders</text>

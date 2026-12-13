@@ -1,6 +1,5 @@
 ---
 class: deck-table
-clicks: 1
 table: true
 section: 'Results & Limits'
 ---
@@ -16,7 +15,7 @@ section: 'Results & Limits'
       <li>audit trail not implemented</li>
     </ul>
   </div>
-  <div v-click>
+  <div>
     <div class="deck-key">Text</div>
     <ul>
       <li>FAA rule: broadcast, no reporting</li>
@@ -35,7 +34,7 @@ section: 'Results & Limits'
 - also: citizen can locate every drone
 - drone 50 m away: "far"; 5 km away: "near"
 - manifest echoed back: not stored, not signed
-- click: text; FAA: regulator needs network Remote ID or UTM
+- text; FAA: regulator needs network Remote ID or UTM
 - paper calls the missed person a false positive (p. 37)
 - close: back to 88%: now a citizen can check
 -->
