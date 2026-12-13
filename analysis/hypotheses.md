@@ -65,7 +65,7 @@ Taking Algorithm 1 as the intended function, the citizen should learn one bit pe
 **Own analysis** (`check_fixed_point.py`, `check_leakage.py` H3).
 - Each party learns the value plus the other party's mask. X^i is the citizen's position relative to drone i, which the regulator knows, so the regulator learns the citizen's coordinate plus the citizen's mask.
 - Re-encoding in the clear needs the masked value to be a real number that fits the fixed-point range. The mask therefore cannot wrap around the ring, and its range M is bounded by 2^(31−#b) in the unit of X.
-- For one value, two candidate positions V apart are distinguished with statistical distance V/M. Cryptographic hiding (around 2^−40) needs about 40 more bits than 32-bit arithmetic offers.
+- For one value, two candidate positions V apart are distinguished with statistical distance V/M. Cryptographic hiding (around 2^−40) needs a mask about 40 bits longer than the value. For V = 10 km the 32-bit range leaves about 18 bits with #b = 0, and 2 with #b = 16.
 - The regulator sees n such values, one per drone, all depending on the same citizen position and each with an independent mask. With uniform masks the citizen is confined to an interval of about 2M/(n+1): for n = 1000 and M = 10 km, about 20 m.
 - Larger masks need fewer fractional bits, and fewer fractional bits cost precision. Fig. 9 shows the same trade-off for products: #b = 6 overflows where #b = 4 and #b = 5 do not.
 

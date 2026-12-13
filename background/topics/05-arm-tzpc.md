@@ -20,7 +20,7 @@ flowchart LR
   Bridge --> Other["Other peripherals"]
 ```
 
-1. Every request on the main bus carries the NS ("non-secure") bit: 0 for the secure world, 1 for the normal world (ARM 2009, §4.1).
+1. Every request on the main bus carries the NS ("non-secure") bit: 0 for the secure world, 1 for the normal world (ARM 2009, §3.2.1).
 2. The bus of the simple peripherals does not carry it. The bridge between the two buses does the check in its place, with the settings of the TZPC.
 3. If a peripheral is marked secure, the bridge rejects any request from the normal world, even from a compromised Linux kernel.
 4. At power-on everything is secure. The trusted start-up code releases only what the normal world needs.

@@ -19,7 +19,7 @@ These two works close part of that gap: the secure world watches the kernel whil
 ## 2. How Privadome uses them
 
 - Page 39 says that such methods "also apply to our setting". They would reduce the risk F1 on a chip without [TZPC](../topics/05-arm-tzpc.md).
-- The same page says they harden the kernel "against zero-day exploits". That is too strong: in TZ-RKP's own test two exploits still changed kernel data ([errata](../../analysis/paper-errata.md) E12).
+- The same page says they "attempted to harden" the kernel "against zero-day exploits". They succeed only in part: in TZ-RKP's own test two exploits still changed kernel data ([errata](../../analysis/paper-errata.md) E12).
 
 ## 3. Limitations
 
@@ -32,7 +32,7 @@ These two works close part of that gap: the secure world watches the kernel whil
 | Question | Where to find the answer |
 |---|---|
 | What does attestation at launch miss? | Appendix A3, p. 47 |
-| Why is "against zero-day exploits" too strong? | `[14]` §6 |
+| Why do they stop zero-day exploits only in part? | `[14]` §6 |
 
 ## 5. References
 

@@ -20,7 +20,7 @@ A *mixed-protocol* framework lets one program use arithmetic shares, Boolean sha
 
 **Is MOTION slower because it supports N parties?** It depends on the workload (Braun et al. 2022, §8.2, Tables 7 and 9):
 - for a two-party neural network, MOTION is 7× slower than ABY on LAN and 2× slower on WAN;
-- for biometric matching, the result is mixed: ABY goes from slightly slower to 1.8× faster on LAN; MOTION goes from 2.0× faster to 1.4× slower on WAN. Here MOTION runs with three parties and ABY with two.
+- for biometric matching, the result is mixed: ABY goes from slightly slower to 1.8× faster on LAN; MOTION goes from 2.0× faster to 1.4× slower on WAN. Here MOTION runs with three parties and many copies of the circuit at once (SIMD, time per copy), ABY with two parties. Without SIMD, MOTION is far slower: at least 5.71 s on LAN where ABY takes 0.24 s.
 
 ## 2. How Privadome uses it
 

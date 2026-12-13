@@ -181,7 +181,7 @@ def h3_additive() -> bool:
     for frac_bits in (0, 5, 10, 16):
         m_max = 2 ** (31 - frac_bits)               # signed 32-bit, values in metres
         print(f"  b={frac_bits:2}: largest mask ~ {m_max:13,} m, distance for V = 10 km: "
-              f"{min(1.0, 1e4 / m_max):.1e}")
+              f"{min(1.0, 1e4 / m_max):.1e} = 2^-{math.log2(m_max / 1e4):.1f}")
     return ok
 
 

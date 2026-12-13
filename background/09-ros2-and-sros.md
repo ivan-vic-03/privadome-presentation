@@ -17,7 +17,7 @@ The paper says "SROS" throughout §4, but its prototype runs on ROS 2 and theref
 
 ## 2. How Privadome uses it
 
-The *manifest* of the paper is the list of topics an application publishes and subscribes to (p. 38); in SROS 2 it is the signed file `permissions.xml`.
+The *manifest* of the paper is the list of topics an application publishes and subscribes to (p. 38); in SROS 2 it is the file `permissions.xml`, whose signed copy is `permissions.p7s`.
 PD-ROS uses it twice: to force the camera feed through the sanitizer, and as evidence in the audit trail ([note 8](08-trustzone-and-attestation.md), §2).
 
 ## 3. Limitations and open points

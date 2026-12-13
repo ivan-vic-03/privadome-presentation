@@ -8,7 +8,7 @@ Slides: [10 PD-MPC](../../slides/pages/10-pdmpc-mpc.md), [12 results](../../slid
 ## 1. Overview
 
 MOTION is an open-source C++ framework for secure computation among N ≥ 2 parties.
-It is secure against semi-honest parties, even if all but one collude (§3.4).
+It is secure against semi-honest parties, even if all but one collude (§§1, 3.4).
 
 No single technique is best for a whole program.
 Adding and multiplying is cheap on arithmetic shares; comparing needs the single bits.
