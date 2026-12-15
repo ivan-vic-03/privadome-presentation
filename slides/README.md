@@ -11,28 +11,6 @@ Slidev deck. Entry point [`slides.md`](slides.md) holds the configuration and im
 
 Run from the repository root: `pnpm dev`, then open `/presenter` for notes and the timer (10 minutes, counting down).
 
-## Timing
-
-| # | Slide | Section | Time | Course item |
-|---|---|---|---|---|
-| 1 | Title & presenter | — | 0:15 | paper, presenter |
-| 2 | Why Privadome | Intro | 0:20 | presenter (motivation) |
-| 3 | 88% hook and DFD | Scenario & DFD | 1:05 | scenario, DFD |
-| 4 | Threats on the DFD | Threats | 0:35 | threat analysis |
-| 5 | LINDDUN table | Threats | 0:45 | threat analysis |
-| 6 | STRIDE table | Threats | 0:30 | threat analysis |
-| 7 | Two questions & scope | Problem | 0:40 | problem |
-| 8 | Privadome on the DFD | Solution | 0:40 | solution: idea |
-| 9 | Worked example | Solution | 1:10 | solution: how |
-| 10 | PD-MPC | Solution | 0:35 | solution: how |
-| 11 | PD-ROS | Solution | 0:50 | solution: how |
-| 12 | Results | Results & Limits | 0:40 | solution: results |
-| 13 | Three gaps | Results & Limits | 0:35 | solution: limitations |
-| 14 | What each design leaks | Results & Limits | 0:35 | solution: limitations |
-| 15 | Code and text, then back to the 88% | Results & Limits | 0:45 | solution: limitations, closing |
-| 16 | Thank you & links | — | applause | then back to slide 8 for questions |
-| | **Total** | | **10:00** | then 2 minutes of questions |
-
 ## Clicks
 
 Nine in all: slides 3, 4, 8 and 10 have one, slide 11 two, slide 9 three; every other slide is complete when it opens.
