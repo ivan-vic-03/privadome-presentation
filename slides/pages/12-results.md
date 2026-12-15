@@ -20,7 +20,7 @@ section: 'Results & Limits'
   :labels="['4.5', '8.8', '13', '16', '24', '66']"
   :max="100" :highlight="3" />
 </div>
-<div v-click>
+<div>
 <BarChart title="Extra cost on the drone" xlabel="vs. raw feed"
   :categories="['time', 'CPU\nuse', 'system\npower', 'CPU+\nGPU\npower']"
   :values="[0.26, 70.34, 20.34, 101.9]"
@@ -37,7 +37,7 @@ section: 'Results & Limits'
 - 4G 16.33 ± 4.09 s; LAN 78.66 ms
 - Xavier NX emulates phone: no Android MPC, authors say
 - field test: 19/20, fixed camera, no flight (p. 37)
-- click: PD-ROS time +0.26%, system 5V rail +20.3%
+- PD-ROS time +0.26%, system 5V rail +20.3%
 - CPU 18.7 → 31.8% (+70%); CPU+GPU +101.9%
 - cam2image launch: 4.78 s → 10.66 s (+123%, p. 40)
 -->

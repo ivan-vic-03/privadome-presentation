@@ -35,5 +35,5 @@ Run from the repository root: `pnpm dev`, then open `/presenter` for notes and t
 
 ## Clicks
 
-Eleven in all: slides 3, 4, 8, 10, 12 and 14 have one, slide 11 two, slide 9 three; every other slide is complete when it opens.
+Nine in all: slides 3, 4, 8 and 10 have one, slide 11 two, slide 9 three; every other slide is complete when it opens.
 A click stays only where the next part would give away something not yet introduced, or would overload a drawing.
