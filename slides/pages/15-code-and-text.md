@@ -8,7 +8,7 @@ section: 'Results & Limits'
 
 <div class="deck-three deck-two deck-gaps" style="margin-top: 64px">
   <div>
-    <div class="deck-key">Code <span class="deck-sub">(run in part)</span></div>
+    <div class="deck-key">Code</div>
     <ul>
       <li>regulator can locate the citizen</li>
       <li>nearness test fails: 32-bit overflow</li>
