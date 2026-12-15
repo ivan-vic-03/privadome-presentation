@@ -7,7 +7,7 @@ section: Solution
 
 <FovExample :step="$clicks" />
 
-<Cite>Algorithms 1 (p. 34) and 2 (p. 35), abridged; filled circle: the test ends there. 0.001° ≈ 111 m (p. 35).<br>Illustrative camera d = 6 mm, f = 4 mm: θ = arctan(d/2f) = 36.9° (p. 33). Values: scripts/check_geometry.py.</Cite>
+<Cite>Algorithms 1 (p. 34) and 2 (p. 35), abridged; filled circle: the test ends there. 0.001° ≈ 111 m (p. 35).<br>θ = arctan(d/2f): d sensor dimension, f lens focal length (p. 33). Illustrative d = 6 mm, f = 4 mm: θ = 36.9°.</Cite>
 
 <!--
 - drone heading north, D from two fixes
