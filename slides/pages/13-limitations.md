@@ -10,7 +10,7 @@ section: 'Results & Limits'
   <div><div class="deck-key">Untested</div><div class="deck-sub">Tor, blur, TOCTOU</div></div>
 </div>
 
-<Cite>Leakage: own analysis of Algorithm 2 (p. 35), scripts/check_leakage.py. Trust model: pp. 32–33. Tor: p. 39. F1–F3: pp. 47–48.<br>TOCTOU: code changed between time of check and time of use.</Cite>
+<Cite>Leakage: own analysis of Algorithm 2 (p. 35). Trust model: pp. 32–33. Tor: p. 39. F1–F3: pp. 47–48.<br>TOCTOU: code changed between time of check and time of use.</Cite>
 
 <!--
 - leakage: citizen receives values for every drone → next slide

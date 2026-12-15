@@ -25,7 +25,7 @@ section: 'Results & Limits'
   </div>
 </div>
 
-<Cite>Own analysis. Code: Zenodo 10.5281/zenodo.6442206; R2, R5, R23 in analysis/artifact-review.md, scripts/check_artifact.py.<br>Text: pp. 30, 31, 37; 86 FR 4393; GDPR Art. 4(1); E2, E5, N1 in analysis/paper-errata.md.</Cite>
+<Cite>Own analysis. Code: Zenodo 10.5281/zenodo.6442206; R2, R5, R23 in analysis/artifact-review.md.<br>Text: pp. 30, 31, 37; 86 FR 4393; GDPR Art. 4(1); E2, E5, N1 in analysis/paper-errata.md.</Cite>
 
 <!--
 - faults of the prototype, not of the design

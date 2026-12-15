@@ -14,7 +14,7 @@ section: 'Results & Limits'
 
 <p class="deck-line">Own analysis: <strong>3 queries</strong> from fake positions reveal where every drone is.</p>
 
-<Cite>Algorithms 2 (p. 35) and 3 (p. 44). Data: Fig. 3 (p. 36); Fig. 8 with 10 drones nearby (p. 45); oblivious if (p. 44).<br>Own analysis: scripts/check_leakage.py, analysis/hypotheses.md H1.</Cite>
+<Cite>Algorithms 2 (p. 35) and 3 (p. 44). Data: Fig. 3 (p. 36); Fig. 8 with 10 drones nearby (p. 45); oblivious if (p. 44).<br>Own analysis: analysis/hypotheses.md H1.</Cite>
 
 <!--
 - DotP, NormSquare: not masked, sent for every drone
